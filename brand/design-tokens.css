@@ -1,0 +1,567 @@
+/* =================================================================
+   DESIGN TOKENS — Romain Diegoni Portfolio
+   Brand: Trust + Anticipation → Hope
+   Personality: Precise · Forward-looking · Authoritative
+   Reference: Linear-inspired precision
+   ================================================================= */
+
+:root {
+
+  /* =================================================================
+     1. PRIMITIVE COLORS
+     ================================================================= */
+
+  /* Brand — Trust: deep navy-blue, desaturated for precision */
+  --primitive-brand-50:  #F0F4F8;
+  --primitive-brand-200: #C1D0E0;
+  --primitive-brand-400: #5B7FA6;
+  --primitive-brand-600: #2B4C7E;
+  --primitive-brand-800: #1A3259;
+  --primitive-brand-900: #0F2039;
+
+  /* Accent — Anticipation: warm amber, the forward-looking spark */
+  --primitive-accent-400: #E5A840;
+  --primitive-accent-600: #C4882A;
+
+  /* Neutrals — cool-tinted greys, Linear-inspired */
+  --primitive-neutral-0:   #FFFFFF;
+  --primitive-neutral-50:  #F8F9FB;
+  --primitive-neutral-100: #F0F2F5;
+  --primitive-neutral-200: #E2E6EB;
+  --primitive-neutral-400: #9BA3AF;
+  --primitive-neutral-600: #5C6370;
+  --primitive-neutral-800: #2E3138;
+  --primitive-neutral-900: #1A1D23;
+
+  /* Feedback */
+  --primitive-success-50:  #EDFCF2;
+  --primitive-success-600: #16803C;
+  --primitive-warning-50:  #FFF8EB;
+  --primitive-warning-600: #B25E09;
+  --primitive-danger-50:   #FEF2F2;
+  --primitive-danger-600:  #DC2626;
+  --primitive-info-50:     #EFF6FF;
+  --primitive-info-600:    #2563EB;
+
+  /* =================================================================
+     2. SEMANTIC ALIASES
+     ================================================================= */
+
+  /* Brand */
+  --color-brand:          var(--primitive-brand-600);
+  --color-brand-hover:    var(--primitive-brand-800);
+  --color-brand-subtle:   var(--primitive-brand-50);
+  --color-brand-muted:    var(--primitive-brand-200);
+  --color-brand-emphasis: var(--primitive-brand-900);
+
+  /* Accent */
+  --color-accent:         var(--primitive-accent-600);
+  --color-accent-hover:   var(--primitive-accent-400);
+  --color-accent-subtle:  #FDF6E8;
+
+  /* Surfaces */
+  --color-bg-base:        var(--primitive-neutral-0);
+  --color-bg-subtle:      var(--primitive-neutral-50);
+  --color-bg-muted:       var(--primitive-neutral-100);
+  --color-bg-emphasis:    var(--primitive-neutral-900);
+  --color-bg-overlay:     rgba(26, 29, 35, 0.6);
+
+  /* Text */
+  --color-text-primary:   var(--primitive-neutral-900);
+  --color-text-secondary: var(--primitive-neutral-600);
+  --color-text-muted:     var(--primitive-neutral-400);
+  --color-text-inverse:   var(--primitive-neutral-0);
+  --color-text-brand:     var(--primitive-brand-600);
+  --color-text-accent:    var(--primitive-accent-600);
+
+  /* Borders */
+  --color-border-default: var(--primitive-neutral-200);
+  --color-border-muted:   var(--primitive-neutral-100);
+  --color-border-emphasis: var(--primitive-neutral-400);
+  --color-border-brand:   var(--primitive-brand-600);
+  --color-border-accent:  var(--primitive-accent-600);
+
+  /* Feedback — semantic */
+  --color-success:        var(--primitive-success-600);
+  --color-success-subtle: var(--primitive-success-50);
+  --color-warning:        var(--primitive-warning-600);
+  --color-warning-subtle: var(--primitive-warning-50);
+  --color-danger:         var(--primitive-danger-600);
+  --color-danger-subtle:  var(--primitive-danger-50);
+  --color-info:           var(--primitive-info-600);
+  --color-info-subtle:    var(--primitive-info-50);
+
+  /* =================================================================
+     3. SPACING (4px base)
+     ================================================================= */
+
+  --space-0:  0;
+  --space-1:  0.25rem;  /*  4px */
+  --space-2:  0.5rem;   /*  8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.25rem;  /* 20px */
+  --space-6:  1.5rem;   /* 24px */
+  --space-8:  2rem;     /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+  --space-40: 10rem;    /* 160px */
+  --space-48: 12rem;    /* 192px */
+  --space-64: 16rem;    /* 256px */
+
+  /* =================================================================
+     4. TYPOGRAPHY
+     ================================================================= */
+
+  /* Font families */
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body:    'Source Sans 3', 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Type scale — Major Third 1.25x, base = 1rem (16px) */
+  --font-size-2xs: 0.64rem;    /* 10.24px */
+  --font-size-xs:  0.8rem;     /* 12.8px  */
+  --font-size-sm:  0.875rem;   /* 14px    */
+  --font-size-md:  1rem;       /* 16px    */
+  --font-size-lg:  1.125rem;   /* 18px    */
+  --font-size-xl:  1.25rem;    /* 20px    */
+  --font-size-2xl: 1.563rem;   /* 25px    */
+  --font-size-3xl: 1.953rem;   /* 31.25px */
+  --font-size-4xl: 2.441rem;   /* 39px    */
+  --font-size-5xl: 3.052rem;   /* 48.8px  */
+  --font-size-6xl: 3.815rem;   /* 61px    */
+
+  /* Font weights */
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* Line heights */
+  --line-height-tight:   1.25;
+  --line-height-normal:  1.5;
+  --line-height-relaxed: 1.7;
+
+  /* Letter spacing */
+  --letter-spacing-tight:   -0.04em;
+  --letter-spacing-normal:  0;
+  --letter-spacing-wide:    0.05em;
+  --letter-spacing-widest:  0.1em;
+
+  /* Heading tokens */
+  --h1-size:           var(--font-size-5xl);
+  --h1-weight:         var(--font-weight-bold);
+  --h1-line-height:    var(--line-height-tight);
+  --h1-letter-spacing: var(--letter-spacing-tight);
+
+  --h2-size:           var(--font-size-4xl);
+  --h2-weight:         var(--font-weight-bold);
+  --h2-line-height:    var(--line-height-tight);
+  --h2-letter-spacing: var(--letter-spacing-tight);
+
+  --h3-size:           var(--font-size-3xl);
+  --h3-weight:         var(--font-weight-semibold);
+  --h3-line-height:    var(--line-height-tight);
+  --h3-letter-spacing: var(--letter-spacing-normal);
+
+  --h4-size:           var(--font-size-2xl);
+  --h4-weight:         var(--font-weight-semibold);
+  --h4-line-height:    var(--line-height-tight);
+  --h4-letter-spacing: var(--letter-spacing-normal);
+
+  --h5-size:           var(--font-size-xl);
+  --h5-weight:         var(--font-weight-semibold);
+  --h5-line-height:    var(--line-height-normal);
+  --h5-letter-spacing: var(--letter-spacing-normal);
+
+  --h6-size:           var(--font-size-lg);
+  --h6-weight:         var(--font-weight-semibold);
+  --h6-line-height:    var(--line-height-normal);
+  --h6-letter-spacing: var(--letter-spacing-wide);
+
+  /* =================================================================
+     5. BORDER RADIUS
+     ================================================================= */
+
+  --radius-none: 0;
+  --radius-xs:   0.125rem;  /* 2px  */
+  --radius-sm:   0.25rem;   /* 4px  */
+  --radius-md:   0.375rem;  /* 6px  */
+  --radius-lg:   0.5rem;    /* 8px  */
+  --radius-xl:   0.75rem;   /* 12px */
+  --radius-2xl:  1rem;      /* 16px */
+  --radius-full: 9999px;
+
+  /* =================================================================
+     6. BORDER WIDTH
+     ================================================================= */
+
+  --border-none:   0;
+  --border-thin:   1px;
+  --border-medium: 1.5px;
+  --border-thick:  2px;
+
+  /* =================================================================
+     7. SHADOWS
+     ================================================================= */
+
+  --shadow-none:  none;
+  --shadow-xs:    0 1px 2px 0 rgba(15, 32, 57, 0.04);
+  --shadow-sm:    0 1px 3px 0 rgba(15, 32, 57, 0.06), 0 1px 2px -1px rgba(15, 32, 57, 0.06);
+  --shadow-md:    0 4px 6px -1px rgba(15, 32, 57, 0.07), 0 2px 4px -2px rgba(15, 32, 57, 0.05);
+  --shadow-lg:    0 10px 15px -3px rgba(15, 32, 57, 0.08), 0 4px 6px -4px rgba(15, 32, 57, 0.04);
+  --shadow-xl:    0 20px 25px -5px rgba(15, 32, 57, 0.08), 0 8px 10px -6px rgba(15, 32, 57, 0.04);
+  --shadow-2xl:   0 25px 50px -12px rgba(15, 32, 57, 0.15);
+  --shadow-inner: inset 0 2px 4px 0 rgba(15, 32, 57, 0.04);
+  --shadow-brand: 0 4px 14px 0 rgba(43, 76, 126, 0.25);
+
+  /* =================================================================
+     8. FOCUS RING
+     ================================================================= */
+
+  --focus-ring:        2px solid var(--primitive-brand-400);
+  --focus-ring-offset: 2px;
+
+  /* =================================================================
+     9. OPACITY
+     ================================================================= */
+
+  --opacity-disabled: 0.4;
+  --opacity-muted:    0.6;
+  --opacity-subtle:   0.8;
+
+  /* =================================================================
+     10. Z-INDEX NAMED LAYERS
+     ================================================================= */
+
+  --z-base:     0;
+  --z-raised:   1;
+  --z-dropdown: 10;
+  --z-sticky:   20;
+  --z-overlay:  30;
+  --z-modal:    40;
+  --z-toast:    50;
+  --z-tooltip:  60;
+  --z-top:      9999;
+
+  /* =================================================================
+     11. MOTION
+     ================================================================= */
+
+  /* Durations */
+  --duration-instant:  0ms;
+  --duration-fast:     100ms;
+  --duration-normal:   200ms;
+  --duration-moderate: 300ms;
+  --duration-slow:     400ms;
+  --duration-slower:   500ms;
+
+  /* Easing */
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Transition presets */
+  --transition-colors:   color var(--duration-normal) var(--ease-in-out),
+                         background-color var(--duration-normal) var(--ease-in-out),
+                         border-color var(--duration-normal) var(--ease-in-out);
+  --transition-opacity:  opacity var(--duration-normal) var(--ease-in-out);
+  --transition-transform: transform var(--duration-normal) var(--ease-out);
+  --transition-shadow:   box-shadow var(--duration-normal) var(--ease-in-out);
+  --transition-all:      all var(--duration-normal) var(--ease-in-out);
+
+  /* =================================================================
+     12. BREAKPOINTS (reference only — use in @media queries)
+     ================================================================= */
+
+  --breakpoint-sm:  480px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  1024px;
+  --breakpoint-xl:  1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* =================================================================
+     13. LAYOUT
+     ================================================================= */
+
+  /* Containers */
+  --container-sm:  640px;
+  --container-md:  768px;
+  --container-lg:  1024px;
+  --container-xl:  1200px;   /* portfolio max width */
+  --container-max: 1200px;
+
+  /* Gutters */
+  --gutter-sm: var(--space-4);   /* 16px */
+  --gutter-md: var(--space-6);   /* 24px */
+  --gutter-lg: var(--space-8);   /* 32px */
+
+  /* Grid gaps */
+  --grid-gap-sm: var(--space-4);   /* 16px */
+  --grid-gap-md: var(--space-6);   /* 24px */
+  --grid-gap-lg: var(--space-8);   /* 32px */
+
+  /* Section spacing */
+  --section-gap-sm: var(--space-16);  /* 64px  — mobile */
+  --section-gap-md: var(--space-20);  /* 80px  — tablet */
+  --section-gap-lg: var(--space-24);  /* 96px  — desktop */
+
+  /* =================================================================
+     14. ICON SIZES
+     ================================================================= */
+
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+  --icon-2xl: 48px;
+
+  /* =================================================================
+     15. COMPONENT SIZE TOKENS
+     Height rhythm: sm=32px · md=40px · lg=48px
+     ================================================================= */
+
+  /* --- Button --- */
+  --btn-height-sm:       32px;
+  --btn-height-md:       40px;
+  --btn-height-lg:       48px;
+  --btn-padding-x-sm:    var(--space-3);   /* 12px */
+  --btn-padding-x-md:    var(--space-4);   /* 16px */
+  --btn-padding-x-lg:    var(--space-5);   /* 20px */
+  --btn-padding-y-sm:    var(--space-1);   /*  4px */
+  --btn-padding-y-md:    var(--space-2);   /*  8px */
+  --btn-padding-y-lg:    var(--space-3);   /* 12px */
+  --btn-font-size-sm:    var(--font-size-sm);
+  --btn-font-size-md:    var(--font-size-md);
+  --btn-font-size-lg:    var(--font-size-lg);
+  --btn-font-weight:     var(--font-weight-semibold);
+  --btn-icon-size-sm:    var(--icon-sm);   /* 16px */
+  --btn-icon-size-md:    var(--icon-md);   /* 20px */
+  --btn-icon-size-lg:    var(--icon-lg);   /* 24px */
+  --btn-icon-gap-sm:     var(--space-1);   /*  4px */
+  --btn-icon-gap-md:     var(--space-2);   /*  8px */
+  --btn-icon-gap-lg:     var(--space-2);   /*  8px */
+  --btn-radius:          var(--radius-md);
+  --btn-border-width:    var(--border-thin);
+
+  /* --- Input --- */
+  --input-height-sm:       32px;
+  --input-height-md:       40px;
+  --input-height-lg:       48px;
+  --input-padding-x-sm:    var(--space-3);
+  --input-padding-x-md:    var(--space-3);
+  --input-padding-x-lg:    var(--space-4);
+  --input-padding-y-sm:    var(--space-1);
+  --input-padding-y-md:    var(--space-2);
+  --input-padding-y-lg:    var(--space-3);
+  --input-font-size-sm:    var(--font-size-sm);
+  --input-font-size-md:    var(--font-size-md);
+  --input-font-size-lg:    var(--font-size-md);
+  --input-radius:          var(--radius-md);
+  --input-bg:              var(--color-bg-base);
+  --input-border:          var(--color-border-default);
+  --input-border-hover:    var(--color-border-emphasis);
+  --input-border-focus:    var(--color-brand);
+  --input-border-error:    var(--color-danger);
+  --input-text:            var(--color-text-primary);
+  --input-placeholder:     var(--color-text-muted);
+
+  /* --- Select --- */
+  --select-height-sm:      32px;
+  --select-height-md:      40px;
+  --select-height-lg:      48px;
+  --select-padding-x-sm:   var(--space-3);
+  --select-padding-x-md:   var(--space-3);
+  --select-padding-x-lg:   var(--space-4);
+  --select-padding-y-sm:   var(--space-1);
+  --select-padding-y-md:   var(--space-2);
+  --select-padding-y-lg:   var(--space-3);
+  --select-font-size-sm:   var(--font-size-sm);
+  --select-font-size-md:   var(--font-size-md);
+  --select-font-size-lg:   var(--font-size-md);
+  --select-radius:         var(--radius-md);
+  --select-chevron-size:   var(--icon-sm);
+  --select-chevron-gap:    var(--space-2);
+
+  /* --- Textarea --- */
+  --textarea-min-height-sm:  80px;
+  --textarea-min-height-md:  96px;
+  --textarea-min-height-lg:  120px;
+  --textarea-padding-x:      var(--space-3);
+  --textarea-padding-y:      var(--space-2);
+  --textarea-font-size-sm:   var(--font-size-sm);
+  --textarea-font-size-md:   var(--font-size-md);
+  --textarea-font-size-lg:   var(--font-size-md);
+  --textarea-radius:         var(--radius-md);
+
+  /* --- Checkbox / Radio --- */
+  --checkbox-size-sm:       16px;
+  --checkbox-size-md:       18px;
+  --checkbox-size-lg:       20px;
+  --checkbox-icon-size-sm:  10px;
+  --checkbox-icon-size-md:  12px;
+  --checkbox-icon-size-lg:  14px;
+  --checkbox-label-gap-sm:  var(--space-2);
+  --checkbox-label-gap-md:  var(--space-2);
+  --checkbox-label-gap-lg:  var(--space-3);
+  --checkbox-font-size-sm:  var(--font-size-sm);
+  --checkbox-font-size-md:  var(--font-size-md);
+  --checkbox-font-size-lg:  var(--font-size-md);
+
+  /* --- Switch --- */
+  --switch-track-width-sm:   36px;
+  --switch-track-width-md:   44px;
+  --switch-track-width-lg:   52px;
+  --switch-track-height-sm:  20px;
+  --switch-track-height-md:  24px;
+  --switch-track-height-lg:  28px;
+  --switch-thumb-size-sm:    16px;
+  --switch-thumb-size-md:    20px;
+  --switch-thumb-size-lg:    24px;
+
+  /* --- Badge --- */
+  --badge-height-sm:       18px;
+  --badge-height-md:       22px;
+  --badge-height-lg:       28px;
+  --badge-padding-x-sm:    var(--space-1);
+  --badge-padding-x-md:    var(--space-2);
+  --badge-padding-x-lg:    var(--space-2);
+  --badge-font-size-sm:    var(--font-size-2xs);
+  --badge-font-size-md:    var(--font-size-xs);
+  --badge-font-size-lg:    var(--font-size-sm);
+  --badge-radius:          var(--radius-full);
+
+  /* --- Avatar --- */
+  --avatar-xs:    24px;
+  --avatar-sm:    32px;
+  --avatar-md:    40px;
+  --avatar-lg:    48px;
+  --avatar-xl:    64px;
+  --avatar-2xl:   96px;
+  --avatar-font-size-xs:  var(--font-size-2xs);
+  --avatar-font-size-sm:  var(--font-size-xs);
+  --avatar-font-size-md:  var(--font-size-sm);
+  --avatar-font-size-lg:  var(--font-size-md);
+  --avatar-font-size-xl:  var(--font-size-xl);
+  --avatar-font-size-2xl: var(--font-size-3xl);
+
+  /* --- Menu Item --- */
+  --menu-item-height-sm:     32px;
+  --menu-item-height-md:     36px;
+  --menu-item-height-lg:     44px;
+  --menu-item-padding-x:     var(--space-3);
+  --menu-item-font-size-sm:  var(--font-size-sm);
+  --menu-item-font-size-md:  var(--font-size-md);
+  --menu-item-font-size-lg:  var(--font-size-md);
+
+  /* --- Card --- */
+  --card-padding-sm:   var(--space-4);   /* 16px */
+  --card-padding-md:   var(--space-6);   /* 24px */
+  --card-padding-lg:   var(--space-8);   /* 32px */
+  --card-radius:       var(--radius-xl);
+  --card-shadow:       var(--shadow-sm);
+  --card-border:       var(--border-thin) solid var(--color-border-default);
+
+  /* --- Table --- */
+  --table-cell-padding-sm:  var(--space-2) var(--space-3);
+  --table-cell-padding-md:  var(--space-3) var(--space-4);
+  --table-cell-padding-lg:  var(--space-4) var(--space-5);
+  --table-font-size-sm:     var(--font-size-sm);
+  --table-font-size-md:     var(--font-size-md);
+  --table-font-size-lg:     var(--font-size-md);
+  --table-header-bg:        var(--color-bg-subtle);
+  --table-border:           var(--border-thin) solid var(--color-border-default);
+
+  /* --- Tooltip --- */
+  --tooltip-padding:     var(--space-2) var(--space-3);
+  --tooltip-font-size:   var(--font-size-sm);
+  --tooltip-max-width:   240px;
+  --tooltip-radius:      var(--radius-md);
+  --tooltip-shadow:      var(--shadow-md);
+
+  /* --- Toast --- */
+  --toast-padding:       var(--space-3) var(--space-4);
+  --toast-radius:        var(--radius-lg);
+  --toast-shadow:        var(--shadow-lg);
+  --toast-font-size:     var(--font-size-sm);
+  --toast-icon-size:     var(--icon-md);
+
+  /* --- Modal --- */
+  --modal-width-sm:      400px;
+  --modal-width-md:      560px;
+  --modal-width-lg:      720px;
+  --modal-width-xl:      960px;
+  --modal-padding:       var(--space-6);
+}
+
+/* =================================================================
+   DARK MODE
+   Override semantic tokens only — never primitives.
+   ================================================================= */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Surfaces */
+    --color-bg-base:        var(--primitive-neutral-900);
+    --color-bg-subtle:      var(--primitive-neutral-800);
+    --color-bg-muted:       #252830;
+    --color-bg-emphasis:    var(--primitive-neutral-0);
+    --color-bg-overlay:     rgba(0, 0, 0, 0.7);
+
+    /* Text */
+    --color-text-primary:   var(--primitive-neutral-50);
+    --color-text-secondary: var(--primitive-neutral-400);
+    --color-text-muted:     var(--primitive-neutral-600);
+    --color-text-inverse:   var(--primitive-neutral-900);
+    --color-text-brand:     var(--primitive-brand-400);
+    --color-text-accent:    var(--primitive-accent-400);
+
+    /* Borders */
+    --color-border-default:  var(--primitive-neutral-600);
+    --color-border-muted:    #353840;
+    --color-border-emphasis: var(--primitive-neutral-400);
+    --color-border-brand:    var(--primitive-brand-400);
+    --color-border-accent:   var(--primitive-accent-400);
+
+    /* Brand — lighter in dark mode for visibility */
+    --color-brand:          var(--primitive-brand-400);
+    --color-brand-hover:    var(--primitive-brand-200);
+    --color-brand-subtle:   #1A2438;
+    --color-brand-muted:    #1F3050;
+    --color-brand-emphasis: var(--primitive-brand-200);
+
+    /* Accent */
+    --color-accent:         var(--primitive-accent-400);
+    --color-accent-hover:   #F0BC5E;
+    --color-accent-subtle:  #2A2418;
+
+    /* Feedback — darkened subtle backgrounds */
+    --color-success-subtle: #0D2818;
+    --color-warning-subtle: #2A1E0A;
+    --color-danger-subtle:  #2A0F0F;
+    --color-info-subtle:    #0F1A2A;
+
+    /* Shadows — reduced in dark mode */
+    --shadow-xs:    0 1px 2px 0 rgba(0, 0, 0, 0.2);
+    --shadow-sm:    0 1px 3px 0 rgba(0, 0, 0, 0.25), 0 1px 2px -1px rgba(0, 0, 0, 0.2);
+    --shadow-md:    0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+    --shadow-lg:    0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+    --shadow-xl:    0 20px 25px -5px rgba(0, 0, 0, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+    --shadow-2xl:   0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+    --shadow-brand: 0 4px 14px 0 rgba(91, 127, 166, 0.2);
+
+    /* Card — darker borders in dark mode */
+    --card-border: var(--border-thin) solid var(--color-border-default);
+    --card-shadow: var(--shadow-xs);
+
+    /* Input — adjusted for dark bg */
+    --input-bg: var(--color-bg-subtle);
+  }
+}
