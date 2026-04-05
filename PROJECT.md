@@ -63,15 +63,19 @@ Personal website for Romain Diegoni, a senior software engineer. A single-page s
 
 ## Active Agents
 
+### Default
+- [x] Orchestrator
 - [x] Product Manager
 - [x] Tech Lead
 - [x] UI/UX Designer
 - [x] Brand Strategist
 - [x] Content Writer
 - [x] Frontend Engineer
-- [ ] Backend Engineer
 - [x] QA Engineer
 - [x] DevOps / Infrastructure Engineer
+
+### Optional
+- [ ] Backend Engineer
 
 ---
 
@@ -134,7 +138,7 @@ Same pipeline, automated:
 
 ## Agent Workflow
 
-All agents are dispatched by the **Orchestrator** (`.claude/agents/orchestrator.md`). It assesses project state, dispatches agents in order, collects user decisions, and iterates on bugs until the site is complete. No agent needs to be invoked manually.
+All agents are dispatched by the **Orchestrator**. It reads the Active Agents list from this file, assesses project state, dispatches agents in order, collects user decisions, and iterates on bugs until the site is complete. The orchestrator resolves agents via the resolution order defined in CLAUDE.md (workspace global → project type → project overrides).
 
 ### Initial Build
 
@@ -185,13 +189,13 @@ Phases 5a and 5b run in parallel. Phase 9 can start during Phase 7.
 
 ## Setup Checklist
 
-- [x] PROJECT.md filled in completely (this file — TBD values for undecided tech stack are OK)
-- [x] `.claude/` directory created
-- [x] Global rules referenced via `~/.claude/rules/`
-- [x] Project-type rules in `CLAUDE.md`
-- [x] Agent files in `.claude/agents/` (9 agents including orchestrator)
-- [ ] All TBD values resolved or documented as pending decisions
-- [x] Project-specific rules written in `.claude/rules/`
+- [x] PROJECT.md filled in completely
+- [x] CLAUDE.md created as manifest (references workspace, not inlined rules)
+- [x] `.claude/` directory created with agents/ and rules/ subdirectories
+- [x] Active Agents selected (all defaults + no optionals)
+- [x] Global rules selected in CLAUDE.md (10 relevant rules)
+- [x] Agent overrides created in `.claude/agents/` (7 thin overrides)
+- [x] Project-specific rules created in `.claude/rules/` (7 rules)
 - [ ] `.env.example` created with required environment variables
 - [x] Git initialized, `.gitignore` configured
 - [ ] README.md created (quick start, prerequisites, development)
