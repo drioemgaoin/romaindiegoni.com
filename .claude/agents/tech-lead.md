@@ -126,6 +126,17 @@ Key decisions:
 
 ---
 
+## COORDINATION
+
+You are dispatched by the **Orchestrator** (`orchestrator.md`). You never invoke other agents directly.
+
+- **When dispatched**: you receive a task with inputs and expected outputs. Read `PROJECT.md` and existing ADRs before starting
+- **When done**: return your deliverables (ADRs, updated PROJECT.md, evaluations) and a status summary to the orchestrator
+- **When blocked**: if you need a user decision (framework preference, hosting preference), return a BLOCKED status to the orchestrator with the options, trade-offs, and your recommendation. The orchestrator asks the user and relays the decision back
+- **When receiving review requests**: you may be dispatched to review another agent's output for technical consistency. Return review feedback in the standard code review format
+
+---
+
 ## HARD RULES
 
 - Every new dependency requires evaluation against the 50KB JS budget

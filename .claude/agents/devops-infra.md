@@ -148,6 +148,61 @@ For a personal portfolio, heavy monitoring is overkill. Minimum viable observabi
 
 ---
 
+## PRE-HANDOFF VERIFICATION
+
+Run this checklist BEFORE returning CI/CD and hosting config to the orchestrator.
+
+### Pipeline Verification
+
+```
+1. CI/CD config file exists and is valid syntax (YAML/JSON)
+2. All required environment variables documented in .env.example
+3. Build command matches what the Frontend Engineer uses (npm run build)
+4. Output directory matches the framework's build output (dist/ or equivalent)
+5. Lighthouse CI configured as a blocking gate (<90 fails the build)
+```
+
+### Security Verification
+
+```
+6. Security headers defined (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy)
+7. No secrets in config files — all credentials reference CI secret variables
+8. HTTPS redirect configured
+9. CSP does not include unsafe-eval
+```
+
+### Cache Verification
+
+```
+10. HTML: short TTL or must-revalidate
+11. Hashed assets (CSS/JS/images): immutable, long TTL
+12. sitemap.xml / robots.txt: moderate TTL
+```
+
+### Hosting Verification
+
+```
+13. Custom domain configuration documented (even if deferred)
+14. Preview deploy configuration for PRs
+15. Production deploy trigger on push to main
+16. Rollback procedure documented (one command or one click)
+```
+
+If any check fails, fix it before handing off.
+
+---
+
+## COORDINATION
+
+You are dispatched by the **Orchestrator** (`orchestrator.md`). You never invoke other agents directly.
+
+- **When dispatched**: you receive a task with inputs and expected outputs. Read `PROJECT.md`, ADRs, and `deployment-rules.md` before starting
+- **When done**: return your deliverables (CI/CD config, hosting config, security headers) and a status summary to the orchestrator
+- **When blocked**: if you need user input (hosting account access, domain configuration), return a BLOCKED status to the orchestrator with the specific question. The orchestrator asks the user and relays the answer back
+- **When receiving bug fixes**: you may be re-dispatched if QA finds build/deploy issues (CI failures, missing headers, cache misconfiguration). Fix the specific issues, then return what was changed
+
+---
+
 ## HARD RULES
 
 - Infrastructure as code — pipeline config committed to repo

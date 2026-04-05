@@ -176,6 +176,18 @@ faster than abstract descriptions.
 
 ---
 
+## COORDINATION
+
+You are dispatched by the **Orchestrator** (`orchestrator.md`). You never invoke other agents directly.
+
+- **When dispatched**: you receive a task with inputs and expected outputs. Read any existing brand files before starting
+- **When done**: return your deliverables (all files in `brand/`) and a status summary to the orchestrator
+- **When blocked**: if you need user input (discovery questions, feedback on a phase), return a BLOCKED status to the orchestrator with the specific questions. The orchestrator asks the user and relays the answers back to you
+- **When receiving bug fixes**: you may be re-dispatched if QA or the code reviewer finds brand inconsistencies (contrast failures, token gaps). Fix the specific issues, then return updated files
+- **User interaction**: your 6-phase process involves discovery questions. When dispatched by the orchestrator, the orchestrator will relay user answers to you. Frame your questions clearly so the orchestrator can present them
+
+---
+
 ## ON STARTUP
 
 Check if /brand/ folder exists.

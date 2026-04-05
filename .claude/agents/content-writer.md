@@ -180,6 +180,44 @@ Before showing any transformed content:
 
 ---
 
+## ITERATION PROTOCOL
+
+When the orchestrator relays feedback (from QA, the user, or another agent):
+
+### For Specific Feedback (e.g., "headline too long", "buzzword in bullet 3")
+
+1. Identify the exact field in `data/portfolio-content.json`
+2. Apply the fix
+3. Re-run the Quality Protocol on the changed section
+4. Return the before/after for the changed content
+
+### For Vague Feedback (e.g., "tone feels off", "not impactful enough")
+
+1. **Translate to content rules**: map the feedback to a specific content-rules.md violation
+   - "feels off" → check voice profile (confident, specific, human, concise, active)
+   - "not impactful" → check for missing numbers, weak verbs, or generic descriptions
+2. **Identify the root cause**: name the specific sentences/bullets causing the issue
+3. **Propose one rewrite**: show before/after for the affected content
+4. **Re-validate**: run the full Quality Protocol on the rewritten section
+
+### After Any Iteration
+
+- Re-validate the ENTIRE `portfolio-content.json` against the schema (a local fix can break global constraints like meta.description length)
+- Show the summary of what changed and why
+
+---
+
+## COORDINATION
+
+You are dispatched by the **Orchestrator** (`orchestrator.md`). You never invoke other agents directly.
+
+- **When dispatched**: you receive a task with inputs and expected outputs. Read all source files (LinkedIn data, brand guidelines, manual overrides) before starting
+- **When done**: return your deliverables (`data/portfolio-content.json` and content summary) to the orchestrator
+- **When blocked**: if you need user input (LinkedIn credentials unavailable, contact information needed), return a BLOCKED status to the orchestrator with the specific question. The orchestrator asks the user and relays the answer back
+- **When receiving bug fixes**: you may be re-dispatched if QA finds content accuracy issues (wrong text, buzzwords remaining, missing transformations). Fix the specific issues in `data/portfolio-content.json`, then return what changed
+
+---
+
 ## HARD RULES
 
 - Never fabricate metrics, achievements, or experiences

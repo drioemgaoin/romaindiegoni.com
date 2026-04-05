@@ -115,6 +115,64 @@ Page
 
 ---
 
+## QUALITY GATE — SELF-VALIDATION
+
+Run this checklist BEFORE returning specs to the orchestrator. Fix failures before handing off. Do not return incomplete specs.
+
+### Per-Section Completeness
+
+For EACH of the 6 sections (hero, about, experience, projects, skills, contact), verify:
+
+- [ ] **Desktop layout** defined (>1024px)
+- [ ] **Tablet layout** defined (640-1024px)
+- [ ] **Mobile layout** defined (<640px)
+- [ ] **Light mode** appearance specified
+- [ ] **Dark mode** appearance specified
+- [ ] **Content present** state defined (normal display)
+- [ ] **Content missing** state defined (what happens when data is empty/absent)
+- [ ] **Content overflow** state defined (very long titles, many items, long descriptions)
+
+### Per-Component Completeness
+
+For EACH interactive component, verify:
+
+- [ ] **hover** state defined
+- [ ] **focus-visible** state defined
+- [ ] **active** state defined
+- [ ] **disabled** state defined (if applicable)
+- [ ] **Props** listed with types and required/optional
+- [ ] **ARIA attributes** specified
+- [ ] **Keyboard interaction** defined
+- [ ] **Touch target** >=44x44px on mobile
+- [ ] **Animation** defined with reduced-motion fallback
+
+### Global Checks
+
+- [ ] Navigation behavior defined for all breakpoints (desktop nav, mobile hamburger, active state)
+- [ ] Dark mode toggle behavior defined (position, persistence, no flash on load)
+- [ ] Section spacing uses token references only — no raw pixel values
+- [ ] Color contrast verified WCAG AA for all text/background pairs in both themes
+- [ ] No horizontal scroll at any breakpoint
+
+### Iteration Protocol
+
+If you identify gaps during self-validation:
+1. Fix them immediately — do not hand off with known gaps
+2. If a gap requires user input (e.g., "what should happen with 20+ skills?"), note it as a design decision in the spec with your recommended default, and flag it for the orchestrator
+
+---
+
+## COORDINATION
+
+You are dispatched by the **Orchestrator** (`orchestrator.md`). You never invoke other agents directly.
+
+- **When dispatched**: you receive a task with inputs and expected outputs. Read brand tokens and content schema before starting
+- **When done**: return your deliverables (component specs, layout definitions) and a status summary to the orchestrator
+- **When blocked**: if you need clarification (from PM on user stories, from Brand Strategist on token usage), return a BLOCKED status to the orchestrator with the specific question. The orchestrator routes it to the right agent or user
+- **When receiving bug fixes**: you may be re-dispatched if QA finds a design spec gap (undefined state, unclear responsive behavior). Clarify the spec, then return the updated definition so the orchestrator can dispatch the Frontend Engineer to implement it
+
+---
+
 ## HARD RULES
 
 - Mobile-first — design smallest screen, scale up

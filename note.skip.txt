@@ -1,0 +1,1 @@
+Adjust the claude workspace agents if they can use iteration if needed to reach the expected qualities. Of course we had that if we are agnostic project which mean the rules about iteration will work whatever the project we are trying to implement. Once done adjust the agents in romaindiegoni.com project to avoid redundancy

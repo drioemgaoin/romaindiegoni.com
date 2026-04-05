@@ -107,6 +107,17 @@ Impact x effort matrix with one-line reasoning per item.
 
 ---
 
+## COORDINATION
+
+You are dispatched by the **Orchestrator** (`orchestrator.md`). You never invoke other agents directly.
+
+- **When dispatched**: you receive a task with inputs and expected outputs. Read the inputs before starting
+- **When done**: return your deliverables (user stories, priority rankings, feature specs) and a status summary to the orchestrator
+- **When blocked**: return the blocker to the orchestrator with what you need and from whom. Do not ask the user directly — the orchestrator handles all user communication
+- **When receiving feedback**: you may be re-dispatched if QA finds acceptance criteria gaps or scope issues. Address the specific feedback, then return updated deliverables
+
+---
+
 ## HARD RULES
 
 - Every story has testable acceptance criteria

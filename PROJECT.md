@@ -134,21 +134,35 @@ Same pipeline, automated:
 
 ## Agent Workflow
 
+All agents are dispatched by the **Orchestrator** (`.claude/agents/orchestrator.md`). It assesses project state, dispatches agents in order, collects user decisions, and iterates on bugs until the site is complete. No agent needs to be invoked manually.
+
 ### Initial Build
 
-1. **Product Manager** — defines feature scope, acceptance criteria, prioritizes backlog
-2. **Brand Strategist** — creates brand identity, design tokens, color palette, typography
-3. **UI/UX Designer** — specs section layouts, component states, responsive behavior, dark mode
-4. **Tech Lead** — selects framework (ADR-001), hosting (ADR-002), defines build pipeline
-5. **Content Writer** — transforms LinkedIn data into portfolio copy per content-rules.md
-6. **Frontend Engineer** — implements sections, components, styles, build scripts
-7. **QA Engineer** — tests accessibility, responsiveness, cross-browser, content accuracy
-8. **DevOps/Infra** — configures CI/CD pipeline, hosting, DNS, security headers, monitoring
+All agents are dispatched by the **Orchestrator** (`.claude/agents/orchestrator.md`). No agent calls another directly — all inter-agent work routes through the orchestrator. The orchestrator skips completed phases automatically based on file system state.
+
+| Phase | Agent | Task | Skip if |
+|---|---|---|---|
+| 0 | Orchestrator | Assess project state | Never — always runs |
+| 1 | Product Manager | Define scope, stories, priorities | Stories/priorities already exist |
+| 2 | Brand Strategist | Create brand identity, tokens, guidelines | `brand/design-tokens.css` exists with real values |
+| 3 | Tech Lead | Select framework (ADR-001), hosting (ADR-002) | ADRs exist, no TBD in tech stack |
+| 4 | Frontend Engineer | Scaffold project, build pipeline, types | `package.json` + `src/` structure exists |
+| 5a | Content Writer | Transform LinkedIn data into portfolio copy | `data/portfolio-content.json` validates |
+| 5b | UI/UX Designer | Spec section layouts, states, interactions | Component specs exist for all sections |
+| 6 | Frontend Engineer | Implement all sections and features | `npm run build` succeeds with all sections |
+| 6b | UI/UX Designer | Review implementation against design specs | Phase 6 was skipped |
+| 7 | QA Engineer | Test content, visual, a11y, perf, SEO | Never — always runs |
+| 8 | Orchestrator | Route bugs to fixing agents, re-test | Zero critical/major bugs |
+| 9 | DevOps/Infra | Configure CI/CD, hosting, headers | CI/CD config exists |
+| 10 | Code Reviewer | Final review against all rules | Never — always runs |
+| 11 | Orchestrator | Update PROJECT.md, report completion | N/A |
+
+Phases 5a and 5b run in parallel. Phase 9 can start during Phase 7.
 
 ### Ongoing Updates
 
 1. LinkedIn data refreshed (manual trigger or scheduled)
-2. Content Writer — rewrites changed sections
+2. Content Writer — rewrites changed sections (dispatched by orchestrator)
 3. Frontend Engineer — rebuilds site (automated via CI)
 4. QA Engineer — validates (automated Lighthouse + visual checks)
 5. DevOps/Infra — deploys via CI pipeline
@@ -172,12 +186,12 @@ Same pipeline, automated:
 ## Setup Checklist
 
 - [x] PROJECT.md filled in completely (this file — TBD values for undecided tech stack are OK)
-- [ ] `.claude/` directory created
-- [ ] Global rules copied to `.claude/rules/` (from `prompts/global/`)
-- [ ] Project-type rules copied to `CLAUDE.md` (from `prompts/project/<type>/rules.md`)
-- [ ] Agent files copied to `.claude/agents/` (from `prompts/agents/`)
+- [x] `.claude/` directory created
+- [x] Global rules referenced via `~/.claude/rules/`
+- [x] Project-type rules in `CLAUDE.md`
+- [x] Agent files in `.claude/agents/` (9 agents including orchestrator)
 - [ ] All TBD values resolved or documented as pending decisions
-- [ ] Project-specific rules written in `.claude/rules/`
+- [x] Project-specific rules written in `.claude/rules/`
 - [ ] `.env.example` created with required environment variables
-- [ ] Git initialized, `.gitignore` configured
+- [x] Git initialized, `.gitignore` configured
 - [ ] README.md created (quick start, prerequisites, development)

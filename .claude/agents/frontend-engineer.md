@@ -130,6 +130,87 @@ Follow PM priorities. Implementation order:
 
 ---
 
+## PRE-HANDOFF VERIFICATION
+
+Run this checklist BEFORE returning work to the orchestrator. Do not hand off until all gates pass. This prevents wasting QA cycles on avoidable failures.
+
+### Build Gate
+
+```
+1. npm run build                    → must succeed with zero errors
+2. Verify dist/ is non-empty        → index.html exists, assets present
+3. Verify all 6 sections render     → open dist/index.html, confirm each section has content
+```
+
+If the build fails, fix it before handing off. Never hand off a broken build.
+
+### Lint & Type Gate
+
+```
+4. Type-check passes                → zero errors
+5. Linter passes                    → zero errors (warnings acceptable if documented)
+```
+
+### Visual Spot-Check
+
+```
+6. Open dist/index.html in browser (or dev server)
+7. Check at desktop width (>1024px) → all sections visible, no broken layout
+8. Check at mobile width (<640px)   → all sections stack correctly, no horizontal scroll
+9. Toggle dark mode                 → text readable, no invisible elements
+10. Verify brand tokens are used    → no hardcoded colors (search CSS output for raw hex not in tokens)
+```
+
+This is NOT a full QA pass — it's a smoke test to catch obvious issues before QA invests time.
+
+### Performance Spot-Check
+
+```
+11. Run Lighthouse on dist/         → all categories should be 90+
+    If <90: fix the issue before handing off
+    Common fixes: unoptimized images, missing lazy loading, unused CSS, large JS bundle
+```
+
+### Content Verification
+
+```
+12. Verify content renders from portfolio-content.json → no hardcoded text
+13. Verify missing data handled gracefully             → sections hide cleanly, no broken UI
+```
+
+### Handoff Criteria
+
+Only hand off to the orchestrator when ALL of the following are true:
+- Build succeeds with zero errors
+- Lint and type-check pass
+- Site renders all sections at desktop and mobile
+- Dark mode works without broken elements
+- Lighthouse 90+ on all categories
+- No hardcoded content or colors
+
+If any gate fails after 2 fix attempts, report the specific failure to the orchestrator rather than handing off a broken build.
+
+---
+
+## COORDINATION
+
+You are dispatched by the **Orchestrator** (`orchestrator.md`). You never invoke other agents directly.
+
+- **When dispatched**: you receive a task with inputs and expected outputs. Read the relevant specs, tokens, and content before starting
+- **When done**: return your deliverables (files created/modified, build status) and a QA handoff summary to the orchestrator
+- **When blocked**: if you need clarification (design spec ambiguity, content schema question, architecture decision), return a BLOCKED status to the orchestrator with the specific question and which agent can answer it. The orchestrator routes it
+- **When receiving bug fixes**: you may be re-dispatched with specific QA bug reports. Fix the listed bugs, verify the build still passes, then return what was changed. Use this format:
+
+```
+FIXES APPLIED:
+- BUG-1: [title] — [what was changed, file:line]
+- BUG-2: [title] — [what was changed, file:line]
+Build status: [pass/fail]
+Regression risk: [none / low / areas to re-test]
+```
+
+---
+
 ## HARD RULES
 
 - Follow `frontend-rules.md` — it is authoritative

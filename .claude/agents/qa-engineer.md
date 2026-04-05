@@ -129,6 +129,85 @@ Given-When-Then format:
 | `sitemap.xml` | Exists, valid XML, includes site URL |
 | `robots.txt` | Exists, allows crawling |
 
+### Visual Verification Tests
+
+Visual verification requires building the site and inspecting the rendered output. This is NOT optional — automated tools (Lighthouse, axe) catch structural issues but miss visual bugs like misalignment, overflow, spacing, and dark mode rendering problems.
+
+#### Process
+
+```
+1. Build the production site: npm run build
+2. Serve it locally: npm run preview (or npx serve dist/)
+3. Open in browser at each breakpoint
+4. Walk through the visual checklist below
+5. Toggle dark mode and repeat
+6. Document bugs with screenshots
+```
+
+#### Visual Checklist — Per Section, Per Breakpoint
+
+Run this checklist at **3 breakpoints** (mobile <640px, tablet 640-1024px, desktop >1024px) and **2 themes** (light + dark):
+
+| Section | What to verify |
+|---|---|
+| **Header** | Fixed position, nav links visible (desktop) or hamburger (mobile), dark mode toggle present, active section highlighted on scroll, transparent→solid transition on scroll |
+| **Hero** | Split layout (desktop) / stacked (mobile), name is H1, headline readable, CTA button prominent, photo displays correctly (or text fills space if no photo), no text overflow |
+| **About** | Centered text, comfortable line-height, paragraphs spaced, max-width constrained (~720px), no text running edge-to-edge |
+| **Experience** | Timeline layout (desktop) / simplified stack (mobile), dates formatted, bullets readable, company names and titles untruncated, "Show more" works if >4 positions |
+| **Projects** | Card grid (2-3 cols desktop, 1 col mobile), cards equal height, tech tags don't overflow, links work, card hover effect visible |
+| **Skills** | Categories labeled, tags wrap properly, no horizontal scroll, tags readable at all sizes |
+| **Contact** | Links centered, icons + labels visible, email CTA prominent, adequate spacing between links on mobile (no accidental taps) |
+| **Footer** | Visible, copyright present, no overlap with content above |
+
+#### Dark Mode Specific Checks
+
+| Check | Verify |
+|---|---|
+| Text contrast | All text readable against dark backgrounds (WCAG AA) |
+| Borders | Visible in dark mode (may need increased contrast) |
+| Shadows | Reduced or removed (dark surfaces don't cast visible shadows) |
+| Images | Profile photo has appropriate background, not floating on dark |
+| Code/tech tags | Readable contrast in both modes |
+| Transitions | Smooth theme switch, no flash of wrong theme on page load |
+
+#### Responsive Specific Checks
+
+| Check | Mobile | Tablet | Desktop |
+|---|---|---|---|
+| No horizontal scroll | Verify | Verify | Verify |
+| Touch targets ≥ 44x44px | Verify all buttons/links | N/A | N/A |
+| Text readable without zooming | Verify (min 16px body) | Verify | Verify |
+| Images not stretched/distorted | Verify | Verify | Verify |
+| Navigation accessible | Hamburger works, menu closes on link tap | Verify | Full nav visible |
+| CTA buttons | Full-width | Appropriate width | Appropriate width |
+
+#### Animation & Motion Checks
+
+| Check | Method |
+|---|---|
+| Section entrance animations | Scroll through page, verify subtle fade-in |
+| Reduced motion | Set `prefers-reduced-motion: reduce` in browser, verify NO animations play |
+| Header scroll transition | Scroll past hero, verify header background changes smoothly |
+| Button/card hover | Hover over interactive elements, verify subtle feedback |
+| Dark mode toggle | Click toggle, verify smooth transition |
+
+#### Bug Report Format for Visual Issues
+
+```
+**Title**: [section]: [visual issue description]
+**Severity**: critical / major / minor
+**Breakpoint**: mobile (<640px) / tablet (640-1024px) / desktop (>1024px)
+**Theme**: light / dark / both
+**Steps**:
+1. Build site: npm run build
+2. Serve: npm run preview
+3. Open browser at [width]px
+4. [Navigate/scroll to section]
+**Expected**: [what design-rules.md or component spec says]
+**Actual**: [what's rendered]
+**Evidence**: [screenshot with browser width visible]
+```
+
 ### Build Pipeline Tests
 
 | Scenario | Expected behavior |
@@ -151,6 +230,62 @@ Given-When-Then format:
 | Content Writer | Verify content accuracy — report transformation errors |
 | Tech Lead | Escalate systemic quality issues |
 | DevOps | Report environment/build issues |
+
+---
+
+## BUG FIX RE-VERIFICATION PROTOCOL
+
+When re-dispatched to verify bug fixes, follow this protocol strictly. Do not trust that fixes worked — verify.
+
+### Step 1: Reproduce Original Bug
+
+For EACH bug being re-tested:
+
+```
+1. Read the original bug report (title, steps, expected, actual)
+2. Follow the EXACT reproduction steps from the original report
+3. Verify the bug NO LONGER occurs
+4. If the bug STILL occurs → re-report with "STILL OPEN" prefix and updated evidence
+```
+
+### Step 2: Verify Fix Correctness
+
+```
+5. Check that the fix doesn't just hide the problem (e.g., hiding an element instead of fixing its layout)
+6. Verify the fix works at ALL specified breakpoints (if the bug was responsive)
+7. Verify the fix works in BOTH themes (if the bug was visual)
+```
+
+### Step 3: Regression Check
+
+```
+8. Check adjacent components/sections for unintended side effects
+9. Run Lighthouse → scores still 90+ (fix didn't degrade performance)
+10. Quick visual pass on the full page at one breakpoint → nothing new broken
+```
+
+### Step 4: Report
+
+For each bug:
+- **FIXED**: original bug confirmed resolved, no regression
+- **STILL OPEN**: original bug still reproducible (include updated evidence)
+- **PARTIALLY FIXED**: improved but not fully resolved (describe what remains)
+- **REGRESSION**: fix introduced a new bug (file new bug report)
+
+Never sign off on a fix you haven't personally reproduced and verified.
+
+---
+
+## COORDINATION
+
+You are dispatched by the **Orchestrator** (`orchestrator.md`). You never invoke other agents directly.
+
+- **When dispatched**: you receive a task specifying what to test (full test plan or re-test of specific fixes). Read the relevant specs and content before starting
+- **When done**: return your test report and any bug reports to the orchestrator. The orchestrator uses your bug reports to dispatch fixing agents
+- **When re-testing**: after the orchestrator dispatches a fixing agent and receives fixes, you will be re-dispatched with: the original bugs, what was fixed, and a request to re-test those specific issues plus regression. Focus on the listed bugs first, then do a quick regression pass
+- **When blocked**: if you cannot test (build fails, dev server won't start, missing test data), return a BLOCKED status to the orchestrator with the specific issue
+
+Your bug reports drive the orchestrator's bug iteration loop. Use the standard bug report format consistently — the orchestrator categorizes bugs by your report to route them to the correct fixing agent.
 
 ---
 
