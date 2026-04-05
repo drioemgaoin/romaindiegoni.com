@@ -41,8 +41,29 @@ Manual overrides (src/content/) → merge → portfolio-content.json
 
 | Step | Input | Output | Fails if |
 |---|---|---|---|
-| 0. Environment setup | `.env.example` | `.env` with credentials | **HALT — requires human action** (see below) |
+| 0. Environment setup | `.env.example` | `.env` with all user-provided values | **HALT — requires human action** (see below) |
 | 1. Fetch LinkedIn data | API credentials (env vars) | `data/linkedin-raw.json` | API unavailable → use cached fallback |
+
+### Step 0: Environment Setup (Human Gate)
+
+**This is a mandatory halt point.** All user-provided data — secrets AND non-secret personal values — is collected through `.env`. Agents must never ask the user for individual values in conversation.
+
+**Process:**
+1. Create `.env.example` listing every variable the project needs, with comments explaining each
+2. Copy `.env.example` to `.env`
+3. Tell the user: "Fill in `.env` and confirm when done"
+4. **HALT — do not proceed until the user explicitly confirms**
+
+**What goes in `.env`:**
+- Secrets (API keys, tokens, client IDs)
+- Personal info (email, profile URLs, external service links)
+- Site configuration (domain URL, analytics ID)
+
+**What does NOT go in `.env`:**
+- Values the agent can determine from the codebase or conventions
+- Build tool configuration (belongs in config files)
+
+If new env vars are needed later in the build, update `.env.example`, tell the user to update `.env`, and halt again.
 | 2. Transform content | Raw JSON + manual overrides | `data/portfolio-content.json` | Missing required fields → build error with clear message |
 | 3. Generate site | Content JSON + components + tokens | `dist/` directory | Type errors, missing sections → build error |
 

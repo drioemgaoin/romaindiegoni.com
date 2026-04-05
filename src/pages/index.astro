@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/header/Header.astro';
+import Footer from '@/components/footer/Footer.astro';
+import Hero from '@/sections/hero/Hero.astro';
+import About from '@/sections/about/About.astro';
+import Experience from '@/sections/experience/Experience.astro';
+import Numbers from '@/sections/numbers/Numbers.astro';
+import FeaturedWork from '@/sections/featured-work/FeaturedWork.astro';
+import Contact from '@/sections/contact/Contact.astro';
+import content from '@data/portfolio-content.json';
+---
+
+<BaseLayout title={content.meta.title} description={content.meta.description}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <About />
+    <Experience />
+    <Numbers />
+    <FeaturedWork />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

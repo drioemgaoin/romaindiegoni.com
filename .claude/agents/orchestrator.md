@@ -23,13 +23,13 @@
 
 **Phase 2 (Brand)**: Run the full 6-phase Plutchik brand process. Expected outputs: `brand/design-tokens.css`, `brand/brand-guidelines.md`, `brand/BRAND_SUMMARY.md`, `brand/logo/*.svg`.
 
-**Phase 5a (Content Writer)**: Before dispatching, ask user about LinkedIn API credentials in `.env` and contact links (email, LinkedIn URL, GitHub URL). Inputs include `data/linkedin-raw.json`, `src/content/` overrides, `brand/brand-guidelines.md`.
+**Phase 5a (Content Writer)**: Gate: `.env` must be filled and confirmed by the user before this phase starts (see architecture-rules.md Step 0). Do not ask the user for individual values — all user-provided data is collected through `.env`. Inputs include `data/linkedin-raw.json`, `src/content/` overrides, `brand/brand-guidelines.md`.
 
 **Phase 5b (Designer)**: Inputs include `brand/design-tokens.css`, `brand/brand-guidelines.md`, content schema shape from `data/portfolio-content.json`.
 
 **Phase 6 (Frontend Engineer)**: Inputs include component specs, `brand/design-tokens.css`, `data/portfolio-content.json`, all rule files.
 
-**Phase 9 (DevOps)**: Before dispatching, ask user about hosting account connection to GitHub repo.
+**Phase 9 (DevOps)**: Gate: hosting account connection to GitHub repo must be confirmed via `.env` / user confirmation before deploying. Do not ask for individual credentials — all user-provided data is collected through `.env`.
 
 ### Bug Routing Table
 
@@ -74,6 +74,14 @@ REMAINING (user action):
 - Framework selection (Astro / 11ty / other)
 - Hosting platform (Vercel / Netlify / other)
 - Brand identity discovery questions (emotion, visual references)
-- LinkedIn API availability (credentials ready / manual seed / skip)
-- Contact information (provide now / use placeholders)
-- Custom domain configuration (ready / defer)
+
+### Human Gates
+
+All user-provided data (secrets AND non-secrets) is collected through `.env` / `.env.example`. Agents must never ask the user for individual values inline. The process:
+
+1. Create `.env.example` with every variable the project needs (secrets, URLs, personal info)
+2. Copy to `.env`
+3. Tell the user to fill it in
+4. **HALT — wait for explicit user confirmation before proceeding**
+
+This applies at Phase 4 (scaffold) and any time new env vars are introduced.

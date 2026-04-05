@@ -85,6 +85,10 @@ stages:
 | `LINKEDIN_CLIENT_SECRET` | Secret | CI provider secrets |
 | `LINKEDIN_ACCESS_TOKEN` | Secret | CI provider secrets |
 | `SITE_URL` | Environment variable | CI provider env vars |
+| `CONTACT_EMAIL` | Environment variable | CI provider env vars |
+| `GITHUB_USERNAME` | Environment variable | CI provider env vars |
+| `LINKEDIN_PROFILE_URL` | Environment variable | CI provider env vars |
+| `CALENDLY_URL` | Environment variable | CI provider env vars |
 | `ANALYTICS_ID` | Environment variable | CI provider env vars (optional) |
 
 ## Cache Headers
@@ -179,18 +183,34 @@ Adjust based on actual dependencies:
 Kept in sync with all required variables. Updated in the same commit as any env var change.
 
 ```bash
-# LinkedIn API — build-time only
+# =============================================================================
+# LinkedIn API — build-time only (secrets)
 # Generate credentials at https://developer.linkedin.com/
+# =============================================================================
 LINKEDIN_CLIENT_ID=
 LINKEDIN_CLIENT_SECRET=
 LINKEDIN_ACCESS_TOKEN=
 
+# =============================================================================
 # Site configuration
+# =============================================================================
 SITE_URL=https://your-domain.com
 
+# =============================================================================
+# Personal information — used in contact section, SEO, and JSON-LD schema
+# =============================================================================
+CONTACT_EMAIL=
+GITHUB_USERNAME=
+LINKEDIN_PROFILE_URL=
+CALENDLY_URL=
+
+# =============================================================================
 # Analytics (optional)
+# =============================================================================
 # ANALYTICS_ID=G-XXXXXXXXXX
 ```
+
+All user-provided data lives here — secrets and non-secrets alike. Agents must never ask for these values in conversation. See `architecture-rules.md` Step 0.
 
 ## Definition of Done
 

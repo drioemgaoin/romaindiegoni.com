@@ -1,0 +1,6 @@
+[
+  { "platform": "email", "url": "mailto:romain.diegoni.pro@gmail.com", "label": "Send a Message" },
+  { "platform": "calendly", "url": "https://calendly.com/romain-diegoni/30min", "label": "Book a Call" },
+  { "platform": "github", "url": "https://github.com/drioemgaoin", "label": "GitHub" },
+  { "platform": "linkedin", "url": "https://www.linkedin.com/in/romain-diegoni/", "label": "LinkedIn" }
+]

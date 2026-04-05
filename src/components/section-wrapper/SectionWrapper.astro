@@ -1,0 +1,49 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  subtitle?: string;
+  class?: string;
+}
+
+const { id, label, subtitle, class: className } = Astro.props;
+---
+
+<section id={id} class:list={['section', className]} aria-labelledby={`${id}-heading`}>
+  <div class="container">
+    <div class="section-header">
+      <h2 id={`${id}-heading`} class="section-title">{`<${label} />`}</h2>
+      {subtitle && <p class="section-subtitle">{subtitle}</p>}
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    min-height: 100dvh;
+    padding-top: 40px;
+    padding-bottom: var(--space-12);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-12);
+  }
+
+  .section-title {
+    font-family: var(--font-mono);
+    font-size: var(--h2-size);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--h2-line-height);
+    letter-spacing: var(--h2-letter-spacing);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .section-subtitle {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-muted);
+    max-width: 640px;
+  }
+</style>

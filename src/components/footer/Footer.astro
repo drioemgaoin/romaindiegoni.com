@@ -1,0 +1,39 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__copyright">&copy; {year} Romain Diegoni</p>
+    <p class="footer__tagline">Designed to work. Built to last.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-8);
+    border-top: var(--border-thin) solid var(--color-border-muted);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .footer__copyright {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .footer__tagline {
+    font-family: var(--font-display);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    letter-spacing: var(--letter-spacing-wide);
+  }
+
+</style>

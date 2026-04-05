@@ -1,0 +1,28 @@
+---
+import SectionWrapper from '@/components/section-wrapper/SectionWrapper.astro';
+import content from '@data/portfolio-content.json';
+
+const { about } = content;
+---
+
+<SectionWrapper id="about" label="About" subtitle="From crafting websites to leading AI-native engineering teams">
+  <div class="about__text">
+    {about.paragraphs.map((p) => (
+      <p>{p}</p>
+    ))}
+  </div>
+</SectionWrapper>
+
+<style>
+  .about__text {
+    max-width: 720px;
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+    text-align: justify;
+  }
+
+  .about__text p + p {
+    margin-top: var(--space-4);
+  }
+</style>

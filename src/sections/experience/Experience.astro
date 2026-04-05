@@ -1,0 +1,174 @@
+---
+import SectionWrapper from '@/components/section-wrapper/SectionWrapper.astro';
+import content from '@data/portfolio-content.json';
+
+const { experience } = content;
+
+function formatDate(dateStr: string | null): string {
+  if (!dateStr) return 'Present';
+  const [year, month] = dateStr.split('-');
+  const date = new Date(parseInt(year), parseInt(month) - 1);
+  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+}
+---
+
+<SectionWrapper id="experience" label="Experience" subtitle="15+ years building trading systems, platforms, and agentic workflows">
+  <div class="experience__timeline">
+    {experience.map((job) => (
+      <article class="experience__item">
+        <div class="experience__header">
+          <div>
+            <h3 class="experience__company">{job.company}</h3>
+            <p class="experience__title">{job.title}</p>
+          </div>
+          <div class="experience__meta">
+            <time datetime={job.startDate}>{formatDate(job.startDate)}</time>
+            <span aria-hidden="true">&mdash;</span>
+            {job.endDate ? (
+              <time datetime={job.endDate}>{formatDate(job.endDate)}</time>
+            ) : (
+              <span class="experience__present">Present</span>
+            )}
+            {job.location && <span class="experience__location">{job.location}</span>}
+          </div>
+        </div>
+
+        {job.bullets.length > 0 && (
+          <ul class="experience__bullets">
+            {job.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        )}
+
+        {job.techTags.length > 0 && (
+          <div class="experience__tags">
+            {job.techTags.map((tag) => (
+              <span class="tech-tag">{tag}</span>
+            ))}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</SectionWrapper>
+
+<style>
+  .experience__timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    max-width: 800px;
+  }
+
+  .experience__item {
+    position: relative;
+    padding-left: var(--space-6);
+    border-left: 2px solid var(--color-border-default);
+  }
+
+  .experience__item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-brand);
+  }
+
+  .experience__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+  }
+
+  .experience__company {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .experience__title {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .experience__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  .experience__present {
+    color: var(--color-success);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .experience__location::before {
+    content: '·';
+    margin-right: var(--space-2);
+  }
+
+  .experience__bullets {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .experience__bullets li {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-secondary);
+    padding-left: var(--space-4);
+    position: relative;
+    text-align: justify;
+  }
+
+  .experience__bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 4px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-text-muted);
+  }
+
+  .experience__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tech-tag {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-brand);
+    background-color: var(--color-brand-subtle);
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) {
+    .experience__header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .experience__meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+  }
+</style>

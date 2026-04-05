@@ -1,0 +1,52 @@
+---
+import SectionWrapper from '@/components/section-wrapper/SectionWrapper.astro';
+import content from '@data/portfolio-content.json';
+
+const { numbers } = content;
+---
+
+<SectionWrapper id="numbers" label="ByTheNumbers" subtitle="A snapshot of impact across teams and systems">
+  <div class="numbers__grid">
+    {numbers.map((stat) => (
+      <div class="numbers__item">
+        <span class="numbers__value">{stat.value}</span>
+        <span class="numbers__label">{stat.label}</span>
+      </div>
+    ))}
+  </div>
+</SectionWrapper>
+
+<style>
+  .numbers__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+
+  .numbers__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .numbers__value {
+    font-family: var(--font-display);
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-brand);
+  }
+
+  .numbers__label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  @media (min-width: 768px) {
+    .numbers__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

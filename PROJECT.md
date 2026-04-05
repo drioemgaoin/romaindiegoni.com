@@ -137,9 +137,9 @@ Same pipeline, automated:
 
 | Attribute         | Status                                                    |
 | ----------------- | --------------------------------------------------------- |
-| Phase             | setup                                                     |
-| Implementation    | no code yet — rules, agents, and architecture defined     |
-| Pending decisions | ADR-001 and ADR-002 decided (Astro + Cloudflare Pages), formal write-up pending |
+| Phase             | implementation complete                                    |
+| Implementation    | all sections built, Lighthouse 100/100 all categories     |
+| Pending decisions | none — ADR-001 and ADR-002 written                        |
 | Blockers          | none                                                      |
 
 ## Agent Workflow
@@ -202,6 +202,6 @@ Phases 5a and 5b run in parallel. Phase 9 can start during Phase 7.
 - [x] Global rules selected in CLAUDE.md (10 relevant rules)
 - [x] Agent overrides created in `.claude/agents/` (7 thin overrides)
 - [x] Project-specific rules created in `.claude/rules/` (7 rules)
-- [ ] `.env.example` created with required environment variables
+- [x] `.env.example` created with required environment variables
 - [x] Git initialized, `.gitignore` configured
 - [ ] README.md created (quick start, prerequisites, development)

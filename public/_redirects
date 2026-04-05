@@ -1,0 +1,3 @@
+# www redirect — Cloudflare Pages handles this via custom domain settings
+# This is a fallback in case the DNS redirect isn't configured
+https://www.romaindiegoni.com/* https://romaindiegoni.com/:splat 301

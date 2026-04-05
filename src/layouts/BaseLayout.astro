@@ -1,0 +1,77 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const { title, description, ogImage = '/og-image.png' } = Astro.props;
+const canonicalUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://romaindiegoni.com';
+
+// Load content for JSON-LD
+import content from '@data/portfolio-content.json';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: content.hero.name,
+  jobTitle: content.hero.headline,
+  url: canonicalUrl,
+  sameAs: content.contact
+    .filter((c) => c.platform !== 'email' && c.platform !== 'calendly')
+    .map((c) => c.url),
+  image: content.hero.photoUrl ? `${canonicalUrl}${content.hero.photoUrl}` : undefined,
+  description: content.meta.description,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={content.hero.name} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Profile -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${canonicalUrl}${ogImage}`} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Romain" />
+    <meta property="profile:last_name" content="Diegoni" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${canonicalUrl}${ogImage}`} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Dark mode: apply before first paint to prevent flash -->
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-to-content">Skip to content</a>
+    <slot />
+  </body>
+</html>

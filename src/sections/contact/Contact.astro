@@ -1,0 +1,90 @@
+---
+import SectionWrapper from '@/components/section-wrapper/SectionWrapper.astro';
+import content from '@data/portfolio-content.json';
+
+const email = content.contact.find((c) => c.platform === 'email');
+const calendly = content.contact.find((c) => c.platform === 'calendly');
+---
+
+<SectionWrapper id="contact" label="Contact" subtitle="I'm always open to discussing new projects, engineering challenges, or opportunities to collaborate">
+  <address class="contact__actions">
+    {calendly && (
+      <a href={calendly.url} class="btn btn--primary btn--lg" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        {calendly.label}
+      </a>
+    )}
+    {email && (
+      <a href={email.url} class="btn btn--secondary btn--lg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+        {email.label}
+      </a>
+    )}
+  </address>
+</SectionWrapper>
+
+<style>
+  .contact__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-style: normal;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-weight: var(--btn-font-weight);
+    border-radius: var(--btn-radius);
+    border: var(--btn-border-width) solid transparent;
+    cursor: pointer;
+    transition: var(--transition-colors), var(--transition-shadow);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn--lg {
+    height: var(--btn-height-lg);
+    padding-inline: var(--btn-padding-x-lg);
+    font-size: var(--btn-font-size-lg);
+  }
+
+  .btn--primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-text, var(--primitive-neutral-0));
+    border-color: var(--color-accent);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  .btn--secondary {
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border-color: var(--color-border-default);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--color-bg-muted);
+    border-color: var(--color-border-emphasis);
+  }
+
+  @media (min-width: 768px) {
+    .contact__actions {
+      flex-direction: row;
+    }
+  }
+</style>

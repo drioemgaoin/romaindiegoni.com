@@ -1,0 +1,125 @@
+---
+import SectionWrapper from '@/components/section-wrapper/SectionWrapper.astro';
+import content from '@data/portfolio-content.json';
+
+const { featuredWork } = content;
+---
+
+<SectionWrapper id="featured-work" label="FeaturedWork" subtitle="Projects I've built or led from concept to production">
+  <div class="work__grid">
+    {featuredWork.map((project) => (
+      <article class="work__card">
+        <div class="work__card-content">
+          <div class="work__card-header">
+            <h3 class="work__card-title">{project.name}</h3>
+            {project.url && (
+              <a href={project.url} class="work__card-link" target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name}`}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            )}
+          </div>
+          <p class="work__card-desc">{project.description}</p>
+          <div class="work__card-tags">
+            {project.techStack.map((tech) => (
+              <span class="tech-tag">{tech}</span>
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</SectionWrapper>
+
+<style>
+  .work__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .work__card {
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    padding: var(--card-padding-md);
+    background-color: var(--color-bg-base);
+    transition: box-shadow var(--duration-normal) var(--ease-out),
+                border-color var(--duration-normal) var(--ease-out);
+  }
+
+  .work__card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-emphasis);
+  }
+
+  .work__card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .work__card-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .work__card-link {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) var(--ease-out),
+                background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .work__card-link:hover {
+    color: var(--color-accent);
+    background-color: var(--color-accent-subtle);
+  }
+
+  .work__card-desc {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+    text-align: justify;
+  }
+
+  .work__card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tech-tag {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-brand);
+    background-color: var(--color-brand-subtle);
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) {
+    .work__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .work__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
