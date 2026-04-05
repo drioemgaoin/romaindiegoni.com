@@ -32,3 +32,5 @@ credentials.json
 serviceAccountKey.json
 *.pem
 *.key
+
+*.skip.*
