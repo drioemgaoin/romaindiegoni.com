@@ -1,7 +1,7 @@
 ---
 import content from '@data/portfolio-content.json';
 
-const { hero, contact } = content;
+const { hero, contact, numbers } = content;
 const socialLinks = contact.filter((c) => c.platform === 'github' || c.platform === 'linkedin' || c.platform === 'email');
 const email = contact.find((c) => c.platform === 'email');
 const calendly = contact.find((c) => c.platform === 'calendly');
@@ -13,6 +13,15 @@ const calendly = contact.find((c) => c.platform === 'calendly');
       <h1 class="hero__name">{hero.name}</h1>
       <p class="hero__headline">{hero.headline}</p>
       <p class="hero__subheadline">{hero.subheadline}</p>
+
+      <div class="hero__stats">
+        {numbers.map((stat) => (
+          <div class="hero__stat">
+            <span class="hero__stat-value" data-target={stat.value}>{stat.value}</span>
+            <span class="hero__stat-label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
 
       <div class="hero__badge">
         <span class="hero__badge-dot"></span>
@@ -74,6 +83,7 @@ const calendly = contact.find((c) => c.platform === 'calendly');
       </div>
     )}
   </div>
+
 </section>
 
 <style>
@@ -116,7 +126,7 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     font-size: var(--font-size-sm);
     color: var(--color-text-brand);
     letter-spacing: var(--letter-spacing-wide);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-6);
   }
 
   .hero__badge {
@@ -249,6 +259,49 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     border-color: var(--color-border-emphasis);
   }
 
+  /* Stats inline */
+  .hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero__stat-value {
+    font-family: var(--font-display);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-text-accent);
+  }
+
+  .hero__stat-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+  }
+
+  @media (min-width: 768px) {
+    .hero__stats {
+      gap: var(--space-10);
+    }
+
+    .hero__stat-value {
+      font-size: var(--font-size-3xl);
+    }
+
+    .hero__stat-label {
+      font-size: var(--font-size-sm);
+    }
+  }
+
   @media (min-width: 768px) {
     .hero__inner {
       flex-direction: row;
@@ -286,6 +339,54 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     }
   }
 </style>
+
+<script>
+  // Count-up animation for stats
+  function initCountUp() {
+    const stats = document.querySelectorAll('.hero__stat-value');
+    if (!stats.length) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return; // values already in HTML
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          const target = el.dataset.target || '';
+          const numericPart = parseInt(target.replace(/[^0-9]/g, ''), 10);
+          const suffix = target.replace(/[0-9,]/g, '');
+          const hasComma = target.includes(',');
+          const duration = 1800;
+          const start = performance.now();
+
+          el.textContent = '0' + suffix;
+
+          function update(now: number) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            // ease-out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * numericPart);
+            const formatted = hasComma ? current.toLocaleString() : String(current);
+            el.textContent = formatted + suffix;
+            if (progress < 1) requestAnimationFrame(update);
+          }
+
+          requestAnimationFrame(update);
+          observer.unobserve(el);
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    stats.forEach((stat) => observer.observe(stat));
+  }
+
+  initCountUp();
+  document.addEventListener('astro:after-swap', initCountUp);
+</script>
 
 <script>
   const sentences = [

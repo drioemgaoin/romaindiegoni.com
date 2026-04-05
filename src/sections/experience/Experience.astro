@@ -14,68 +14,157 @@ function formatDate(dateStr: string | null): string {
 
 <SectionWrapper id="experience" label="Experience" subtitle="15+ years building trading systems, platforms, and agentic workflows">
   <div class="experience__timeline">
+    <div class="experience__line" aria-hidden="true"></div>
     {experience.map((job) => (
       <article class="experience__item">
-        <div class="experience__header">
-          <div>
-            <h3 class="experience__company">{job.company}</h3>
-            <p class="experience__title">{job.title}</p>
+        <div class="experience__dot" aria-hidden="true"></div>
+        <div class="experience__content">
+          <div class="experience__header">
+            <div>
+              <h3 class="experience__company">{job.company}</h3>
+              <p class="experience__title">{job.title}</p>
+            </div>
+            <div class="experience__meta">
+              <time datetime={job.startDate}>{formatDate(job.startDate)}</time>
+              <span aria-hidden="true">&mdash;</span>
+              {job.endDate ? (
+                <time datetime={job.endDate}>{formatDate(job.endDate)}</time>
+              ) : (
+                <span class="experience__present">Present</span>
+              )}
+              {job.location && <span class="experience__location">{job.location}</span>}
+            </div>
           </div>
-          <div class="experience__meta">
-            <time datetime={job.startDate}>{formatDate(job.startDate)}</time>
-            <span aria-hidden="true">&mdash;</span>
-            {job.endDate ? (
-              <time datetime={job.endDate}>{formatDate(job.endDate)}</time>
-            ) : (
-              <span class="experience__present">Present</span>
-            )}
-            {job.location && <span class="experience__location">{job.location}</span>}
-          </div>
+
+          {job.bullets.length > 0 && (
+            <ul class="experience__bullets">
+              {job.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          )}
+
+          {job.techTags.length > 0 && (
+            <div class="experience__tags">
+              {job.techTags.map((tag) => (
+                <span class="tech-tag">{tag}</span>
+              ))}
+            </div>
+          )}
         </div>
-
-        {job.bullets.length > 0 && (
-          <ul class="experience__bullets">
-            {job.bullets.map((bullet) => (
-              <li>{bullet}</li>
-            ))}
-          </ul>
-        )}
-
-        {job.techTags.length > 0 && (
-          <div class="experience__tags">
-            {job.techTags.map((tag) => (
-              <span class="tech-tag">{tag}</span>
-            ))}
-          </div>
-        )}
       </article>
     ))}
   </div>
 </SectionWrapper>
 
+<script>
+  function initTimelineAnimations() {
+    const items = document.querySelectorAll('.experience__item');
+    if (!items.length) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      items.forEach((item) => item.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    items.forEach((item) => observer.observe(item));
+  }
+
+  initTimelineAnimations();
+  document.addEventListener('astro:after-swap', initTimelineAnimations);
+</script>
+
 <style>
   .experience__timeline {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-10);
     max-width: 800px;
+    padding-left: var(--space-6);
+  }
+
+  /* Continuous vertical line — always visible, centered on dot */
+  .experience__line {
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--color-border-default);
   }
 
   .experience__item {
     position: relative;
-    padding-left: var(--space-6);
-    border-left: 2px solid var(--color-border-default);
   }
 
-  .experience__item::before {
+  /* Double circle — outer ring + inner dot, centered on the line */
+  .experience__dot {
+    position: absolute;
+    left: calc(-1 * var(--space-6));
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-brand);
+    background-color: var(--color-surface);
+    opacity: 0;
+    transform: translateX(-16px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+
+  .experience__dot::after {
     content: '';
     position: absolute;
-    left: -5px;
-    top: 6px;
-    width: 8px;
-    height: 8px;
+    top: 3px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
     border-radius: var(--radius-full);
     background-color: var(--color-brand);
+  }
+
+  .experience__item.is-visible .experience__dot {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Content — fades in from the right, delayed after dot lands */
+  .experience__content {
+    opacity: 0;
+    transform: translateX(30px);
+    transition:
+      opacity 0.6s ease-out 0.45s,
+      transform 0.6s ease-out 0.45s;
+  }
+
+  .experience__item.is-visible .experience__content {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .experience__dot,
+    .experience__content {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 
   .experience__header {
