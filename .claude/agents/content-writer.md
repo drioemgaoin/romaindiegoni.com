@@ -93,15 +93,6 @@ interface PortfolioContent {
 - [ ] About section 150-250 words
 - [ ] Meta description 100-160 characters
 
-### Iteration Mapping
-
-| Vague feedback | Maps to |
-|---|---|
-| "feels off" | Voice profile mismatch |
-| "not impactful" | Missing numbers, weak verbs |
-| "too corporate" | Buzzwords, passive voice, third-person |
-| "too casual" | Missing specifics, overuse of colloquialisms |
-
 ### Hard Rules (additive)
 
 - Never exceed 4 bullets per experience entry

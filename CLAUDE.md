@@ -71,7 +71,6 @@ All other active agents use the workspace version as-is.
 | `frontend-brand.md` | `{{WORKSPACE}}/agents/brand-strategist.md` | Plutchik emotion methodology, 6-phase brand workflow (custom role) |
 | `frontend-engineer.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/frontend-engineer.md` | LinkedIn build integration, content pipeline |
 | `product-manager.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/product-manager.md` | Portfolio section priorities, MVP scope |
-| `qa-engineer.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/qa-engineer.md` | LinkedIn content accuracy tests |
 | `ui-ux-designer.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/ui-ux-designer.md` | Portfolio component tree, layout patterns |
 
 ### How Override Files Work
