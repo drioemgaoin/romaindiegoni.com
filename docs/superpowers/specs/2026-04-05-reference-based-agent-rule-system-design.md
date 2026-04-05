@@ -76,15 +76,15 @@ claude-workspace/
 │   └── devops-infra.md
 ├── project/
 │   ├── landing-page/
-│   ���   ├── rules.md             # Project-type rules
+│   │   ├── rules.md             # Project-type rules
 │   │   └── agents/              # Project-type agents
 │   ├── web-app/
 │   ├── api-service/
 │   └── ...
 ├── rules/                       # Global rules
-���   ├── lifecycle/
-│   ��── orchestration/
-│   ├─�� quality-and-safety/
+│   ├── lifecycle/
+│   ├── orchestration/
+│   ├── quality-and-safety/
 │   └── technical/
 ├── README.md
 └── PROJECT_TEMPLATE.md
@@ -115,9 +115,9 @@ romaindiegoni.com/
 │   │   ├── frontend-brand.md
 │   │   ├── frontend-engineer.md
 │   │   ├── product-manager.md
-│   ��   ├── qa-engineer.md
-│   ��   └── ui-ux-designer.md
-│   ├���─ rules/                   # ONLY overrides or new rules (auto-loaded)
+│   │   ├── qa-engineer.md
+│   │   └── ui-ux-designer.md
+│   ├── rules/                   # ONLY overrides or new rules (auto-loaded)
 │   │   ├── architecture-rules.md
 │   │   ├── content-rules.md
 │   │   ├── deployment-rules.md
@@ -127,7 +127,7 @@ romaindiegoni.com/
 │   │   └── seo-rules.md
 │   └── settings.local.json
 ├── brand/
-├─��� data/
+├── data/
 ├── docs/
 ├── public/
 ├── src/
