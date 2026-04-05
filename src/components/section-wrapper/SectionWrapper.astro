@@ -13,7 +13,7 @@ const { id, label, subtitle, class: className, alt = false } = Astro.props;
 <section id={id} class:list={['section', className, { 'section--alt': alt }]} aria-labelledby={`${id}-heading`}>
   <div class="container">
     <div class="section-header">
-      <h2 id={`${id}-heading`} class="section-title">{`<${label} />`}</h2>
+      <h2 id={`${id}-heading`} class="section-title"><span class="section-title__bracket">&lt;</span>{label}<span class="section-title__bracket"> /&gt;</span></h2>
       {subtitle && <p class="section-subtitle">{subtitle}</p>}
     </div>
     <slot />
@@ -51,5 +51,9 @@ const { id, label, subtitle, class: className, alt = false } = Astro.props;
     line-height: var(--line-height-relaxed);
     color: var(--color-text-muted);
     max-width: 640px;
+  }
+
+  .section-title :global(.section-title__bracket) {
+    color: var(--color-accent);
   }
 </style>
