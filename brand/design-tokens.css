@@ -20,12 +20,14 @@
   --primitive-brand-900: #0F2039;
 
   /* Accent — Anticipation: warm amber, the forward-looking spark */
+  --primitive-accent-50:  #FDF6E8;
   --primitive-accent-400: #E5A840;
   --primitive-accent-600: #C4882A;
 
   /* Neutrals — cool-tinted greys, Linear-inspired */
   --primitive-neutral-0:   #FFFFFF;
   --primitive-neutral-50:  #F8F9FB;
+  --primitive-neutral-75:  #F5F7FA;
   --primitive-neutral-100: #F0F2F5;
   --primitive-neutral-200: #E2E6EB;
   --primitive-neutral-400: #9BA3AF;
@@ -57,11 +59,11 @@
   /* Accent */
   --color-accent:         var(--primitive-accent-600);
   --color-accent-hover:   var(--primitive-accent-400);
-  --color-accent-subtle:  #FDF6E8;
+  --color-accent-subtle:  var(--primitive-accent-50);
 
   /* Surfaces */
   --color-bg-base:        var(--primitive-neutral-0);
-  --color-bg-subtle:      #F5F7FA;
+  --color-bg-subtle:      var(--primitive-neutral-75);
   --color-bg-muted:       var(--primitive-neutral-100);
   --color-bg-emphasis:    var(--primitive-neutral-900);
   --color-bg-overlay:     rgba(26, 29, 35, 0.6);
@@ -350,116 +352,6 @@
   --btn-radius:          var(--radius-md);
   --btn-border-width:    var(--border-thin);
 
-  /* --- Input --- */
-  --input-height-sm:       32px;
-  --input-height-md:       40px;
-  --input-height-lg:       48px;
-  --input-padding-x-sm:    var(--space-3);
-  --input-padding-x-md:    var(--space-3);
-  --input-padding-x-lg:    var(--space-4);
-  --input-padding-y-sm:    var(--space-1);
-  --input-padding-y-md:    var(--space-2);
-  --input-padding-y-lg:    var(--space-3);
-  --input-font-size-sm:    var(--font-size-sm);
-  --input-font-size-md:    var(--font-size-md);
-  --input-font-size-lg:    var(--font-size-md);
-  --input-radius:          var(--radius-md);
-  --input-bg:              var(--color-bg-base);
-  --input-border:          var(--color-border-default);
-  --input-border-hover:    var(--color-border-emphasis);
-  --input-border-focus:    var(--color-brand);
-  --input-border-error:    var(--color-danger);
-  --input-text:            var(--color-text-primary);
-  --input-placeholder:     var(--color-text-muted);
-
-  /* --- Select --- */
-  --select-height-sm:      32px;
-  --select-height-md:      40px;
-  --select-height-lg:      48px;
-  --select-padding-x-sm:   var(--space-3);
-  --select-padding-x-md:   var(--space-3);
-  --select-padding-x-lg:   var(--space-4);
-  --select-padding-y-sm:   var(--space-1);
-  --select-padding-y-md:   var(--space-2);
-  --select-padding-y-lg:   var(--space-3);
-  --select-font-size-sm:   var(--font-size-sm);
-  --select-font-size-md:   var(--font-size-md);
-  --select-font-size-lg:   var(--font-size-md);
-  --select-radius:         var(--radius-md);
-  --select-chevron-size:   var(--icon-sm);
-  --select-chevron-gap:    var(--space-2);
-
-  /* --- Textarea --- */
-  --textarea-min-height-sm:  80px;
-  --textarea-min-height-md:  96px;
-  --textarea-min-height-lg:  120px;
-  --textarea-padding-x:      var(--space-3);
-  --textarea-padding-y:      var(--space-2);
-  --textarea-font-size-sm:   var(--font-size-sm);
-  --textarea-font-size-md:   var(--font-size-md);
-  --textarea-font-size-lg:   var(--font-size-md);
-  --textarea-radius:         var(--radius-md);
-
-  /* --- Checkbox / Radio --- */
-  --checkbox-size-sm:       16px;
-  --checkbox-size-md:       18px;
-  --checkbox-size-lg:       20px;
-  --checkbox-icon-size-sm:  10px;
-  --checkbox-icon-size-md:  12px;
-  --checkbox-icon-size-lg:  14px;
-  --checkbox-label-gap-sm:  var(--space-2);
-  --checkbox-label-gap-md:  var(--space-2);
-  --checkbox-label-gap-lg:  var(--space-3);
-  --checkbox-font-size-sm:  var(--font-size-sm);
-  --checkbox-font-size-md:  var(--font-size-md);
-  --checkbox-font-size-lg:  var(--font-size-md);
-
-  /* --- Switch --- */
-  --switch-track-width-sm:   36px;
-  --switch-track-width-md:   44px;
-  --switch-track-width-lg:   52px;
-  --switch-track-height-sm:  20px;
-  --switch-track-height-md:  24px;
-  --switch-track-height-lg:  28px;
-  --switch-thumb-size-sm:    16px;
-  --switch-thumb-size-md:    20px;
-  --switch-thumb-size-lg:    24px;
-
-  /* --- Badge --- */
-  --badge-height-sm:       18px;
-  --badge-height-md:       22px;
-  --badge-height-lg:       28px;
-  --badge-padding-x-sm:    var(--space-1);
-  --badge-padding-x-md:    var(--space-2);
-  --badge-padding-x-lg:    var(--space-2);
-  --badge-font-size-sm:    var(--font-size-2xs);
-  --badge-font-size-md:    var(--font-size-xs);
-  --badge-font-size-lg:    var(--font-size-sm);
-  --badge-radius:          var(--radius-full);
-
-  /* --- Avatar --- */
-  --avatar-xs:    24px;
-  --avatar-sm:    32px;
-  --avatar-md:    40px;
-  --avatar-lg:    48px;
-  --avatar-xl:    64px;
-  --avatar-2xl:   96px;
-  --avatar-font-size-xs:  var(--font-size-2xs);
-  --avatar-font-size-sm:  var(--font-size-xs);
-  --avatar-font-size-md:  var(--font-size-sm);
-  --avatar-font-size-lg:  var(--font-size-md);
-  --avatar-font-size-xl:  var(--font-size-xl);
-  --avatar-font-size-2xl: var(--font-size-3xl);
-
-  /* --- Menu Item --- */
-  --menu-item-height-sm:     32px;
-  --menu-item-height-md:     36px;
-  --menu-item-height-lg:     44px;
-  --menu-item-padding-x:     var(--space-3);
-  --menu-item-font-size-sm:  var(--font-size-sm);
-  --menu-item-font-size-md:  var(--font-size-md);
-  --menu-item-font-size-lg:  var(--font-size-md);
-
   /* --- Card --- */
   --card-padding-sm:   var(--space-4);   /* 16px */
   --card-padding-md:   var(--space-6);   /* 24px */
@@ -468,41 +360,26 @@
   --card-shadow:       var(--shadow-sm);
   --card-border:       var(--border-thin) solid var(--color-border-default);
 
-  /* --- Table --- */
-  --table-cell-padding-sm:  var(--space-2) var(--space-3);
-  --table-cell-padding-md:  var(--space-3) var(--space-4);
-  --table-cell-padding-lg:  var(--space-4) var(--space-5);
-  --table-font-size-sm:     var(--font-size-sm);
-  --table-font-size-md:     var(--font-size-md);
-  --table-font-size-lg:     var(--font-size-md);
-  --table-header-bg:        var(--color-bg-subtle);
-  --table-border:           var(--border-thin) solid var(--color-border-default);
-
-  /* --- Tooltip --- */
-  --tooltip-padding:     var(--space-2) var(--space-3);
-  --tooltip-font-size:   var(--font-size-sm);
-  --tooltip-max-width:   240px;
-  --tooltip-radius:      var(--radius-md);
-  --tooltip-shadow:      var(--shadow-md);
-
-  /* --- Toast --- */
-  --toast-padding:       var(--space-3) var(--space-4);
-  --toast-radius:        var(--radius-lg);
-  --toast-shadow:        var(--shadow-lg);
-  --toast-font-size:     var(--font-size-sm);
-  --toast-icon-size:     var(--icon-md);
-
-  /* --- Modal --- */
-  --modal-width-sm:      400px;
-  --modal-width-md:      560px;
-  --modal-width-lg:      720px;
-  --modal-width-xl:      960px;
-  --modal-padding:       var(--space-6);
 }
 
 /* =================================================================
-   DARK MODE
-   Handled entirely by .dark class on <html> (set by JS based on
-   OS preference + user toggle). No @media query — the class-based
-   approach in global.css is the single source of truth.
+   DARK MODE PRIMITIVES
+   Raw dark-palette values live here so every dark-mode semantic
+   alias (in global.css .dark) references a named token, not a
+   bare hex value. Class-based toggle handled in global.css.
    ================================================================= */
+
+.dark {
+  --primitive-neutral-75:   #1E2128;
+  --primitive-neutral-150:  #252830;
+  --primitive-neutral-350:  #353840;
+  --primitive-brand-75:     #1A2438;
+  --primitive-brand-150:    #1F3050;
+  --primitive-accent-350:   #F0BC5E;
+  --primitive-accent-75:    #2A2418;
+  --primitive-success-700:  #34D058;
+  --primitive-success-900:  #0D2818;
+  --primitive-warning-900:  #2A1E0A;
+  --primitive-danger-900:   #2A0F0F;
+  --primitive-info-900:     #0F1A2A;
+}

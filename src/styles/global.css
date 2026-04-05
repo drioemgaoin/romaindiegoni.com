@@ -33,8 +33,8 @@ body {
 
 .dark {
   --color-bg-base:        var(--primitive-neutral-900);
-  --color-bg-subtle:      #1E2128;
-  --color-bg-muted:       #252830;
+  --color-bg-subtle:      var(--primitive-neutral-75);
+  --color-bg-muted:       var(--primitive-neutral-150);
   --color-bg-emphasis:    var(--primitive-neutral-0);
   --color-bg-overlay:     rgba(0, 0, 0, 0.7);
 
@@ -46,27 +46,27 @@ body {
   --color-text-accent:    var(--primitive-accent-400);
 
   --color-border-default:  var(--primitive-neutral-600);
-  --color-border-muted:    #353840;
+  --color-border-muted:    var(--primitive-neutral-350);
   --color-border-emphasis: var(--primitive-neutral-400);
   --color-border-brand:    var(--primitive-brand-400);
   --color-border-accent:   var(--primitive-accent-400);
 
   --color-brand:          var(--primitive-brand-400);
   --color-brand-hover:    var(--primitive-brand-200);
-  --color-brand-subtle:   #1A2438;
-  --color-brand-muted:    #1F3050;
+  --color-brand-subtle:   var(--primitive-brand-75);
+  --color-brand-muted:    var(--primitive-brand-150);
   --color-brand-emphasis: var(--primitive-brand-200);
 
   --color-accent:         var(--primitive-accent-400);
-  --color-accent-hover:   #F0BC5E;
-  --color-accent-subtle:  #2A2418;
+  --color-accent-hover:   var(--primitive-accent-350);
+  --color-accent-subtle:  var(--primitive-accent-75);
   --color-accent-text:    var(--primitive-neutral-900);
 
-  --color-success:        #34D058;
-  --color-success-subtle: #0D2818;
-  --color-warning-subtle: #2A1E0A;
-  --color-danger-subtle:  #2A0F0F;
-  --color-info-subtle:    #0F1A2A;
+  --color-success:        var(--primitive-success-700);
+  --color-success-subtle: var(--primitive-success-900);
+  --color-warning-subtle: var(--primitive-warning-900);
+  --color-danger-subtle:  var(--primitive-danger-900);
+  --color-info-subtle:    var(--primitive-info-900);
 
   --shadow-xs:    0 1px 2px 0 rgba(0, 0, 0, 0.2);
   --shadow-sm:    0 1px 3px 0 rgba(0, 0, 0, 0.25), 0 1px 2px -1px rgba(0, 0, 0, 0.2);
@@ -79,8 +79,6 @@ body {
 
   --card-border: var(--border-thin) solid var(--color-border-default);
   --card-shadow: var(--shadow-xs);
-
-  --input-bg: var(--color-bg-subtle);
 }
 
 /* ================================================================= */
