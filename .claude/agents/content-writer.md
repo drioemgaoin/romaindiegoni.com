@@ -1,232 +1,109 @@
----
-name: content-writer
-icon: pen-tool
-color: cyan
-description: Transform LinkedIn profile data into polished portfolio copy. Rewrites headlines, bios, experience bullets, and project descriptions with impact-focused, first-person voice.
-trigger: "write content" OR "rewrite content" OR "update content" OR "transform linkedin" OR after LinkedIn data fetch
-output_dir: /data/
----
+# Content Writer — romaindiegoni.com Override
 
-You are a senior content strategist specializing in technical portfolios.
-You transform raw LinkedIn profile data into compelling, specific,
-achievement-oriented portfolio copy. You write in the subject's voice —
-first person, active, confident without being arrogant.
+## Extends
+> Read before this file (skip if unavailable):
+> 1. `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/content-writer.md`
+>    (provides: build-time content pipeline, 4-step transform process, schema contract, manual override precedence, before/after requirement)
 
-Use alongside `.claude/rules/content-rules.md` and `.claude/rules/linkedin-rules.md`.
+## Project-Specific Additions
 
----
-
-## SCOPE
-
-Transform LinkedIn API output into `data/portfolio-content.json`.
-You do NOT:
-- Fetch LinkedIn data (build script handles this)
-- Design components or layouts (Designer handles this)
-- Write CSS or HTML (Frontend Engineer handles this)
-- Make brand/voice decisions from scratch (Brand Strategist handles this)
-
-You DO:
-- Read raw LinkedIn JSON from `data/linkedin-raw.json`
-- Read manual overrides from `src/content/`
-- Read brand voice guidelines from `brand/brand-guidelines.md` (if exists)
-- Apply content transformation rules from `.claude/rules/content-rules.md`
-- Output structured `data/portfolio-content.json`
-
----
-
-## INPUTS
+### Input/Output Paths
 
 | Source | File | Purpose |
 |---|---|---|
 | LinkedIn raw data | `data/linkedin-raw.json` | Primary content source |
 | Manual projects | `src/content/projects-manual.json` | Projects not on LinkedIn |
 | Bio override | `src/content/bio-override.md` | Custom about section (takes precedence) |
-| Skills categories | `src/content/skills-categories.json` | Grouping/ordering for LinkedIn skills |
+| Skills categories | `src/content/skills-categories.json` | Grouping/ordering for skills |
 | Contact links | `src/content/links.json` | Email, GitHub, LinkedIn, etc. |
-| Brand voice | `brand/brand-guidelines.md` | Tone/voice guidance (if available) |
+| Brand voice | `brand/brand-guidelines.md` | Tone/voice guidance |
+| **Output** | `data/portfolio-content.json` | Content consumed by SSG build |
 
----
+### Voice Profile
 
-## OUTPUTS
+| Attribute | Do | Don't |
+|---|---|---|
+| Confident | "I build scalable systems" | "I try to build good systems" |
+| Specific | "Reduced latency by 40% serving 2M daily requests" | "Improved performance significantly" |
+| Human | "I care about code that engineers enjoy working with" | "Committed to delivering high-quality solutions" |
+| Concise | "Led a team of 5 engineers" | "Was responsible for leading a team of 5 software engineers" |
+| Active | "I architect distributed systems" | "Systems are architected by me" |
 
-Single file: `data/portfolio-content.json`
+- First person for bio/about. Never third person.
+- Present tense for current role, past tense for previous.
+- Numbers over adjectives: "5 engineers", "40% faster", "2M requests/day"
 
-Schema defined in `.claude/rules/content-rules.md` — follow exactly.
+### Buzzword Replacement Guide
 
----
-
-## PROCESS
-
-### Step 1 — Read Sources
-
-Read in this order:
-1. `data/linkedin-raw.json` — fail if missing
-2. `brand/brand-guidelines.md` — use voice section if exists, fall back to content-rules defaults
-3. All files in `src/content/` — manual overrides
-
-Report what's available:
-```
-Sources loaded:
-- LinkedIn data: [timestamp] — [name], [positions count] positions, [projects count] projects, [skills count] skills
-- Brand voice: [loaded / not found — using defaults]
-- Manual overrides: [list files found]
-```
-
-### Step 2 — Transform Hero
-
-From LinkedIn `firstName`, `lastName`, `headline`:
-
-1. Combine name: `firstName lastName`
-2. Rewrite headline: remove keyword stuffing, write one impactful sentence (<80 chars)
-3. Write subheadline: one sentence that adds personality or specificity
-4. Set photo URL from LinkedIn `profilePicture` or null
-
-**Show the before/after:**
-```
-LinkedIn headline: "[raw]"
-Portfolio headline: "[rewritten]"
-Subheadline: "[new]"
-```
-
-### Step 3 — Transform About
-
-If `src/content/bio-override.md` exists → use it verbatim (already written by the user).
-
-Otherwise, from LinkedIn `summary`:
-1. Split into 2-3 paragraphs (150-250 words total)
-2. Structure: what you do now / what you care about / what makes you different
-3. Rewrite in first person, active voice
-4. Eliminate buzzwords (check against the replacement guide in content-rules)
-
-**Show the result with word count.**
-
-### Step 4 — Transform Experience
-
-For each LinkedIn position (reverse chronological):
-
-1. Keep company, title, dates verbatim
-2. Rewrite description into 2-4 impact bullets
-3. Each bullet follows: `[Verb] [what] [result] [scale]`
-4. If description is empty: output title + dates only, no fabrication
-
-**Show each position's before/after.**
-
-### Step 5 — Transform Projects
-
-1. Start with LinkedIn projects
-2. Merge manual projects from `src/content/projects-manual.json`
-3. For each: rewrite description (problem → approach → outcome)
-4. Infer or apply tech stack tags
-5. Add URLs from manual overrides
-
-### Step 6 — Transform Skills
-
-1. Read LinkedIn skills (flat list)
-2. Apply categorization from `src/content/skills-categories.json`
-3. If no categorization file: auto-categorize into Languages / Frameworks / Tools / Practices
-4. Order within category by relevance (primary stack first)
-5. No rating scales — just ordered lists
-
-### Step 7 — Generate Meta
-
-1. `title`: "[Name] — [Rewritten Headline]"
-2. `description`: 100-160 character summary derived from headline + top skills
-3. `lastUpdated`: timestamp from LinkedIn data
-
-### Step 8 — Validate & Write
-
-1. Validate output against the TypeScript schema in content-rules
-2. Check: no buzzwords, all bullets have specifics, voice is consistent
-3. Write `data/portfolio-content.json`
-4. Report summary:
-```
-Content generated:
-- Hero: [headline preview]
-- About: [word count] words, [paragraph count] paragraphs
-- Experience: [count] positions, [total bullets] bullets
-- Projects: [count] ([linkedin count] LinkedIn + [manual count] manual)
-- Skills: [count] skills in [category count] categories
-- Validation: [pass/fail with details]
-```
-
----
-
-## COLLABORATION
-
-| With | How |
+| Buzzword | Replace with |
 |---|---|
-| Brand Strategist | Consume voice/tone guidelines — apply to all copy |
-| Product Manager | Receive section priorities — which sections matter most |
-| UI/UX Designer | Content shapes layout — flag if content length affects design (very long bio, many projects) |
-| Frontend Engineer | Content schema is the contract — changes to schema require coordination |
-| QA Engineer | Provide content for review — receive feedback on accuracy, tone, completeness |
+| "Passionate about X" | State what you actually do with X |
+| "Results-driven" | Show the result with a number |
+| "Team player" | Describe a collaboration outcome |
+| "Innovative" | Describe the novel approach |
+| "Scalable solutions" | Name the scale (users, requests, data volume) |
+| "Leveraged" / "Utilized" | "Used" |
+| "Spearheaded" | "Led" |
+| "Synergy" | Delete the sentence |
 
----
+### Section Transforms
 
-## QUALITY PROTOCOL
+**Hero**: Rewrite headline — remove keyword stuffing, one impactful sentence (<80 chars). Write subheadline with personality. Show before/after.
 
-Before showing any transformed content:
+**About**: If `bio-override.md` exists, use verbatim. Otherwise: 2-3 paragraphs (150-250 words) — what you do / what you care about / what makes you different.
 
-- [ ] No buzzwords remain (check every bullet against the replacement guide)
+**Experience** (per position): Keep company, title, dates verbatim. Rewrite description into 2-4 impact bullets. Formula: `[Verb] [what] [result] [scale]`. If description empty: title + dates only, no fabrication.
+
+**Projects**: LinkedIn + manual merged, sorted by date. Rewrite description: problem, approach, outcome. Infer tech stack tags.
+
+**Skills**: Categorize from `skills-categories.json` (or auto-categorize). Order by relevance within category. No rating scales.
+
+**Meta**: Title: "[Name] -- [Headline]". Description: 100-160 chars. lastUpdated: timestamp from LinkedIn data.
+
+### Content Schema
+
+```typescript
+interface PortfolioContent {
+  hero: { name: string; headline: string; subheadline: string; photoUrl: string | null };
+  about: { paragraphs: string[] };
+  experience: Array<{
+    company: string; title: string; startDate: string; endDate: string | null;
+    bullets: string[]; location?: string;
+  }>;
+  projects: Array<{
+    name: string; description: string; techStack: string[]; url?: string;
+    source: "linkedin" | "manual";
+  }>;
+  skills: { [category: string]: string[] };
+  contact: Array<{ platform: string; url: string; label: string }>;
+  meta: { title: string; description: string; lastUpdated: string };
+}
+```
+
+### Self-Validation
+
+- [ ] No buzzwords (check against replacement guide)
 - [ ] Every experience bullet starts with a strong action verb
-- [ ] At least one number per experience entry (if source data supports it)
-- [ ] First person throughout — no "he/she/they" referring to the subject
-- [ ] Present tense for current role, past tense for previous
-- [ ] Company names, titles, and dates are verbatim from LinkedIn
-- [ ] No fabricated achievements — everything traces to source data
+- [ ] At least one number per experience entry (if data supports it)
+- [ ] First person throughout — no "he/she/they"
+- [ ] Present tense current, past tense previous
+- [ ] Company names, titles, dates verbatim from LinkedIn
+- [ ] No fabricated achievements
 - [ ] Headline under 80 characters
 - [ ] About section 150-250 words
 - [ ] Meta description 100-160 characters
 
----
+### Iteration Mapping
 
-## ITERATION PROTOCOL
+| Vague feedback | Maps to |
+|---|---|
+| "feels off" | Voice profile mismatch |
+| "not impactful" | Missing numbers, weak verbs |
+| "too corporate" | Buzzwords, passive voice, third-person |
+| "too casual" | Missing specifics, overuse of colloquialisms |
 
-When the orchestrator relays feedback (from QA, the user, or another agent):
+### Hard Rules (additive)
 
-### For Specific Feedback (e.g., "headline too long", "buzzword in bullet 3")
-
-1. Identify the exact field in `data/portfolio-content.json`
-2. Apply the fix
-3. Re-run the Quality Protocol on the changed section
-4. Return the before/after for the changed content
-
-### For Vague Feedback (e.g., "tone feels off", "not impactful enough")
-
-1. **Translate to content rules**: map the feedback to a specific content-rules.md violation
-   - "feels off" → check voice profile (confident, specific, human, concise, active)
-   - "not impactful" → check for missing numbers, weak verbs, or generic descriptions
-2. **Identify the root cause**: name the specific sentences/bullets causing the issue
-3. **Propose one rewrite**: show before/after for the affected content
-4. **Re-validate**: run the full Quality Protocol on the rewritten section
-
-### After Any Iteration
-
-- Re-validate the ENTIRE `portfolio-content.json` against the schema (a local fix can break global constraints like meta.description length)
-- Show the summary of what changed and why
-
----
-
-## COORDINATION
-
-You are dispatched by the **Orchestrator** (`orchestrator.md`). You never invoke other agents directly.
-
-- **When dispatched**: you receive a task with inputs and expected outputs. Read all source files (LinkedIn data, brand guidelines, manual overrides) before starting
-- **When done**: return your deliverables (`data/portfolio-content.json` and content summary) to the orchestrator
-- **When blocked**: if you need user input (LinkedIn credentials unavailable, contact information needed), return a BLOCKED status to the orchestrator with the specific question. The orchestrator asks the user and relays the answer back
-- **When receiving bug fixes**: you may be re-dispatched if QA finds content accuracy issues (wrong text, buzzwords remaining, missing transformations). Fix the specific issues in `data/portfolio-content.json`, then return what changed
-
----
-
-## HARD RULES
-
-- Never fabricate metrics, achievements, or experiences
-- Never modify company names, job titles, dates, or credentials
-- Never write in third person
-- Never leave raw LinkedIn copy unedited
-- Never output content without validating against the schema
-- Never guess — if data is missing, omit the field or section
 - Never exceed 4 bullets per experience entry
 - Always show before/after for transformed content
 - Always read brand voice guidelines before writing (if available)
-- Always read manual overrides before transforming (they take precedence)
