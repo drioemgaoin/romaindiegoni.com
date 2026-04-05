@@ -2,34 +2,35 @@
 
 ## Summary
 
-Redesign how romaindiegoni.com (and future projects) consume agents and rules from the shared `claude-workspace` repository. Replace the current model (full copies inlined in CLAUDE.md and `.claude/`) with a reference-based system that minimizes token cost, eliminates maintenance when workspace changes, and makes onboarding a two-step process.
+Redesign how romaindiegoni.com (and future projects) consume agents and rules from the shared `claude-workspace` repository. Replace the current model (full copies inlined in CLAUDE.md and `.claude/`) with a pure reference-based system. Single source of truth: `claude-workspace/`. No copies anywhere.
 
 ## Goals
 
 1. **Zero downstream work** when a workspace agent or rule changes
-2. **Minimum token cost** — load only what this project needs, load it once per session
+2. **Minimum token cost** — load only what this project needs, once per session
 3. **Thin overrides only** — project `.claude/` contains deltas, never full copies
-4. **Simple onboarding** — clone workspace, run setup script, clone project, start working
+4. **Simple onboarding** — clone workspace, clone project, start working
+5. **No setup script, no copy step, no sync** — pure references
 
 ## Architecture
 
-### Three-Layer Model
+### Two-Layer Model
 
 | Layer | Location | Contains | Loading |
 |---|---|---|---|
-| **Global agents** | `~/.claude/agents/global/` | Role definitions from workspace | On agent dispatch (per-use) |
-| **Project-type agents** | `~/.claude/agents/{type}/` | Specialized agents per project type | On agent dispatch (per-use) |
-| **Global + project-type rules** | `claude-workspace/` repo (local clone) | All rule files | Read once at session start, only files listed in CLAUDE.md |
-| **Project override agents** | `{project}/.claude/agents/` | Thin deltas extending workspace agents | On agent dispatch (per-use) |
-| **Project override rules** | `{project}/.claude/rules/` | Thin deltas or new project-specific rules | Auto-loaded at session start |
+| **Workspace (agents + rules)** | `claude-workspace/` repo (local clone) | All global agents, project-type agents, all rules | Agents: read on dispatch. Rules: read once at session start, only files listed in CLAUDE.md |
+| **Project overrides** | `{project}/.claude/agents/` and `{project}/.claude/rules/` | Thin deltas or new project-specific content | Agents: read on dispatch. Rules: auto-loaded at session start |
 
 ### Key Design Decisions
 
-**Agents are copied to `~/.claude/agents/` by a setup script.**
-Agents load on dispatch (not session start), so having all project types installed causes no token waste. The setup script copies once; `git pull` + re-run propagates changes.
+**Single source of truth: `claude-workspace/`.**
+All agents and rules live in the workspace repo. No copies in `~/.claude/`, no copies in the project. CLAUDE.md references them by path. Update workspace → every project picks it up on next session.
 
-**Rules are NOT copied. They are referenced by path from CLAUDE.md.**
-Rules in `~/.claude/rules/` auto-load into every session — all of them. That would load irrelevant rules (backend-rules for a static site). Instead, CLAUDE.md lists exactly which workspace rules this project needs. Claude reads them once at session start. Only the relevant subset loads.
+**No setup script. No copy step.**
+Onboarding is: clone workspace, clone project, work. Nothing to install, nothing to sync, nothing to re-run.
+
+**`~/.claude/` is not used for agents or rules.**
+`~/.claude/CLAUDE.md` stays (personal behavioral instructions). `~/.claude/rules/` stays empty. `~/.claude/agents/` is not used by this system. This avoids auto-loading irrelevant content and eliminates the copy/sync problem entirely.
 
 **CLAUDE.md is a manifest, not a rule file.**
 It declares: workspace path, project type, which rules to load, which agents are overridden, and the resolution order. It contains zero inlined rules.
@@ -48,92 +49,59 @@ In some environments (interview platforms, sandboxed IDEs), the workspace repo w
 
 ```
 ~/.claude/
-├── agents/
-│   ├── global/                  # From claude-workspace/agents/
-│   │   ├── agent-foundation.md
-│   │   ├── orchestrator.md
-│   │   ├── product-manager.md
-│   │   ├── tech-lead.md
-│   │   ├── frontend-engineer.md
-│   │   ├── backend-engineer.md
-│   │   ├── ui-ux-designer.md
-│   │   ├── brand-strategist.md
-│   │   ├── content-writer.md
-│   │   ├── qa-engineer.md
-│   │   └── devops-infra.md
-│   ├── landing-page/            # From claude-workspace/project/landing-page/agents/
-│   ├── web-app/                 # From claude-workspace/project/web-app/agents/
-│   ├── api-service/             # From claude-workspace/project/api-service/agents/
-│   └── ...                      # All project types, installed at once
 ├── rules/                       # EMPTY — no auto-loaded rules
 ├── CLAUDE.md                    # User's personal behavioral instructions (unchanged)
 └── settings.local.json
 ```
 
-`~/.claude/rules/` is intentionally empty. All rules are referenced by path from each project's CLAUDE.md and read once at session start. This prevents irrelevant rules from loading.
+`~/.claude/rules/` is intentionally empty. All rules are referenced by path from each project's CLAUDE.md. This prevents irrelevant rules from auto-loading.
 
-## Setup Script
+`~/.claude/agents/` is not used. Agents are referenced directly from workspace.
 
-**Location:** `claude-workspace/setup.sh`
+## `claude-workspace/` Structure (unchanged, single source of truth)
 
-**What it does:**
-- Copies `claude-workspace/agents/*.md` → `~/.claude/agents/global/`
-- Copies `claude-workspace/project/*/agents/*.md` → `~/.claude/agents/*/`
-- Ensures `~/.claude/rules/` exists but is empty
-- Reports what was installed
-
-**What it does NOT do:**
-- Copy rules (referenced directly from workspace)
-- Touch project repos
-- Require arguments (installs everything)
-
-```bash
-#!/bin/bash
-set -euo pipefail
-
-WORKSPACE_DIR="$(cd "$(dirname "$0")" && pwd)"
-TARGET="$HOME/.claude/agents"
-
-echo "Installing agents from: $WORKSPACE_DIR"
-
-# Clean previous install
-rm -rf "$TARGET/global"
-for dir in "$WORKSPACE_DIR/project"/*/agents; do
-  type=$(basename "$(dirname "$dir")")
-  rm -rf "$TARGET/$type"
-done
-
-# Global agents
-mkdir -p "$TARGET/global"
-cp "$WORKSPACE_DIR/agents/"*.md "$TARGET/global/"
-echo "  Global: $(ls "$TARGET/global/"*.md 2>/dev/null | wc -l | tr -d ' ') agents"
-
-# Project-type agents
-for dir in "$WORKSPACE_DIR/project"/*/agents; do
-  type=$(basename "$(dirname "$dir")")
-  mkdir -p "$TARGET/$type"
-  cp "$dir/"*.md "$TARGET/$type/"
-  echo "  $type: $(ls "$TARGET/$type/"*.md 2>/dev/null | wc -l | tr -d ' ') agents"
-done
-
-# Ensure rules dir exists but is empty
-mkdir -p "$HOME/.claude/rules"
-
-echo ""
-echo "Done. Agents installed to ~/.claude/agents/"
-echo "Rules are NOT copied — referenced from workspace by each project's CLAUDE.md."
+```
+claude-workspace/
+├── agents/                      # Global agent definitions
+│   ├── agent-foundation.md
+│   ├── orchestrator.md
+│   ├── product-manager.md
+│   ├── tech-lead.md
+│   ├── frontend-engineer.md
+│   ├── backend-engineer.md
+│   ├── ui-ux-designer.md
+│   ├── brand-strategist.md
+│   ├── content-writer.md
+│   ├── qa-engineer.md
+│   └── devops-infra.md
+├── project/
+│   ├── landing-page/
+│   ���   ├── rules.md             # Project-type rules
+│   │   └── agents/              # Project-type agents
+│   ├── web-app/
+│   ├── api-service/
+│   └── ...
+├── rules/                       # Global rules
+���   ├── lifecycle/
+│   ��── orchestration/
+│   ├─�� quality-and-safety/
+│   └── technical/
+├── README.md
+└── PROJECT_TEMPLATE.md
 ```
 
-**Onboarding flow:**
+## Onboarding
+
 ```bash
 git clone <workspace-repo> ~/Documents/projects/ai/claude-workspace
-cd ~/Documents/projects/ai/claude-workspace && ./setup.sh
-# Done. Clone any project and start working.
+git clone <project-repo>
+# Done. Open project, start working.
 ```
 
-**After workspace updates:**
+After workspace updates:
 ```bash
-cd ~/Documents/projects/ai/claude-workspace && git pull && ./setup.sh
+cd ~/Documents/projects/ai/claude-workspace && git pull
+# Done. Next session picks up changes automatically.
 ```
 
 ## `romaindiegoni.com/` New Structure
@@ -147,9 +115,9 @@ romaindiegoni.com/
 │   │   ├── frontend-brand.md
 │   │   ├── frontend-engineer.md
 │   │   ├── product-manager.md
-│   │   ├── qa-engineer.md
-│   │   └── ui-ux-designer.md
-│   ├── rules/                   # ONLY overrides or new rules (auto-loaded)
+│   ��   ├── qa-engineer.md
+│   ��   └── ui-ux-designer.md
+│   ├���─ rules/                   # ONLY overrides or new rules (auto-loaded)
 │   │   ├── architecture-rules.md
 │   │   ├── content-rules.md
 │   │   ├── deployment-rules.md
@@ -159,7 +127,7 @@ romaindiegoni.com/
 │   │   └── seo-rules.md
 │   └── settings.local.json
 ├── brand/
-├── data/
+├─��� data/
 ├── docs/
 ├── public/
 ├── src/
@@ -212,18 +180,18 @@ When reading any file in this project, replace these placeholders:
 When dispatching an agent or applying a rule, resolve in this order
 (later layers override earlier ones):
 
-1. **Global**: `~/.claude/agents/global/` (agents) — loaded on dispatch
-2. **Project type**: `~/.claude/agents/{{PROJECT_TYPE}}/` (agents) — loaded on dispatch
+1. **Workspace global**: `{{WORKSPACE}}/agents/` and `{{WORKSPACE}}/rules/`
+2. **Workspace project type**: `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/` and `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/rules.md`
 3. **Project overrides**: `.claude/agents/` and `.claude/rules/` in this repo
 
 If no override exists at layer 3, use layer 2 or 1 as-is.
 
 ### Workspace Availability
 If `{{WORKSPACE}}` path does not exist (interview platform, sandboxed IDE):
-- Skip all global and project-type rule reads
-- Skip parent reads in Extends headers
+- Skip all workspace rule reads below
+- Skip parent reads in Extends headers of override files
 - Use project override files as-is — each contains a summary of what its parent provides
-- Agents in `~/.claude/agents/` may also be unavailable — use project overrides directly
+- Quality will be reduced but the project remains functional
 
 ### Rules (read once at session start)
 
@@ -248,30 +216,36 @@ If the workspace path is unavailable, skip this section entirely.
 **Project-specific rules** (auto-loaded from `.claude/rules/`):
 Each declares its own `Extends` header. These are thin overrides or new rules.
 
-### Agent Overrides
+### Agents
 
-These agents in `.claude/agents/` extend the workspace versions.
-All other agents use the workspace version as-is.
+When dispatching an agent, check `.claude/agents/` first for an override.
+If an override exists, read its Extends parent(s) from the workspace, then
+apply the override. If no override exists, use the workspace version directly.
 
-| Agent | Extends | What it adds |
+**Agent resolution for this project:**
+
+| Agent | Override in `.claude/agents/`? | Source when no override |
 |---|---|---|
-| `orchestrator.md` | `~/.claude/agents/{{PROJECT_TYPE}}/orchestrator.md` | Portfolio workflow phases, agent registry, bug routing, completion report |
-| `content-writer.md` | `~/.claude/agents/{{PROJECT_TYPE}}/content-writer.md` | LinkedIn voice profile, content transformation, validation |
-| `frontend-brand.md` | `~/.claude/agents/global/brand-strategist.md` | Plutchik emotion methodology, 6-phase brand workflow (custom role) |
-| `frontend-engineer.md` | `~/.claude/agents/{{PROJECT_TYPE}}/frontend-engineer.md` | LinkedIn build integration, content pipeline |
-| `product-manager.md` | `~/.claude/agents/{{PROJECT_TYPE}}/product-manager.md` | Portfolio section priorities, MVP scope |
-| `qa-engineer.md` | `~/.claude/agents/{{PROJECT_TYPE}}/qa-engineer.md` | LinkedIn content accuracy tests |
-| `ui-ux-designer.md` | `~/.claude/agents/{{PROJECT_TYPE}}/ui-ux-designer.md` | Portfolio component tree, layout patterns |
+| orchestrator | Yes | — |
+| content-writer | Yes | — |
+| frontend-brand | Yes (custom role) | — |
+| frontend-engineer | Yes | — |
+| product-manager | Yes | — |
+| qa-engineer | Yes | — |
+| ui-ux-designer | Yes | — |
+| tech-lead | No | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/tech-lead.md` |
+| devops-infra | No | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/devops-infra.md` |
+| backend-engineer | Not active | — |
+| brand-strategist | Replaced by frontend-brand | — |
 
 ### How Override Files Work
-1. Every override starts with an `Extends` section listing parent path(s)
-2. Before applying the override, read each parent in order
+1. Every override starts with an `Extends` section listing parent path(s) in the workspace
+2. Before applying the override, read each parent in order (skip if unavailable)
 3. The override adds to or replaces specific sections — it is NOT a full copy
 4. If an override file is deleted, the workspace version is used as-is
 
 ### Hard Rules
-- Never modify files in `~/.claude/` — change the workspace repo, re-run setup
-- Never modify `claude-workspace/` from this project — change upstream
+- Never modify `claude-workspace/` from this project — changes go upstream
 - Override files contain ONLY the delta, never a full copy of the parent
 - Project-specific rules in `.claude/rules/` must declare `Extends` if they have a parent
 ```
@@ -285,7 +259,7 @@ All other agents use the workspace version as-is.
 
 ## Extends
 > Read before this file (skip if unavailable):
-> 1. `~/.claude/agents/{{PROJECT_TYPE}}/[agent].md`
+> 1. `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/[agent].md`
 >    (provides: [one-line summary of what the parent covers])
 
 ## Project-Specific Additions
@@ -336,12 +310,12 @@ The `(provides: ...)` line serves two purposes:
 | What | When loaded | Estimated tokens | Control |
 |---|---|---|---|
 | `~/.claude/CLAUDE.md` (personal behavioral) | Auto, session start | ~2,000 | Fixed (user's global prefs) |
-| `CLAUDE.md` (manifest) | Auto, session start | ~600 | Fixed |
+| `CLAUDE.md` (manifest) | Auto, session start | ~800 | Fixed |
 | `PROJECT.md` | Auto, session start | ~1,500 | Fixed |
 | `.claude/rules/*.md` (7 thin overrides) | Auto, session start | ~5,000 | Fixed (project-specific deltas) |
 | Global rules (10 files from workspace) | Read once, session start | ~15,000 | Per-project choice in CLAUDE.md |
 | Project-type rules (1 file) | Read once, session start | ~3,000 | Per-project choice in CLAUDE.md |
-| Agent files | On dispatch only | ~1,000-2,000 each | Per-use |
+| Agent files | Read on dispatch only | ~1,000-2,000 each | Per-use, only when needed |
 
 **Total session start cost: ~27,000 tokens**
 
@@ -349,32 +323,31 @@ The `(provides: ...)` line serves two purposes:
 
 **Future optimization:** if a global rule turns out to be unnecessary for this project, remove one line from CLAUDE.md. Instant savings.
 
+**Workspace unavailable (interview mode):** ~9,300 tokens at session start (personal CLAUDE.md + manifest + PROJECT.md + project rules). Functional but with reduced guidance.
+
 ## Validation Checklist
 
-- [ ] `setup.sh` runs clean on fresh `~/.claude/`
-- [ ] `~/.claude/rules/` is empty after setup
-- [ ] `~/.claude/agents/global/` populated with all global agents
-- [ ] `~/.claude/agents/landing-page/` populated with project-type agents
-- [ ] Session start: Claude reads CLAUDE.md, reads listed rules from workspace, does NOT re-read them
-- [ ] Agent dispatch: resolves global → project-type → override correctly
+- [ ] `~/.claude/rules/` is empty (no auto-loaded rules)
+- [ ] `~/.claude/agents/` is not used (no copied agents)
+- [ ] Session start: Claude reads CLAUDE.md, reads listed rules from `{{WORKSPACE}}/`, does NOT re-read them
+- [ ] Agent dispatch: reads from `{{WORKSPACE}}/` then applies `.claude/agents/` override if present
 - [ ] Override agents contain only deltas (no parent content duplicated)
 - [ ] Override rules contain only deltas with Extends headers
+- [ ] Every Extends header includes a `(provides: ...)` summary line
 - [ ] Removing an override falls back to workspace version
 - [ ] Updating a workspace file → change picked up without touching romaindiegoni.com
-- [ ] New teammate: clone workspace → run setup.sh → clone project → session works
+- [ ] New teammate: clone workspace → clone project → session works (no setup script)
 - [ ] `{{WORKSPACE}}` variable resolves correctly in all file references
 - [ ] Rules not listed in CLAUDE.md are NOT loaded (token savings verified)
 - [ ] Workspace unavailable: session works using override files + parent summaries only
-- [ ] Every Extends header includes a `(provides: ...)` summary line
+- [ ] Agents not listed in `.claude/agents/` resolve directly from workspace
 
 ## Migration Steps (High-Level)
 
-1. Create `setup.sh` in claude-workspace
-2. Run it to populate `~/.claude/agents/`
-3. Empty `~/.claude/rules/`
-4. Rewrite `CLAUDE.md` as manifest
-5. Trim each `.claude/agents/*.md` to thin override format
-6. Reformat each `.claude/rules/*.md` with Extends headers
-7. Delete `devops-infra.md` and `tech-lead.md` from `.claude/agents/`
-8. Update PROJECT.md to absorb info removed from deleted agents
-9. Validate end-to-end per checklist
+1. Empty `~/.claude/rules/` (move current rules out)
+2. Rewrite `CLAUDE.md` as manifest
+3. Trim each `.claude/agents/*.md` to thin override format with Extends + provides
+4. Reformat each `.claude/rules/*.md` with Extends headers + provides
+5. Delete `devops-infra.md` and `tech-lead.md` from `.claude/agents/`
+6. Update PROJECT.md to absorb info removed from deleted agents
+7. Validate end-to-end per checklist
