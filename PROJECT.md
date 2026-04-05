@@ -8,7 +8,7 @@ Personal website for Romain Diegoni, a senior software engineer. A single-page s
 - Showcase career experience, technical skills, and personal projects in one place
 - Provide a fast, accessible, SEO-optimized site that ranks on page 1 for "Romain Diegoni" searches
 - Score 90+ on all Lighthouse categories (Performance, Accessibility, Best Practices, SEO)
-- Offer a clear way for visitors to get in touch via email
+- Offer a clear way for visitors to get in touch via email and book calls via Calendly
 
 ## Target Audience
 
@@ -42,12 +42,12 @@ Personal website for Romain Diegoni, a senior software engineer. A single-page s
 | Name             | Description                   | Value                                            |
 | ---------------- | ----------------------------- | ------------------------------------------------ |
 | Language         | Primary programming language  | TypeScript 5                                     |
-| Framework        | Application framework (SSG)   | TBD — requires ADR-001                           |
+| Framework        | Application framework (SSG)   | Astro — ADR-001 pending formal write-up          |
 | Database         | Persistent data storage       | N/A (static site)                                |
 | Auth Provider    | User authentication service   | N/A                                              |
-| Hosting Platform | Where the project is deployed | TBD — requires ADR-002                           |
+| Hosting Platform | Where the project is deployed | Cloudflare Pages — ADR-002 pending formal write-up |
 | Package Manager  | Dependency management tool    | npm                                              |
-| Test Framework   | Testing tools                 | TBD — resolved with framework selection          |
+| Test Framework   | Testing tools                 | TBD — resolved with Astro setup                  |
 | Repo URL         | Remote git repository         | https://github.com/drioemgaoin/romaindiegoni.com |
 
 ## Configuration
@@ -88,14 +88,19 @@ Personal website for Romain Diegoni, a senior software engineer. A single-page s
 
 ## Sections / Features
 
-| Section    | Description                                                | Data source                               |
-| ---------- | ---------------------------------------------------------- | ----------------------------------------- |
-| Hero       | Name, headline, subheadline, profile photo, primary CTA    | LinkedIn profile + content transformation |
-| About      | 2-3 paragraph bio — who you are, what you care about       | LinkedIn summary or manual bio override   |
-| Experience | Career timeline with impact-focused bullet points          | LinkedIn positions                        |
-| Projects   | Personal/side project cards with tech stack tags and links | LinkedIn projects + manual additions      |
-| Skills     | Categorized, ordered technical skills                      | LinkedIn skills + manual categorization   |
-| Contact    | Email, LinkedIn, GitHub links with clear CTA               | Manual (`src/content/links.json`)         |
+> **Design decisions**: see `docs/design-decisions.md` for full rationale and binding constraints for all agents.
+
+| Section       | Description                                                          | Data source                               |
+| ------------- | -------------------------------------------------------------------- | ----------------------------------------- |
+| Hero          | Photo, benefit-first headline, brand tagline subheadline, CTAs (incl. resume download), social links | LinkedIn profile + content transformation |
+| About         | 2-3 paragraph bio + "outside of code" personal line                  | LinkedIn summary or manual bio override   |
+| Experience    | Career timeline with inline tech tags per role                       | LinkedIn positions                        |
+| By the Numbers | 3-5 quantified career stats                                        | Manual (`src/content/`)                   |
+| Featured Work | Company impact stories + GitHub repos (extensible to future content) | LinkedIn projects + manual additions      |
+| Contact       | "Book a Call" (Calendly link) + "Send a Message" (mailto)           | Manual (`src/content/links.json`)         |
+| Footer        | Copyright + "Designed to work. Built to last."                       | Static                                    |
+
+**Removed**: standalone Skills section (skills appear as inline tech tags in Experience). See `docs/design-decisions.md`.
 
 ## Data Flow
 
@@ -109,11 +114,12 @@ LinkedIn API → fetch script → data/linkedin-raw.json
                                      ↓
 Manual overrides (src/content/) → merge → data/portfolio-content.json
                                                 ↓
-                                         SSG framework (TBD)
-                                                ↓
-                                           dist/ (HTML, CSS, JS)
-                                                ↓
-                                         Static hosting (TBD)
+                                    ┌───────────┴───────────┐
+                              SSG framework              Resume generator
+                                    ↓                        ↓
+                              dist/ (HTML, CSS, JS)    dist/resume.pdf + dist/resume.docx
+                                    ↓
+                              Static hosting
 ```
 
 ### Future Flow (if different)
@@ -133,7 +139,7 @@ Same pipeline, automated:
 | ----------------- | --------------------------------------------------------- |
 | Phase             | setup                                                     |
 | Implementation    | no code yet — rules, agents, and architecture defined     |
-| Pending decisions | framework selection (ADR-001), hosting platform (ADR-002) |
+| Pending decisions | ADR-001 and ADR-002 decided (Astro + Cloudflare Pages), formal write-up pending |
 | Blockers          | none                                                      |
 
 ## Agent Workflow
