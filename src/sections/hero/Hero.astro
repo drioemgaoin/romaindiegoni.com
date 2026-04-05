@@ -3,16 +3,21 @@ import content from '@data/portfolio-content.json';
 
 const { hero, contact, numbers } = content;
 const socialLinks = contact.filter((c) => c.platform === 'github' || c.platform === 'linkedin' || c.platform === 'email');
-const email = contact.find((c) => c.platform === 'email');
 const calendly = contact.find((c) => c.platform === 'calendly');
 ---
 
 <section class="hero" id="hero">
   <div class="container hero__inner">
     <div class="hero__content">
-      <h1 class="hero__name">{hero.name}</h1>
+      <div class="hero__name-row">
+        <h1 class="hero__name">{hero.name}</h1>
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          Open to Opportunities
+        </div>
+      </div>
+
       <p class="hero__headline">{hero.headline}</p>
-      <p class="hero__subheadline">{hero.subheadline}</p>
 
       <div class="hero__stats">
         {numbers.map((stat) => (
@@ -23,24 +28,15 @@ const calendly = contact.find((c) => c.platform === 'calendly');
         ))}
       </div>
 
-      <div class="hero__badge">
-        <span class="hero__badge-dot"></span>
-        Open to Opportunities
-      </div>
-
       <p class="hero__typewriter" aria-live="polite">
         <span id="typewriter-text"></span><span class="hero__cursor">|</span>
       </p>
 
       <div class="hero__ctas">
+        <a href="#featured-work" class="btn btn--primary btn--lg">See my work</a>
         {calendly && (
-          <a href={calendly.url} class="btn btn--primary btn--lg" target="_blank" rel="noopener noreferrer">
-            {calendly.label}
-          </a>
-        )}
-        {email && (
-          <a href={email.url} class="btn btn--secondary btn--lg">
-            {email.label}
+          <a href={calendly.url} class="btn btn--secondary btn--lg" target="_blank" rel="noopener noreferrer">
+            Book a Call
           </a>
         )}
       </div>
@@ -84,14 +80,21 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     )}
   </div>
 
+  <div class="hero__scroll" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </div>
 </section>
 
 <style>
   .hero {
     min-height: 100dvh;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
     padding-top: 64px; /* header height */
+    position: relative;
   }
 
   .hero__inner {
@@ -100,33 +103,25 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     align-items: center;
     gap: var(--space-10);
     padding-block: var(--space-12);
+    flex: 1;
+    justify-content: center;
   }
 
   .hero__content {
     text-align: center;
   }
 
-  .hero__name {
+  /* Name + badge row */
+  .hero__name-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
     margin-bottom: var(--space-4);
   }
 
-  .hero__headline {
-    font-family: var(--font-body);
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-relaxed);
-    color: var(--color-text-secondary);
-    max-width: 600px;
-    margin-inline: auto;
-    margin-bottom: var(--space-3);
-  }
-
-  .hero__subheadline {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
-    color: var(--color-text-brand);
-    letter-spacing: var(--letter-spacing-wide);
-    margin-bottom: var(--space-6);
+  .hero__name {
+    margin-bottom: 0;
   }
 
   .hero__badge {
@@ -139,7 +134,6 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     color: var(--color-success);
     border: 1px solid var(--color-success);
     border-radius: var(--radius-full);
-    margin-bottom: var(--space-6);
   }
 
   .hero__badge-dot {
@@ -155,9 +149,51 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     50% { opacity: 0.4; }
   }
 
-  .hero__typewriter {
+  .hero__headline {
     font-family: var(--font-body);
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin-inline: auto;
+    margin-bottom: var(--space-8);
+  }
+
+  /* Stats */
+  .hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero__stat-value {
+    font-family: var(--font-display);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-text-accent);
+  }
+
+  .hero__stat-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* Typewriter */
+  .hero__typewriter {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-md);
     font-weight: var(--font-weight-regular);
     color: var(--color-text-accent);
     min-height: 1.6em;
@@ -174,6 +210,7 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     50% { opacity: 0; }
   }
 
+  /* CTAs */
   .hero__ctas {
     display: flex;
     flex-direction: column;
@@ -181,6 +218,7 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     margin-bottom: var(--space-6);
   }
 
+  /* Social */
   .hero__social {
     display: flex;
     justify-content: center;
@@ -204,6 +242,7 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     background-color: var(--color-bg-muted);
   }
 
+  /* Photo */
   .hero__photo-wrapper {
     flex-shrink: 0;
   }
@@ -214,6 +253,21 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     border-radius: var(--radius-full);
     object-fit: cover;
     border: 3px solid var(--color-border-default);
+  }
+
+  /* Scroll indicator */
+  .hero__scroll {
+    position: absolute;
+    bottom: var(--space-8);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-text-muted);
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
   }
 
   /* Buttons */
@@ -259,49 +313,7 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     border-color: var(--color-border-emphasis);
   }
 
-  /* Stats inline */
-  .hero__stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-6);
-    margin-bottom: var(--space-6);
-  }
-
-  .hero__stat {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .hero__stat-value {
-    font-family: var(--font-display);
-    font-size: var(--font-size-2xl);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
-    color: var(--color-text-accent);
-  }
-
-  .hero__stat-label {
-    font-size: var(--font-size-xs);
-    color: var(--color-text-muted);
-    font-weight: var(--font-weight-medium);
-  }
-
-  @media (min-width: 768px) {
-    .hero__stats {
-      gap: var(--space-10);
-    }
-
-    .hero__stat-value {
-      font-size: var(--font-size-3xl);
-    }
-
-    .hero__stat-label {
-      font-size: var(--font-size-sm);
-    }
-  }
-
+  /* Desktop */
   @media (min-width: 768px) {
     .hero__inner {
       flex-direction: row;
@@ -314,8 +326,27 @@ const calendly = contact.find((c) => c.platform === 'calendly');
       flex: 1;
     }
 
+    .hero__name-row {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
     .hero__headline {
       margin-inline: 0;
+    }
+
+    .hero__stats {
+      justify-content: flex-start;
+      gap: var(--space-10);
+    }
+
+    .hero__stat-value {
+      font-size: var(--font-size-3xl);
+    }
+
+    .hero__stat-label {
+      font-size: var(--font-size-sm);
     }
 
     .hero__ctas {
@@ -347,7 +378,7 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     if (!stats.length) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return; // values already in HTML
+    if (prefersReducedMotion) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -356,6 +387,13 @@ const calendly = contact.find((c) => c.platform === 'calendly');
           const el = entry.target as HTMLElement;
           const target = el.dataset.target || '';
           const numericPart = parseInt(target.replace(/[^0-9]/g, ''), 10);
+
+          // Non-numeric stats (e.g. "Agentic", "10x") — just fade in, no count-up
+          if (isNaN(numericPart) || numericPart === 0) {
+            observer.unobserve(el);
+            return;
+          }
+
           const suffix = target.replace(/[0-9,]/g, '');
           const hasComma = target.includes(',');
           const duration = 1800;
@@ -366,7 +404,6 @@ const calendly = contact.find((c) => c.platform === 'calendly');
           function update(now: number) {
             const elapsed = now - start;
             const progress = Math.min(elapsed / duration, 1);
-            // ease-out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
             const current = Math.round(eased * numericPart);
             const formatted = hasComma ? current.toLocaleString() : String(current);

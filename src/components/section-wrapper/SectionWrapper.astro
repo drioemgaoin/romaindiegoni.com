@@ -4,12 +4,13 @@ interface Props {
   label: string;
   subtitle?: string;
   class?: string;
+  alt?: boolean;
 }
 
-const { id, label, subtitle, class: className } = Astro.props;
+const { id, label, subtitle, class: className, alt = false } = Astro.props;
 ---
 
-<section id={id} class:list={['section', className]} aria-labelledby={`${id}-heading`}>
+<section id={id} class:list={['section', className, { 'section--alt': alt }]} aria-labelledby={`${id}-heading`}>
   <div class="container">
     <div class="section-header">
       <h2 id={`${id}-heading`} class="section-title">{`<${label} />`}</h2>
@@ -22,8 +23,13 @@ const { id, label, subtitle, class: className } = Astro.props;
 <style>
   .section {
     min-height: 100dvh;
-    padding-top: 40px;
+    padding-top: 64px;
     padding-bottom: var(--space-12);
+    background-color: var(--color-bg-base);
+  }
+
+  .section--alt {
+    background-color: var(--color-bg-subtle);
   }
 
   .section-header {

@@ -63,6 +63,7 @@
 - **No buzzwords**: "scalable", "innovative", "cutting-edge", "passionate" — replace with specifics
 - **No filler**: "In order to", "It is important to note that", "As a matter of fact" — delete
 - **Numbers over adjectives**: "5 engineers", "40% faster", "2M requests/day" — not "large team", "much faster", "high traffic"
+- **No em dashes**: never use "—" in generated copy. Use periods, commas, or restructure the sentence instead. Em dashes are a strong AI-generated text signal
 
 ### Buzzword Replacement Guide
 

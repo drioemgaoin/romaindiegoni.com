@@ -33,7 +33,7 @@ body {
 
 .dark {
   --color-bg-base:        var(--primitive-neutral-900);
-  --color-bg-subtle:      var(--primitive-neutral-800);
+  --color-bg-subtle:      #1E2128;
   --color-bg-muted:       #252830;
   --color-bg-emphasis:    var(--primitive-neutral-0);
   --color-bg-overlay:     rgba(0, 0, 0, 0.7);

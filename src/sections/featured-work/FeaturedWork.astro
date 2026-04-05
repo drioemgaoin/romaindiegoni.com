@@ -5,7 +5,7 @@ import content from '@data/portfolio-content.json';
 const { featuredWork } = content;
 ---
 
-<SectionWrapper id="featured-work" label="FeaturedWork" subtitle="Projects I've built or led from concept to production">
+<SectionWrapper id="featured-work" label="FeaturedWork" subtitle="Projects I've built or led from concept to production" alt>
   <div class="work__grid">
     {featuredWork.map((project) => (
       <article class="work__card">
@@ -91,7 +91,7 @@ const { featuredWork } = content;
     line-height: var(--line-height-normal);
     color: var(--color-text-secondary);
     margin-bottom: var(--space-4);
-    text-align: justify;
+    text-align: left;
   }
 
   .work__card-tags {

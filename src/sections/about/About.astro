@@ -3,12 +3,25 @@ import SectionWrapper from '@/components/section-wrapper/SectionWrapper.astro';
 import content from '@data/portfolio-content.json';
 
 const { about } = content;
+
+const highlights: Record<number, string[]> = {
+  0: ['15+ years', 'first payment product', 'design system used by 8+ teams'],
+  1: ['agentic workflows', 'multiply your engineering velocity'],
+  2: ['shipping faster'],
+};
+
+function highlightText(text: string, terms: string[]): string {
+  if (!terms || terms.length === 0) return text;
+  const escaped = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const regex = new RegExp(`(${escaped.join('|')})`, 'gi');
+  return text.replace(regex, '<span class="about__highlight">$1</span>');
+}
 ---
 
-<SectionWrapper id="about" label="About" subtitle="From crafting websites to leading AI-native engineering teams">
+<SectionWrapper id="about" label="About" subtitle="From trading floors to agentic workflows" alt>
   <div class="about__text">
-    {about.paragraphs.map((p) => (
-      <p>{p}</p>
+    {about.paragraphs.map((p, i) => (
+      <p set:html={highlightText(p, highlights[i] || [])} />
     ))}
   </div>
 </SectionWrapper>
@@ -24,5 +37,10 @@ const { about } = content;
 
   .about__text p + p {
     margin-top: var(--space-4);
+  }
+
+  .about__text :global(.about__highlight) {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
   }
 </style>
