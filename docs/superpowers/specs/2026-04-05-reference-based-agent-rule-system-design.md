@@ -11,6 +11,8 @@ Redesign how romaindiegoni.com (and future projects) consume agents and rules fr
 3. **Thin overrides only** — project `.claude/` contains deltas, never full copies
 4. **Simple onboarding** — clone workspace, clone project, start working
 5. **No setup script, no copy step, no sync** — pure references
+6. **Agent selection per project** — developer picks which agents to activate from the project type's roster
+7. **Near-zero manual setup** — new project creation is an interactive conversation, not a manual checklist
 
 ## Architecture
 
@@ -90,19 +92,227 @@ claude-workspace/
 └── PROJECT_TEMPLATE.md
 ```
 
-## Onboarding
+## Agent Roster per Project Type
+
+Each project type in `claude-workspace/` defines its **full roster** — every agent that COULD be useful for that type. The developer selects a subset when creating a project.
+
+### Complete Roster
+
+| Agent | landing-page | web-app | api-service | cli | library | mobile-app | desktop-app | browser-ext | monorepo |
+|---|---|---|---|---|---|---|---|---|---|
+| orchestrator | D | D | D | D | D | D | D | D | D |
+| product-manager | D | D | D | D | D | D | D | D | D |
+| tech-lead | D | D | D | D | D | D | D | D | D |
+| frontend-engineer | D | D | - | - | - | D | D | D | O |
+| backend-engineer | - | D | D | D | D | D | D | - | O |
+| ui-ux-designer | D | D | O | O | - | D | D | D | O |
+| brand-strategist | D | O | - | - | - | O | O | O | - |
+| content-writer | D | O | - | - | D | O | O | O | - |
+| qa-engineer | D | D | D | D | D | D | D | D | D |
+| devops-infra | D | D | D | D | D | D | D | D | D |
+
+**Legend:**
+- **D** = Default ON — included unless developer unchecks
+- **O** = Optional — available but off by default, developer can check
+- **-** = Not available for this type
+
+### Rationale for Non-Obvious Choices
+
+| Choice | Why |
+|---|---|
+| `ui-ux-designer` optional for `api-service` | API DX design (docs, error messages, SDK ergonomics) benefits from UX thinking |
+| `ui-ux-designer` optional for `cli` | Terminal UX (help text, output formatting, progress indicators) benefits from UX thinking |
+| `content-writer` for `library` | README, docs, migration guides need good technical writing |
+| `brand-strategist` optional for `web-app` | Product identity, not just marketing sites |
+| `frontend-engineer` / `backend-engineer` optional for `monorepo` | Depends on what's in the monorepo — developer chooses |
+| `qa-engineer` for `monorepo` | Cross-package integration testing is critical |
+
+### Where This Roster Lives
+
+In `claude-workspace/`, each project type's directory contains:
+- `agents/` — agent files for every D and O agent in the roster
+- `roster.md` — the roster table above, scoped to that type, with descriptions of what each agent does for this project type
+
+The roster is the **menu**. PROJECT.md is the **order**.
+
+## Agent Selection Mechanism
+
+### How It Works
+
+1. **PROJECT.md declares active agents** — checkbox list, pre-filled from the project type's defaults
+2. **CLAUDE.md references PROJECT.md** — the orchestrator reads PROJECT.md to know which agents to dispatch
+3. **Only active agents are dispatched** — inactive agents are never read, zero token cost
+4. **Overrides only matter for active agents** — `.claude/agents/` files for inactive agents are ignored
+
+### PROJECT.md Active Agents Section
+
+When a new project is created, the Active Agents section is pre-populated from the project type's roster:
+
+```markdown
+## Active Agents
+
+<!-- Agents available for this project type (landing-page). -->
+<!-- Check the ones you want active. Unchecked = not dispatched. -->
+
+### Default
+- [x] Product Manager
+- [x] Tech Lead
+- [x] UI/UX Designer
+- [x] Brand Strategist
+- [x] Content Writer
+- [x] Frontend Engineer
+- [x] QA Engineer
+- [x] DevOps / Infrastructure Engineer
+
+### Optional (available for landing-page)
+- [ ] Backend Engineer
+```
+
+The developer checks/unchecks. The orchestrator reads this list and only dispatches checked agents. That's it.
+
+### Override Decision Flow
+
+```
+For each active agent:
+  1. Does .claude/agents/{agent}.md exist?
+     → Yes: read Extends parent from workspace, then apply override
+     → No:  use workspace version directly
+           (project-type version if exists, else global version)
+```
+
+No override needed = no file to create. Override needed = thin delta file in `.claude/agents/`.
+
+## Project Setup Flow
+
+### New Project
+
+The developer starts a Claude Code session in an empty directory and says:
+
+```
+Create a new [project-type] project called [name]
+```
+
+Claude reads the setup instructions from `{{WORKSPACE}}/PROJECT_TEMPLATE.md` and:
+
+1. **Generates PROJECT.md** — asks the developer key questions (goal, audience, tech stack) or uses provided answers. Pre-fills Active Agents from the project type's default roster
+2. **Generates CLAUDE.md** — manifest from template, with `{{WORKSPACE}}` path and `{{PROJECT_TYPE}}` set
+3. **Creates `.claude/` directory** — empty `agents/` and `rules/` (overrides added later as needed)
+4. **Initializes git** — `.gitignore` with standard ignores
+5. **Done** — developer reviews PROJECT.md, adjusts agent checkboxes if needed, starts working
+
+**Total manual work: answer a few questions, review checkboxes.** Everything else is generated.
+
+### Existing Project (migration)
+
+For romaindiegoni.com specifically:
+
+1. Rewrite CLAUDE.md as manifest (from template)
+2. Trim `.claude/agents/*.md` to thin overrides
+3. Reformat `.claude/rules/*.md` with Extends headers
+4. Delete agents that are just copies
+5. Verify PROJECT.md Active Agents section matches reality
+
+### New Teammate Joining Existing Project
 
 ```bash
 git clone <workspace-repo> ~/Documents/projects/ai/claude-workspace
 git clone <project-repo>
-# Done. Open project, start working.
+# Edit CLAUDE.md: set {{WORKSPACE}} to your local workspace path
+# Done. Start working.
 ```
 
-After workspace updates:
-```bash
-cd ~/Documents/projects/ai/claude-workspace && git pull
-# Done. Next session picks up changes automatically.
+**One line to edit:** the `{{WORKSPACE}}` path in CLAUDE.md. Everything else is already configured in the repo.
+
+### Adding/Removing an Agent Mid-Project
+
+**Activate an agent:**
+1. Check the agent in PROJECT.md Active Agents
+2. (Optional) Create `.claude/agents/{agent}.md` if you need project-specific overrides
+3. Done — next orchestrator dispatch will include the agent
+
+**Deactivate an agent:**
+1. Uncheck the agent in PROJECT.md Active Agents
+2. (Optional) Delete `.claude/agents/{agent}.md` if it exists
+3. Done — orchestrator stops dispatching it
+
+**Override an active agent:**
+1. Create `.claude/agents/{agent}.md` with Extends header + delta
+2. Done — next dispatch uses the override
+
+### CLAUDE.md Template (for new projects)
+
+Stored in `claude-workspace/` as `CLAUDE_TEMPLATE.md`:
+
+```markdown
+# {{PROJECT_NAME}}
+
+## Required Reading
+Read `PROJECT.md` for what this project is, who it's for, current state,
+and constraints. PROJECT.md also defines which agents are active.
+
+## Variables
+When reading any file in this project, replace these placeholders:
+
+| Placeholder | Value |
+|---|---|
+| `{{WORKSPACE}}` | ~/Documents/projects/ai/claude-workspace |
+| `{{PROJECT_TYPE}}` | {{PROJECT_TYPE}} |
+
+## Agent & Rule System
+
+### Resolution Order
+When dispatching an agent or applying a rule, resolve in this order
+(later layers override earlier ones):
+
+1. **Workspace global**: `{{WORKSPACE}}/agents/` and `{{WORKSPACE}}/rules/`
+2. **Workspace project type**: `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/` and `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/rules.md`
+3. **Project overrides**: `.claude/agents/` and `.claude/rules/` in this repo
+
+If no override exists at layer 3, use layer 2 or 1 as-is.
+
+### Active Agents
+Only dispatch agents checked in PROJECT.md > Active Agents.
+When dispatching, follow the resolution order above.
+
+### Workspace Availability
+If `{{WORKSPACE}}` path does not exist (interview platform, sandboxed IDE):
+- Skip all workspace rule reads below
+- Skip parent reads in Extends headers of override files
+- Use project override files as-is — each contains a summary of what
+  its parent provides
+- Quality will be reduced but the project remains functional
+
+### Rules (read once at session start)
+
+Read these files from the workspace. Do not re-read during the session.
+If the workspace path is unavailable, skip this section entirely.
+
+**Global rules** (from `{{WORKSPACE}}/rules/`):
+{{RULES_LIST}}
+
+**Project-type rules** (from `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/`):
+- `rules.md`
+
+**Project-specific rules** (auto-loaded from `.claude/rules/`):
+Each declares its own `Extends` header.
+
+### Agent Overrides
+
+{{OVERRIDES_TABLE}}
+
+### How Override Files Work
+1. Every override starts with an `Extends` section listing parent path(s)
+2. Before applying the override, read each parent in order (skip if unavailable)
+3. The override adds to or replaces specific sections — not a full copy
+4. If an override file is deleted, the workspace version is used as-is
+
+### Hard Rules
+- Never modify `claude-workspace/` from this project — changes go upstream
+- Override files contain ONLY the delta, never a full copy of the parent
+- Only dispatch agents checked in PROJECT.md > Active Agents
 ```
+
+The `{{RULES_LIST}}` and `{{OVERRIDES_TABLE}}` are filled in during project setup based on what the developer selects.
 
 ## `romaindiegoni.com/` New Structure
 
@@ -157,14 +367,14 @@ romaindiegoni.com/
 
 **CLAUDE.md: deleted and rewritten** from 355-line inlined rules to ~60-line manifest.
 
-## CLAUDE.md (The Manifest)
+## CLAUDE.md (romaindiegoni.com — Final Version)
 
 ```markdown
 # romaindiegoni.com
 
 ## Required Reading
 Read `PROJECT.md` for what this project is, who it's for, current state,
-and constraints.
+and constraints. PROJECT.md also defines which agents are active.
 
 ## Variables
 When reading any file in this project, replace these placeholders:
@@ -185,6 +395,10 @@ When dispatching an agent or applying a rule, resolve in this order
 3. **Project overrides**: `.claude/agents/` and `.claude/rules/` in this repo
 
 If no override exists at layer 3, use layer 2 or 1 as-is.
+
+### Active Agents
+Only dispatch agents checked in PROJECT.md > Active Agents.
+When dispatching, follow the resolution order above.
 
 ### Workspace Availability
 If `{{WORKSPACE}}` path does not exist (interview platform, sandboxed IDE):
@@ -216,38 +430,31 @@ If the workspace path is unavailable, skip this section entirely.
 **Project-specific rules** (auto-loaded from `.claude/rules/`):
 Each declares its own `Extends` header. These are thin overrides or new rules.
 
-### Agents
+### Agent Overrides
 
-When dispatching an agent, check `.claude/agents/` first for an override.
-If an override exists, read its Extends parent(s) from the workspace, then
-apply the override. If no override exists, use the workspace version directly.
+These agents in `.claude/agents/` override the workspace versions.
+All other active agents use the workspace version as-is.
 
-**Agent resolution for this project:**
-
-| Agent | Override in `.claude/agents/`? | Source when no override |
+| Override | Extends | What it adds |
 |---|---|---|
-| orchestrator | Yes | — |
-| content-writer | Yes | — |
-| frontend-brand | Yes (custom role) | — |
-| frontend-engineer | Yes | — |
-| product-manager | Yes | — |
-| qa-engineer | Yes | — |
-| ui-ux-designer | Yes | — |
-| tech-lead | No | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/tech-lead.md` |
-| devops-infra | No | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/devops-infra.md` |
-| backend-engineer | Not active | — |
-| brand-strategist | Replaced by frontend-brand | — |
+| `orchestrator.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/orchestrator.md` | Portfolio workflow phases, agent registry, bug routing, completion report |
+| `content-writer.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/content-writer.md` | LinkedIn voice profile, content transformation, validation |
+| `frontend-brand.md` | `{{WORKSPACE}}/agents/brand-strategist.md` | Plutchik emotion methodology, 6-phase brand workflow (custom role) |
+| `frontend-engineer.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/frontend-engineer.md` | LinkedIn build integration, content pipeline |
+| `product-manager.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/product-manager.md` | Portfolio section priorities, MVP scope |
+| `qa-engineer.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/qa-engineer.md` | LinkedIn content accuracy tests |
+| `ui-ux-designer.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/ui-ux-designer.md` | Portfolio component tree, layout patterns |
 
 ### How Override Files Work
 1. Every override starts with an `Extends` section listing parent path(s) in the workspace
 2. Before applying the override, read each parent in order (skip if unavailable)
-3. The override adds to or replaces specific sections — it is NOT a full copy
+3. The override adds to or replaces specific sections — not a full copy
 4. If an override file is deleted, the workspace version is used as-is
 
 ### Hard Rules
 - Never modify `claude-workspace/` from this project — changes go upstream
 - Override files contain ONLY the delta, never a full copy of the parent
-- Project-specific rules in `.claude/rules/` must declare `Extends` if they have a parent
+- Only dispatch agents checked in PROJECT.md > Active Agents
 ```
 
 ## Override File Format
@@ -327,27 +534,53 @@ The `(provides: ...)` line serves two purposes:
 
 ## Validation Checklist
 
+### System
 - [ ] `~/.claude/rules/` is empty (no auto-loaded rules)
 - [ ] `~/.claude/agents/` is not used (no copied agents)
+- [ ] `{{WORKSPACE}}` variable resolves correctly in all file references
+
+### Session behavior
 - [ ] Session start: Claude reads CLAUDE.md, reads listed rules from `{{WORKSPACE}}/`, does NOT re-read them
 - [ ] Agent dispatch: reads from `{{WORKSPACE}}/` then applies `.claude/agents/` override if present
+- [ ] Only agents checked in PROJECT.md > Active Agents are dispatched
+- [ ] Unchecked agents are never read (zero token cost)
+- [ ] Rules not listed in CLAUDE.md are NOT loaded (token savings verified)
+
+### Override model
 - [ ] Override agents contain only deltas (no parent content duplicated)
 - [ ] Override rules contain only deltas with Extends headers
 - [ ] Every Extends header includes a `(provides: ...)` summary line
 - [ ] Removing an override falls back to workspace version
+
+### Maintenance
 - [ ] Updating a workspace file → change picked up without touching romaindiegoni.com
-- [ ] New teammate: clone workspace → clone project → session works (no setup script)
-- [ ] `{{WORKSPACE}}` variable resolves correctly in all file references
-- [ ] Rules not listed in CLAUDE.md are NOT loaded (token savings verified)
-- [ ] Workspace unavailable: session works using override files + parent summaries only
 - [ ] Agents not listed in `.claude/agents/` resolve directly from workspace
+
+### Onboarding
+- [ ] New project: Claude generates PROJECT.md + CLAUDE.md from templates interactively
+- [ ] New teammate: clone workspace → clone project → edit `{{WORKSPACE}}` path → working session
+- [ ] Workspace unavailable: session works using override files + parent summaries only
+
+### Agent roster
+- [ ] Each project type in workspace has a `roster.md` with D/O/- classifications
+- [ ] PROJECT.md Active Agents section is pre-populated from project type defaults
+- [ ] Checking/unchecking an agent in PROJECT.md controls dispatch (no other files to edit)
+- [ ] Adding an override = create one file in `.claude/agents/`
 
 ## Migration Steps (High-Level)
 
-1. Empty `~/.claude/rules/` (move current rules out)
-2. Rewrite `CLAUDE.md` as manifest
-3. Trim each `.claude/agents/*.md` to thin override format with Extends + provides
-4. Reformat each `.claude/rules/*.md` with Extends headers + provides
-5. Delete `devops-infra.md` and `tech-lead.md` from `.claude/agents/`
-6. Update PROJECT.md to absorb info removed from deleted agents
-7. Validate end-to-end per checklist
+### Workspace changes (claude-workspace repo)
+1. Add `roster.md` to each project type directory with D/O/- agent classifications
+2. Add `CLAUDE_TEMPLATE.md` to workspace root
+3. Update `PROJECT_TEMPLATE.md` with new Active Agents format (Default + Optional sections)
+4. Ensure every D and O agent has a file in each project type's `agents/` directory
+
+### romaindiegoni.com changes
+5. Empty `~/.claude/rules/` (move current rules out)
+6. Rewrite `CLAUDE.md` as manifest (from template)
+7. Update PROJECT.md Active Agents section to new format
+8. Trim each `.claude/agents/*.md` to thin override format with Extends + provides
+9. Reformat each `.claude/rules/*.md` with Extends headers + provides
+10. Delete `devops-infra.md` and `tech-lead.md` from `.claude/agents/`
+11. Update PROJECT.md to absorb info removed from deleted agents
+12. Validate end-to-end per checklist
