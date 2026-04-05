@@ -41,6 +41,9 @@ The workspace path may differ per teammate. CLAUDE.md defines a `{{WORKSPACE}}` 
 PROJECT.md: what, who, why, constraints, tech stack, current state.
 CLAUDE.md: workspace path, project type, rule manifest, agent overrides, resolution order.
 
+**Graceful degradation when workspace is unavailable.**
+In some environments (interview platforms, sandboxed IDEs), the workspace repo won't be available. The system degrades gracefully: CLAUDE.md instructs Claude to skip workspace rules/agents if the path doesn't exist. Override files include a one-line summary of what each parent provides, giving Claude enough context to work without the parent. No fallback files to maintain.
+
 ## `~/.claude/` Structure
 
 ```
@@ -215,9 +218,17 @@ When dispatching an agent or applying a rule, resolve in this order
 
 If no override exists at layer 3, use layer 2 or 1 as-is.
 
+### Workspace Availability
+If `{{WORKSPACE}}` path does not exist (interview platform, sandboxed IDE):
+- Skip all global and project-type rule reads
+- Skip parent reads in Extends headers
+- Use project override files as-is — each contains a summary of what its parent provides
+- Agents in `~/.claude/agents/` may also be unavailable — use project overrides directly
+
 ### Rules (read once at session start)
 
 Read these files from the workspace. Do not re-read during the session.
+If the workspace path is unavailable, skip this section entirely.
 
 **Global rules** (from `{{WORKSPACE}}/rules/`):
 - `technical/frontend-rules.md`
@@ -273,8 +284,9 @@ All other agents use the workspace version as-is.
 # [Agent Name] — romaindiegoni.com Override
 
 ## Extends
-> Read before this file:
+> Read before this file (skip if unavailable):
 > 1. `~/.claude/agents/{{PROJECT_TYPE}}/[agent].md`
+>    (provides: [one-line summary of what the parent covers])
 
 ## Project-Specific Additions
 
@@ -284,14 +296,19 @@ All other agents use the workspace version as-is.
 [Project-specific content]
 ```
 
+The `(provides: ...)` line serves two purposes:
+1. Documents what the parent covers so the override file is self-explanatory
+2. Gives Claude enough context to work when the parent is unavailable (interview platforms, sandboxed IDEs)
+
 ### Rule Override
 
 ```markdown
 # [Rule Name] — romaindiegoni.com Override
 
 ## Extends
-> Read before this file:
+> Read before this file (skip if unavailable):
 > 1. `{{WORKSPACE}}/rules/[category]/[rule].md`
+>    (provides: [one-line summary of parent scope])
 
 ## Scope Additions
 [What this override adds to the parent scope]
@@ -347,6 +364,8 @@ All other agents use the workspace version as-is.
 - [ ] New teammate: clone workspace → run setup.sh → clone project → session works
 - [ ] `{{WORKSPACE}}` variable resolves correctly in all file references
 - [ ] Rules not listed in CLAUDE.md are NOT loaded (token savings verified)
+- [ ] Workspace unavailable: session works using override files + parent summaries only
+- [ ] Every Extends header includes a `(provides: ...)` summary line
 
 ## Migration Steps (High-Level)
 
