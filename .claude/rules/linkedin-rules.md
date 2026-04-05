@@ -1,6 +1,7 @@
 # LinkedIn Rules — Data Integration & Content Pipeline
 
-Project-specific rules for LinkedIn API integration, data contracts, caching, fallback behavior, and manual content overrides.
+## Extends
+> None — entirely project-specific (LinkedIn API integration).
 
 ## Scope
 

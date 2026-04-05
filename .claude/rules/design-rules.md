@@ -1,6 +1,13 @@
-# Design Rules — Portfolio Visual Design & Layout
+# Design Rules — romaindiegoni.com Override
 
-Portfolio-specific design: section layouts, navigation, dark mode, and animation catalog. Generic design patterns (component specs, interaction states, animation principles, responsive fundamentals, token usage, accessibility) are inherited from global `design-rules.md` and `frontend-rules.md`. Responsive breakpoints and landing-page responsive rules are inherited from CLAUDE.md.
+## Extends
+> Read before this file (skip if unavailable):
+> 1. `{{WORKSPACE}}/rules/technical/design-rules.md`
+>    (provides: component spec format, interaction states, responsive breakpoints, accessibility standards, design tokens, animation principles, information architecture, microcopy)
+> 2. `{{WORKSPACE}}/rules/technical/frontend-rules.md`
+>    (provides: naming conventions, TypeScript, HTML semantics, accessibility, SEO meta, performance, images, styling, animations, component architecture, routing, forms, state management)
+> 3. `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/rules.md`
+>    (provides: landing-page responsive breakpoints, CTA design, form design, content architecture)
 
 ## Scope
 

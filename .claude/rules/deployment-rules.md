@@ -1,6 +1,11 @@
-# Deployment Rules — Portfolio Static Site Deployment
+# Deployment Rules — romaindiegoni.com Override
 
-Portfolio-specific deployment: CI/CD pipeline with LinkedIn fetch, cache headers per asset type, security headers (CSP), and lightweight monitoring. Generic deployment principles (fail fast, cache deps, build once, secrets management, HTTPS, rollback planning) are inherited from global `devops-rules.md`. Static hosting patterns are inherited from CLAUDE.md.
+## Extends
+> Read before this file (skip if unavailable):
+> 1. `{{WORKSPACE}}/rules/technical/devops-rules.md`
+>    (provides: IaC principles, CI/CD pipeline patterns, secrets management, zero-downtime deploys, monitoring/alerting, incident management, runbooks)
+> 2. `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/rules.md`
+>    (provides: static hosting patterns, CDN caching, preview deploys, custom domain + SSL)
 
 ## Scope
 

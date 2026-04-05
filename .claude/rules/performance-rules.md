@@ -1,6 +1,11 @@
-# Performance Rules — Portfolio Overrides & Specifics
+# Performance Rules — romaindiegoni.com Override
 
-Extends landing-page performance budgets (CLAUDE.md) with portfolio-specific asset breakdowns, load order, and verification. Generic performance rules (image optimization, font loading, critical CSS, no render-blocking scripts) are inherited from CLAUDE.md and global `performance-rules.md`.
+## Extends
+> Read before this file (skip if unavailable):
+> 1. `{{WORKSPACE}}/rules/quality-and-safety/performance-rules.md`
+>    (provides: Web Vitals budgets, measure-before-optimize principle, caching strategy, query optimization, profiling requirements, anti-patterns)
+> 2. `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/rules.md`
+>    (provides: landing-page performance budgets — LCP <1.5s, CLS <0.05, INP <100ms, total <500KB, JS <50KB)
 
 ## Scope
 

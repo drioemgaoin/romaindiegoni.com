@@ -1,6 +1,11 @@
-# Architecture Rules — Portfolio Static Site Architecture
+# Architecture Rules — romaindiegoni.com Override
 
-Project-specific architecture rules for a senior software engineer portfolio. Extends global `architecture-rules.md` with static site constraints.
+## Extends
+> Read before this file (skip if unavailable):
+> 1. `{{WORKSPACE}}/rules/technical/architecture-rules.md`
+>    (provides: ADR format, code review standards, dependency evaluation, tech debt management, consistency rules)
+> 2. `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/rules.md`
+>    (provides: landing-page content architecture, SEO, performance budgets, conversion, analytics, responsive design, accessibility, legal, deployment, social sharing)
 
 ## Scope
 

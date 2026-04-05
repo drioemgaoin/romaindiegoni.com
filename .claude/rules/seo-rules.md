@@ -1,6 +1,11 @@
-# SEO Rules — Portfolio Personal Branding SEO
+# SEO Rules — romaindiegoni.com Override
 
-Portfolio-specific SEO: Person schema, personal branding keywords, profile-type OG tags, and section-to-element mapping. Generic SEO (meta tag requirements, sitemap/robots patterns, OG/Twitter tag lists, heading hierarchy) is inherited from CLAUDE.md and global `frontend-rules.md`.
+## Extends
+> Read before this file (skip if unavailable):
+> 1. `{{WORKSPACE}}/rules/technical/frontend-rules.md`
+>    (provides: title/meta/OG tag format, canonical URLs, structured data patterns, sitemap/robots, SSR/SSG for SEO)
+> 2. `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/rules.md`
+>    (provides: per-page SEO requirements, JSON-LD schema types, technical SEO checklist, internal linking)
 
 ## Scope
 

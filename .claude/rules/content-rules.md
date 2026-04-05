@@ -1,6 +1,8 @@
 # Content Rules — LinkedIn-to-Portfolio Content Transformation
 
-Rules for transforming raw LinkedIn profile data into polished portfolio copy. Governs the Content Writer agent and any content transformation logic in the build pipeline.
+## Extends
+> None — entirely project-specific (LinkedIn data transformation concern).
+> Related: `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/rules.md` content architecture section.
 
 ## Scope
 
