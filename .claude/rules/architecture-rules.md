@@ -46,17 +46,6 @@ Manual overrides (src/content/) → merge → portfolio-content.json
 | 2. Transform content | Raw JSON + manual overrides | `data/portfolio-content.json` | Missing required fields → build error with clear message |
 | 3. Generate site | Content JSON + components + tokens | `dist/` directory | Type errors, missing sections → build error |
 
-### Step 0: Environment Setup (Human Gate)
-
-This step **cannot be automated**. Credentials must be entered by the project owner.
-
-1. Create `.env.example` with all required variables (empty values)
-2. **Stop and ask the user** to copy `.env.example` to `.env` and fill in their credentials
-3. **Do not proceed** until the user explicitly confirms `.env` is ready
-4. Validate that `.env` exists and required variables are non-empty before continuing to Step 1
-
-This is a hard gate — no agent or automated process should attempt to populate `.env` or skip this step.
-
 ### Fallback Strategy
 
 | Scenario | Behavior |
@@ -201,7 +190,6 @@ Every architecture task must satisfy:
 - [ ] No client JS for content rendering (progressive enhancement)
 - [ ] ADR written for significant decisions (framework, build strategy, hosting)
 - [ ] Generated files are gitignored, manual files are committed
-
 ## Hard Rules (Never Do)
 
 - Runtime API calls to any external service

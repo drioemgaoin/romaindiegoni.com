@@ -192,16 +192,6 @@ SITE_URL=https://your-domain.com
 # ANALYTICS_ID=G-XXXXXXXXXX
 ```
 
-### `.env` Setup Is a Human Gate
-
-After creating `.env.example`, the implementing agent **must**:
-
-1. Stop and instruct the user to copy `.env.example` to `.env` and fill in their credentials
-2. Wait for explicit user confirmation that `.env` is ready
-3. Only then proceed with build steps that depend on environment variables
-
-**No agent may populate `.env`, generate credentials, or skip this gate.** This applies to every fresh project setup — not just the first time.
-
 ## Definition of Done
 
 Portfolio-specific items (in addition to global `devops-rules.md` DoD):
