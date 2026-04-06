@@ -27,12 +27,12 @@
       ],
       "techTags": [
         "Python",
-        "Rust",
         "React",
-        "Redis",
-        "Docker",
+        "Rust",
         "Substrate",
-        "Polkadot"
+        "Polkadot",
+        "Bittensor",
+        "Docker"
       ],
       "location": "London, UK"
     },
@@ -47,12 +47,14 @@
         "Established CI/CD pipelines that cut deployment time and raised code quality, and added E2E tests covering complete system functionality and user flows."
       ],
       "techTags": [
+        "TypeScript",
         "React",
-        "JavaScript",
         "Next.js",
         "Python",
-        "Styled Components",
-        "Storybook"
+        "FastAPI",
+        "PostgreSQL",
+        "GitHub Actions",
+        "Docker"
       ],
       "location": "London, UK"
     },
@@ -71,10 +73,10 @@
         "TypeScript",
         "React",
         "C#",
-        ".NET Core",
-        "AWS",
-        "Styled Components",
-        "Storybook"
+        ".NET",
+        "Kubernetes",
+        "Docker",
+        "PostgreSQL"
       ],
       "location": "London, UK"
     },
@@ -89,13 +91,10 @@
         "Provisioned AWS infrastructure including Cognito, S3, Lambda, Step Functions, and DynamoDB."
       ],
       "techTags": [
-        "Xamarin",
         "C#",
-        "AWS",
-        "Cognito",
-        "Lambda",
-        "S3",
-        "DynamoDB"
+        "Xamarin",
+        "Node.js",
+        "AWS"
       ],
       "location": "London, UK"
     },
@@ -112,12 +111,10 @@
       "techTags": [
         "C#",
         "ASP.NET MVC",
-        "Web API",
-        "RabbitMQ",
-        "Couchbase",
-        "Elasticsearch",
         "AngularJS",
-        "TypeScript"
+        "TypeScript",
+        "RabbitMQ",
+        "Elasticsearch"
       ],
       "location": "London, UK"
     },
@@ -136,8 +133,7 @@
         ".NET",
         "Java",
         "WCF",
-        "FxCop",
-        "ServiceNow"
+        "CI/CD"
       ],
       "location": "Paris, France"
     },
@@ -148,6 +144,7 @@
       "endDate": "2014-08",
       "bullets": [
         "Built a market-making software for Money Market traders from scratch: GUI, negotiation engine, contributor, and scheduler.",
+        "Built an automated RFQ statistics system that surfaced unanswered quotes, giving traders visibility into missed flow.",
         "Built tools for Forex Market Makers in the front office team to improve productivity and reduce latency in a secure trading context."
       ],
       "techTags": [
@@ -155,8 +152,7 @@
         "WPF",
         "T-SQL",
         "Oracle",
-        "Multithreading",
-        "Jenkins"
+        "Multithreading"
       ],
       "location": "Paris, France"
     },
@@ -174,9 +170,7 @@
         "C#",
         "ASP.NET",
         "T-SQL",
-        "Oracle",
-        "VBA",
-        "MSMQ"
+        "Oracle"
       ],
       "location": "Paris, France"
     }
@@ -332,6 +326,6 @@
   "meta": {
     "title": "Romain Diegoni - I help engineering teams ship faster with agentic workflows.",
     "description": "Senior software engineer with 15+ years building trading systems, developer platforms, and agentic AI workflows. Based in London.",
-    "lastUpdated": "2026-04-06T12:00:00.000Z"
+    "lastUpdated": "2026-04-06T18:00:00.000Z"
   }
 }
