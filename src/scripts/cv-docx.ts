@@ -62,7 +62,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
   const linkedin = contact.find((c) => c.platform === 'linkedin');
   const location = experience.length > 0 ? experience[0].location : undefined;
 
-  const children: Paragraph[] = [];
+  const children: (Paragraph | Table)[] = [];
 
   // Header: Name
   children.push(
@@ -241,20 +241,12 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
         })
     );
 
-    // Push the table as a separate element after the paragraphs
-    // We need to handle table separately since it's not a Paragraph
-    // Use a workaround: add table to sections directly
     children.push(
-      // Placeholder - we'll handle the table in the document sections
-      new Paragraph({ spacing: { after: 0 } })
+      new Table({
+        rows: tableRows,
+        width: { size: 100, type: WidthType.PERCENTAGE },
+      })
     );
-
-    // Store table for later
-    (children as any).__skillsTable = new Table({
-      rows: tableRows,
-      width: { size: 100, type: WidthType.PERCENTAGE },
-    });
-    (children as any).__skillsTableIndex = children.length - 1;
   }
 
   // Education
@@ -279,19 +271,6 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
     }
   }
 
-  // Build final section children, inserting table at the right position
-  const finalChildren: (Paragraph | Table)[] = [];
-  const skillsTable = (children as any).__skillsTable as Table | undefined;
-  const skillsTableIndex = (children as any).__skillsTableIndex as number | undefined;
-
-  for (let i = 0; i < children.length; i++) {
-    if (skillsTable && i === skillsTableIndex) {
-      finalChildren.push(skillsTable);
-    } else {
-      finalChildren.push(children[i]);
-    }
-  }
-
   const doc = new Document({
     sections: [
       {
@@ -300,7 +279,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
             margin: { top: 720, bottom: 720, left: 720, right: 720 },
           },
         },
-        children: finalChildren,
+        children,
       },
     ],
   });
