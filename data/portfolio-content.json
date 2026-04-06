@@ -27,12 +27,12 @@
       ],
       "techTags": [
         "Python",
-        "React",
         "Rust",
+        "React",
+        "Redis",
+        "Docker",
         "Substrate",
-        "Polkadot",
-        "Bittensor",
-        "Docker"
+        "Polkadot"
       ],
       "location": "London, UK"
     },
@@ -48,9 +48,11 @@
       ],
       "techTags": [
         "React",
-        "TypeScript",
-        "Node.js",
-        "CI/CD"
+        "JavaScript",
+        "Next.js",
+        "Python",
+        "Styled Components",
+        "Storybook"
       ],
       "location": "London, UK"
     },
@@ -66,11 +68,13 @@
         "Built the V2 console applying Domain-Driven Design, and shipped a donation SPA within weeks to support charities during COVID."
       ],
       "techTags": [
-        "React",
         "TypeScript",
-        "Node.js",
-        "Design Systems",
-        "DDD"
+        "React",
+        "C#",
+        ".NET Core",
+        "AWS",
+        "Styled Components",
+        "Storybook"
       ],
       "location": "London, UK"
     },
@@ -88,9 +92,9 @@
         "Xamarin",
         "C#",
         "AWS",
+        "Cognito",
         "Lambda",
         "S3",
-        "Step Functions",
         "DynamoDB"
       ],
       "location": "London, UK"
@@ -107,10 +111,13 @@
       ],
       "techTags": [
         "C#",
-        ".NET",
-        "JavaScript",
-        "Microservices",
-        "Web Components"
+        "ASP.NET MVC",
+        "Web API",
+        "RabbitMQ",
+        "Couchbase",
+        "Elasticsearch",
+        "AngularJS",
+        "TypeScript"
       ],
       "location": "London, UK"
     },
@@ -127,9 +134,10 @@
       "techTags": [
         "C#",
         ".NET",
+        "Java",
         "WCF",
-        "CI/CD",
-        "Architecture"
+        "FxCop",
+        "ServiceNow"
       ],
       "location": "Paris, France"
     },
@@ -144,10 +152,11 @@
       ],
       "techTags": [
         "C#",
-        ".NET",
         "WPF",
-        "SQL Server",
-        "Trading Systems"
+        "T-SQL",
+        "Oracle",
+        "Multithreading",
+        "Jenkins"
       ],
       "location": "Paris, France"
     },
@@ -163,10 +172,11 @@
       ],
       "techTags": [
         "C#",
-        ".NET",
-        "WinForms",
-        "SQL Server",
-        "Bloomberg"
+        "ASP.NET",
+        "T-SQL",
+        "Oracle",
+        "VBA",
+        "MSMQ"
       ],
       "location": "Paris, France"
     }

@@ -1,3 +1,20 @@
+---
+name: content-writer
+description: Transforms LinkedIn data into portfolio copy — voice, tone, content schema output
+role: Content Writer
+color: orange
+tag: "[CONTENT]"
+---
+
+> **When you start, output this banner FIRST before any other text:**
+>
+> ```
+> ╔══════════════════════════════════════════════╗
+> ║  🟠 CONTENT WRITER AGENT ACTIVE             ║
+> ║  Role: LinkedIn-to-portfolio copy transform  ║
+> ╚══════════════════════════════════════════════╝
+> ```
+
 # Content Writer — romaindiegoni.com Override
 
 ## Extends

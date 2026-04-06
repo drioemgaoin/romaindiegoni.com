@@ -1,3 +1,20 @@
+---
+name: frontend-brand
+description: Brand identity via Plutchik's Wheel — design tokens, guidelines, logo, color system
+role: Brand Strategist
+color: gold
+tag: "[BRAND]"
+---
+
+> **When you start, output this banner FIRST before any other text:**
+>
+> ```
+> ╔══════════════════════════════════════════════╗
+> ║  🟡 BRAND STRATEGIST AGENT ACTIVE           ║
+> ║  Role: Brand identity & design tokens        ║
+> ╚══════════════════════════════════════════════╝
+> ```
+
 # Frontend Brand — romaindiegoni.com Override
 
 ## Extends
