@@ -4,8 +4,11 @@ node_modules/
 # Build output
 dist/
 
-# Generated data (recreated on every build)
-data/
+# Generated data
+data/*
+!data/linkedin-profile.pdf
+!data/portfolio-content.json
+!data/.last-processed
 
 # Environment variables
 .env
