@@ -1,0 +1,165 @@
+---
+import SectionWrapper from '@/components/section-wrapper/SectionWrapper.astro';
+import content from '@data/portfolio-content.json';
+
+const { services, experience } = content;
+
+// Derive employment status: if the most recent role has no endDate, user is currently employed
+const hasCurrentRole = experience.length > 0 && experience[0].endDate === null;
+
+function resolveAvailability(service: typeof services[number]): string {
+  if (service.availability !== 'auto') return service.availability;
+  if (service.title === 'Full-Time Engineering') return hasCurrentRole ? 'closed' : 'open';
+  if (service.title === 'Contract Engineering') return hasCurrentRole ? 'limited' : 'open';
+  return 'open';
+}
+
+const availabilityLabel: Record<string, string> = {
+  open: 'Available',
+  limited: 'Limited',
+  closed: 'Unavailable',
+};
+---
+
+<SectionWrapper id="services" label="Services" subtitle="How I can help you">
+  <div class="services__grid">
+    {services.map((service) => {
+      const status = resolveAvailability(service);
+      return (
+      <article class:list={['services__card', { 'services__card--closed': status === 'closed' }]}>
+        <div class="services__card-header">
+          <h3 class="services__card-title">{service.title}</h3>
+          <span class:list={['services__badge', `services__badge--${status}`]}>
+            {availabilityLabel[status]}
+          </span>
+        </div>
+        <p class="services__card-desc">{service.description}</p>
+        <ul class="services__highlights">
+          {service.highlights.map((item) => (
+            <li class="services__highlight">{item}</li>
+          ))}
+        </ul>
+      </article>
+    );
+    })}
+  </div>
+</SectionWrapper>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .services__card {
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    padding: var(--card-padding-md);
+    background-color: var(--color-bg-base);
+    transition: box-shadow var(--duration-normal) var(--ease-out),
+                border-color var(--duration-normal) var(--ease-out);
+  }
+
+  .services__card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-accent);
+  }
+
+  .services__card--closed {
+    opacity: 0.55;
+  }
+
+  .services__card--closed:hover {
+    box-shadow: none;
+    border-color: var(--color-border-default);
+  }
+
+  .services__card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .services__card-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .services__badge {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    line-height: var(--line-height-normal);
+  }
+
+  .services__badge--open {
+    color: var(--color-success);
+    background-color: var(--color-success-subtle);
+  }
+
+  .services__badge--limited {
+    color: var(--color-warning);
+    background-color: var(--color-warning-subtle);
+  }
+
+  .services__badge--closed {
+    color: var(--color-text-muted);
+    background-color: var(--color-bg-muted);
+  }
+
+  .services__card-desc {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+    text-align: left;
+  }
+
+  .services__highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .services__highlight {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-secondary);
+    padding-left: var(--space-5);
+    position: relative;
+  }
+
+  .services__highlight::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent);
+  }
+
+  @media (min-width: 768px) {
+    .services__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .services__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -90,6 +90,8 @@ Single-page portfolio specifics (generic sitemap pattern inherited from CLAUDE.m
 | About | `<section>` | `<h2>` — "About" |
 | Experience | `<section>` | `<h2>` — "Experience" |
 | Each position | `<article>` within experience | `<h3>` — company or role |
+| Services | `<section>` | `<h2>` — "Services" |
+| Each service | `<article>` within services | `<h3>` — service title |
 | Projects | `<section>` | `<h2>` — "Projects" |
 | Each project | `<article>` within projects | `<h3>` — project name |
 | Skills | `<section>` | `<h2>` — "Skills" |

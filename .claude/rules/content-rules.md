@@ -148,6 +148,24 @@ Per project:
 - Projects without links are acceptable — not every project is publicly available
 - Description follows: "What is it, why does it matter, what was the outcome"
 
+### Services
+
+Per service:
+
+| Field | Source | Transformation |
+|---|---|---|
+| Title | `src/content/services.json` | Verbatim |
+| Description | `src/content/services.json` | Polish for voice/tone, keep concise (1-2 sentences) |
+| Highlights | `src/content/services.json` | 2-4 bullet points per service, each showing value delivered |
+| Availability | `src/content/services.json` | `open`, `limited`, `closed`, or `auto`. Preserve as-is |
+
+**Rules**:
+- Services are manual-only. No LinkedIn source
+- Each service must have: title, description, at least 2 highlights, and an availability status
+- Descriptions follow voice rules: confident, specific, active, concise
+- No buzzwords in descriptions (apply replacement guide)
+- Availability is preserved verbatim by the content writer. `auto` means the frontend derives the status at build time from experience data (current role = has an experience entry with no endDate). Full-Time Engineering becomes `closed` and Contract Engineering becomes `limited` when a current role exists
+
 ### Skills
 
 - **Categorized**: languages, frameworks/libraries, tools/platforms, practices/methodologies
@@ -187,6 +205,12 @@ interface PortfolioContent {
     bullets: string[]; // 2-4 impact statements
     location?: string;
   }>;
+  services: Array<{
+    title: string;
+    description: string; // 1-2 sentences, voice-polished
+    highlights: string[]; // 2-4 value-driven bullet points
+    availability: "open" | "limited" | "closed" | "auto"; // "auto" = derived at build from experience data
+  }>;
   projects: Array<{
     name: string;
     description: string; // 1-2 sentences
@@ -216,6 +240,10 @@ interface PortfolioContent {
 - `hero.headline` is required, max 80 characters
 - `experience` entries sorted by `startDate` descending
 - `experience[].bullets` has 1-4 items, each under 200 characters
+- `services[].title` is required and non-empty
+- `services[].description` is required and non-empty
+- `services[].highlights` has 2-4 items
+- `services[].availability` is one of `open`, `limited`, `closed`, `auto`
 - `projects[].techStack` has at least 1 item
 - `skills` has at least 2 categories
 - `meta.description` is 100-160 characters

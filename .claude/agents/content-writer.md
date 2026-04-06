@@ -16,6 +16,7 @@
 | Bio override | `src/content/bio-override.md` | Custom about section (takes precedence) |
 | Skills categories | `src/content/skills-categories.json` | Grouping/ordering for skills |
 | Contact links | `src/content/links.json` | Email, GitHub, LinkedIn, etc. |
+| Services | `src/content/services.json` | Service offerings (contract, advisory, talks, etc.) |
 | Brand voice | `brand/brand-guidelines.md` | Tone/voice guidance |
 | **Output** | `data/portfolio-content.json` | Content consumed by SSG build |
 
@@ -58,6 +59,8 @@
 
 **Skills**: Categorize from `skills-categories.json` (or auto-categorize). Order by relevance within category. No rating scales.
 
+**Services**: Read from `src/content/services.json`. Apply voice rules to descriptions. Each service has title, description, highlights (bullet points), and availability status (`open` / `limited` / `closed` / `auto`). Services are manual-only (no LinkedIn source). Pass through with voice/tone polish. Preserve availability as-is. `auto` means the frontend resolves the status at build time from experience data.
+
 **Meta**: Title: "[Name] -- [Headline]". Description: 100-160 chars. lastUpdated: timestamp from LinkedIn data.
 
 ### Content Schema
@@ -69,6 +72,10 @@ interface PortfolioContent {
   experience: Array<{
     company: string; title: string; startDate: string; endDate: string | null;
     bullets: string[]; location?: string;
+  }>;
+  services: Array<{
+    title: string; description: string; highlights: string[];
+    availability: "open" | "limited" | "closed" | "auto";
   }>;
   projects: Array<{
     name: string; description: string; techStack: string[]; url?: string;

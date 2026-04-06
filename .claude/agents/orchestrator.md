@@ -54,7 +54,7 @@ PROJECT COMPLETE:
 [check] Project scaffold
 [check] Content pipeline (LinkedIn fetch + transform)
 [check] Design specs (all 6 sections)
-[check] All 6 sections implemented (Hero, About, Experience, Projects, Skills, Contact)
+[check] All 7 sections implemented (Hero, About, Experience, Services, Projects, Skills, Contact)
 [check] Dark mode
 [check] Responsive design
 [check] Accessibility (WCAG AA)

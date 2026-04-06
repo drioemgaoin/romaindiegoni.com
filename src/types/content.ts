@@ -21,6 +21,12 @@ export interface PortfolioContent {
     value: string;
     label: string;
   }>;
+  services: Array<{
+    title: string;
+    description: string;
+    highlights: string[];
+    availability: 'open' | 'limited' | 'closed' | 'auto';
+  }>;
   featuredWork: Array<{
     name: string;
     description: string;

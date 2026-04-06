@@ -34,7 +34,7 @@
         "Bittensor",
         "Docker"
       ],
-      "location": "London, UK · Remote"
+      "location": "London, UK"
     },
     {
       "company": "Aer Compliance",
@@ -52,7 +52,7 @@
         "Node.js",
         "CI/CD"
       ],
-      "location": "London, UK · Hybrid"
+      "location": "London, UK"
     },
     {
       "company": "TrueLayer",
@@ -187,6 +187,78 @@
     {
       "value": "10x",
       "label": "Faster delivery"
+    }
+  ],
+  "services": [
+    {
+      "title": "Full-Time Engineering",
+      "description": "Senior or staff-level role embedded in your team. I own features end-to-end, improve architecture, and raise the bar on engineering practices.",
+      "highlights": [
+        "Full-stack TypeScript, React, Node.js, Python",
+        "System design, API architecture, design systems",
+        "15+ years across fintech, trading, and developer platforms"
+      ],
+      "availability": "auto"
+    },
+    {
+      "title": "Contract Engineering",
+      "description": "Short or medium-term engagements for teams that need senior firepower now. I ship production code and leave the codebase better than I found it.",
+      "highlights": [
+        "Available for 3 to 12 month contracts",
+        "Hands-on development, not just advisory",
+        "Remote-first, London-based"
+      ],
+      "availability": "auto"
+    },
+    {
+      "title": "Agentic Workflow Design",
+      "description": "I design and build AI agent systems that plug into your existing codebase and CI/CD pipeline. Your team stops doing repetitive work and starts shipping what matters.",
+      "highlights": [
+        "Custom agent architectures tailored to your stack",
+        "Integration with existing CI/CD and developer tooling",
+        "Measurable reduction in manual engineering work"
+      ],
+      "availability": "open"
+    },
+    {
+      "title": "Technical Advisory",
+      "description": "Architecture reviews, tech stack decisions, and engineering strategy for founders and CTOs. I help you avoid the mistakes that cost months.",
+      "highlights": [
+        "Architecture and code reviews",
+        "Tech stack evaluation and migration planning",
+        "Team structure and engineering process consulting"
+      ],
+      "availability": "open"
+    },
+    {
+      "title": "Talks and Workshops",
+      "description": "I speak about agentic workflows, AI-augmented engineering, and building systems that scale. Available for conferences, meetups, and private team workshops.",
+      "highlights": [
+        "Agentic AI for engineering teams",
+        "Building developer platforms and design systems",
+        "From investment banking to startup: lessons in system design"
+      ],
+      "availability": "open"
+    },
+    {
+      "title": "Courses and Training",
+      "description": "Hands-on training for engineering teams adopting AI tooling and agentic workflows. I teach your engineers to build and maintain agent systems themselves.",
+      "highlights": [
+        "Practical, project-based curriculum",
+        "Tailored to your team's stack and maturity level",
+        "From prompt engineering to full agent orchestration"
+      ],
+      "availability": "open"
+    },
+    {
+      "title": "Podcast and Media",
+      "description": "Available for podcast appearances, interviews, and written features on AI engineering, developer experience, and the future of software development.",
+      "highlights": [
+        "15+ years of stories from trading floors to startups",
+        "Practical takes on AI-augmented engineering",
+        "Founder perspective on decentralized systems"
+      ],
+      "availability": "open"
     }
   ],
   "featuredWork": [

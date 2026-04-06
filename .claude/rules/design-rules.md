@@ -44,7 +44,9 @@
 ├──────────────────────────┤
 │ Experience               │  ← Career timeline
 ├──────────────────────────┤
-│ Projects                 │  ��� Portfolio grid
+│ Services                 │  ← Service offerings grid
+├──────────────────────────┤
+│ Projects                 │  ← Portfolio grid
 ├────────────────��─────────┤
 │ Skills                   │  ← Categorized tags
 ├──────────────────────────┤
