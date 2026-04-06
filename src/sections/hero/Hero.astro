@@ -79,12 +79,6 @@ const calendly = contact.find((c) => c.platform === 'calendly');
       </div>
     )}
   </div>
-
-  <div class="hero__scroll" aria-hidden="true">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m6 9 6 6 6-6"/>
-    </svg>
-  </div>
 </section>
 
 <style>
@@ -253,21 +247,6 @@ const calendly = contact.find((c) => c.platform === 'calendly');
     border-radius: var(--radius-full);
     object-fit: cover;
     border: 3px solid var(--color-accent);
-  }
-
-  /* Scroll indicator */
-  .hero__scroll {
-    position: absolute;
-    bottom: var(--space-8);
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--color-text-muted);
-    animation: bounce 2s ease-in-out infinite;
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(6px); }
   }
 
   /* Buttons */
