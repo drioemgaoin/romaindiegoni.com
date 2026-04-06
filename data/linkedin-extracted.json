@@ -1,0 +1,200 @@
+{
+  "hero": {
+    "name": "Romain Diegoni",
+    "headline": "AI Engineer & Software Architect",
+    "photoUrl": null
+  },
+  "about": {
+    "summary": "I am a full stack developer and an effective problem solver with several years of experience. My motivation, open-mindedness and self-confidence have always allowed me to succeed on projects I have been involved with.\n\nI am passionate about IT because I like to be at the forefront of cutting edge technology and its adaptability to various mediums such as mobile, website and software. Apart from being a complete developer, my objective is to gain expertise in developing through these mediums.\n\nI write software with a focus on the business objective and the end users' experience to create functional and efficient applications. I understand the importance of writing clean and maintainable code with cohesion and decoupling.\n\nI continuously learn new methods in technology and seek to improve myself in this rapidly changing world of Information Technology.\n\nI am currently starting a contractor career and am open to hands-on development roles as well as short-term engagements such as technical advisory, architecture reviews, or early-stage technical brainstorming.",
+    "bioOverride": null
+  },
+  "positions": [
+    {
+      "company": "SubVortex",
+      "title": "Founder",
+      "startDate": "2024-02",
+      "endDate": "2026-01",
+      "description": "Founded and developed a decentralized subnet within the Bittensor ecosystem, providing programmatic access to distributed nodes for executing network queries.\n\nACHIEVEMENTS\n\n► Founded, architected, and delivered a production decentralized subnet within the Bittensor ecosystem, providing programmatic access to distributed nodes.\n► Acted as product owner and principal engineer, owning system architecture, protocol design, incentives, and operational reliability.\n► Designed and implemented backend services in Python to manage node discovery, routing, availability tracking, scoring, and performance optimization in a highly dynamic distributed environment.\n► Built multiple internal and public-facing React dashboards to monitor subnet health, node behavior, incentives, and moderation workflows.\n► Developed tooling to detect abnormal behavior and mitigate network-level and incentive-based attacks, improving overall system resilience.\n► Worked hands-on with Rust, Substrate, and Polkadot-related primitives, integrating blockchain infrastructure with off-chain services.\n► Delivered a fully functional external product and executed a structured project transfer, ensuring continuity, documentation, and operational handover.\n\n: Python, React, Rust, Substrate, Polkadot, Bittensor, Distributed Systems, Docker",
+      "location": "Grand Londres"
+    },
+    {
+      "company": "Aer Compliance",
+      "title": "Senior Software Engineer",
+      "startDate": "2022-08",
+      "endDate": "2024-02",
+      "description": "AER Compliance provides regulatory compliance solutions for startups in the US, ensuring adherence to industry standards and legal requirements.\n\nBeing one of the 10th first employees at AER Compliance, I was providing Senior Full-Stack development support to founders launching their businesses and/or scaling in preparation for an exit.\n\nACHIEVEMENTS\n\n► Developed features in response to customer feedback, leading to a significant boost in customer satisfaction ratings.\n► Spearheaded the development of a new feature that increased user engagement.\n► Integration of E2E tests to verify complete system functionality and user interactions.\n► Established CI/CD pipelines that reduced deployment time and improved code quality.\n► Contributed to application quality and architecture.\n► Rapidly acquired proficiency in new tech verticals, effectively adapting to meet project demands.\n\n: TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, GitHub Actions, Docker",
+      "location": "Grand Londres"
+    },
+    {
+      "company": "TrueLayer",
+      "title": "Full Stack Engineer / Lead Engineer",
+      "startDate": "2018-04",
+      "endDate": "2022-05",
+      "description": "TrueLayer is a FinTech that builds universal APIs that allow companies to securely and efficiently access their customers' bank accounts to share financial data, make payments and validate their identity.\n\nBeing one of the 15 first employees at TrueLayer, I was part of the success of the company and help them reaching crucial objectives by wearing multiple different hats across the engineering department.\n\nACHIEVEMENTS\n\n► Developed the V1 of the payment product leading up to early stage of fundraising.\n► Developed the V2 of console by applying DDD\n► Developed, in a few weeks, a donation spa to help charities during the COVID\n► Developed/Lead the implementation of the internal Design System which contained 90 components and 3 themes enabling cross functional teams to deliver quicker final products.\n► Managed direct reports and provided services to 8+ internals teams.\n\n: TypeScript, React, C#, .NET, Kubernetes, Docker, PostgreSQL, Domain-Driven Design (DDD)",
+      "location": "Londres et peripherie, Royaume-Uni"
+    },
+    {
+      "company": "Anabode",
+      "title": "Co-Founder - Engineer",
+      "startDate": "2017-12",
+      "endDate": "2018-11",
+      "description": "Anabode is a property management app for everyday landlords, property pros, tenants, and guests. Anabode streamlines communications and processes, and allows users to add and create their own groups of on-demand maintenance and service providers for both long and short term rentals.\n\nI was in charge of developing the Anabode mobile application which is written in Xamarin and I helped setting up the AWS resources we needed for Anabode such as Cognito, S3, DynamoDb and so on.\n\nACHIEVEMENTS\n\n► Develop Anabode mobile application in a cross platform way which means I tried to have the minimum Android/IOS specific code by storing all the images as SVG in S3 buckets and wrote a common source code in Xamarin Forms.\n► Participating in setting up the different AWS resources needed for the mobile application such as AWS Cognito, S3, Lambda, Step function, DynamoDb\n► Collaborate closely with the other developer to make Anabode easy to scale or expand/maintain by writing clean/isolated code.\n\n: C#, Xamarin, Node.js, AWS",
+      "location": "Londres et peripherie, Royaume-Uni"
+    },
+    {
+      "company": "Perfect Channel",
+      "title": "Web Developer",
+      "startDate": "2015-05",
+      "endDate": "2018-03",
+      "description": "Perfect Channel is an analytics-driven auction platform delivered as a service that brings buyers and sellers together to optimize price.\n\nI was part of a Scrum team in charge of the development of a AgriClear's web site using the internal auction framework and involved in the development of Perfect Exchange which is the enterprise-level auction and trading platform designed to fit the nuances of client's marketplace.\n\nACHIEVEMENTS\n\n► Design and build a global bidding engine solution that facilitates the injection of auction models.\n► Developed a complete auction model called reverse auction.\n► Turn the actual system into an extensible product by using microservices with Api and web component\n\n: C#, ASP.NET MVC, AngularJS, TypeScript, RabbitMQ, Elasticsearch",
+      "location": "Londres et peripherie, Royaume-Uni"
+    },
+    {
+      "company": "AXA Investment Managers",
+      "title": "Architect .Net",
+      "startDate": "2014-08",
+      "endDate": "2015-04",
+      "description": "AXA-Investment Managers are an asset management company specialized in investment management for a wide range of clients.\n\nI was part of the architectural team, who was designed to guide developers by making high-level design choices and dictates technical standards, including software coding standards, tools, and platforms.\n\nACHIEVEMENTS\n\n► Designing and implementing a gateway using WCF importing excel file in a platform-as-a-service provider of enterprise service management software called ServiceNow.\n► Setting up of continuous integration for around 120 Java and .Net projects.\n► Designing and implementing custom FxCop rules used during the build process for .Net projects to detect security gaps (Sql injection, password in plain text, LDAP injection, etc.).\n► Implementing new features in the internal deployment tool of AXA-IM like rights management on the tree view of the drop folder, a back-up of the deployment parameters, a deployment multi-platform, etc.\n\n: C#, .NET, Java, WCF, CI/CD, Enterprise Architecture",
+      "location": "Paris et peripherie"
+    },
+    {
+      "company": "Societe Generale Corporate and Investment Banking - SGCIB",
+      "title": "Senior Software Developer",
+      "startDate": "2011-02",
+      "endDate": "2014-08",
+      "description": "SGCIB is a corporate and investment bank that supports their core clients in their long-term and strategic goals across four essential functions: financing, advisory services, risk management and investment solutions.\n\nI was part of the development front office team who was designing and implementing tools to make Forex Market Makers more productive in a context more secured.\n\nACHIEVEMENTS\n\n► Designing and implementing a batch publishing statistics by mail about RFQ in order to provide an explication for the unanswered ones.\n► Designing and implementing, from scratch and alone, of a market making software for the Money Market Market Makers (GUI, Negotiation Engine, Contributor, Scheduler).\n► Designing and implementing some IHM replacing, sometimes, existing ones in order to improve ergonomics, latency and fix usual bugs.\n\n: C#, WPF, T-SQL, Oracle, Multithreading",
+      "location": "Paris et peripherie"
+    },
+    {
+      "company": "Natixis",
+      "title": "Software Developer",
+      "startDate": "2008-01",
+      "endDate": "2010-12",
+      "description": "NATIXIS is a corporate and investment bank created by the merge between Banque populaire and Caisse d'epargne.\n\nI was part of the development front office team who was designing and implementing tools to increase and improve the activity of the traders on the equity market.\n\nACHIEVEMENTS\n\n► Head of 6 softwares on a perimeter of about ten (alone).\n► Design and implementing a set of about fifteen batches allowing recomputing the net value of each fund, the number of stock, etc.\n► Design and implementing a Winfom software allowing the constraint developer to check automatically critical things the morning and at the end of the afternoon for all softwares of the perimeter.\n► Design and implementing processes making financial operation like capital adjustment, distribution of dividends, etc.\n► Design and implementing web services getting Reuters quotation of some securities.\n► Design and implementing Winform software allowing middle office to retrieve and validate Bloomberg quotations of some index.\n\n: C#, ASP.NET, T-SQL, Oracle",
+      "location": "Paris et peripherie"
+    }
+  ],
+  "education": [
+    {
+      "school": "IUP Genie Mathematique et Informatique Avignon",
+      "degree": "Diplome Universitaire de Technologie Informatique",
+      "field": null,
+      "startDate": "2003",
+      "endDate": "2008"
+    },
+    {
+      "school": "IUT Genie Logiciel Aix-en-Provence",
+      "degree": "DUT Genie Logiciel",
+      "field": null,
+      "startDate": "2001",
+      "endDate": "2003"
+    }
+  ],
+  "skills": [
+    "Solution Architecture",
+    "Full-Stack Development",
+    "Rust (Programming Language)"
+  ],
+  "services": [
+    {
+      "title": "Full-Time Engineering",
+      "description": "Senior or staff-level role embedded in your team. I own features end-to-end, improve architecture, and raise the bar on engineering practices.",
+      "highlights": [
+        "Full-stack TypeScript, React, Node.js, Python",
+        "System design, API architecture, design systems",
+        "15+ years across fintech, trading, and developer platforms"
+      ],
+      "availability": "auto"
+    },
+    {
+      "title": "Contract Engineering",
+      "description": "Short or medium-term engagements for teams that need senior firepower now. I ship production code and leave the codebase better than I found it.",
+      "highlights": [
+        "Available for 3 to 12 month contracts",
+        "Hands-on development, not just advisory",
+        "Remote-first, London-based"
+      ],
+      "availability": "auto"
+    },
+    {
+      "title": "Agentic Workflow Design",
+      "description": "I design and build AI agent systems that plug into your existing codebase and CI/CD pipeline. Your team stops doing repetitive work and starts shipping what matters.",
+      "highlights": [
+        "Custom agent architectures tailored to your stack",
+        "Integration with existing CI/CD and developer tooling",
+        "Measurable reduction in manual engineering work"
+      ],
+      "availability": "open"
+    },
+    {
+      "title": "Technical Advisory",
+      "description": "Architecture reviews, tech stack decisions, and engineering strategy for founders and CTOs. I help you avoid the mistakes that cost months.",
+      "highlights": [
+        "Architecture and code reviews",
+        "Tech stack evaluation and migration planning",
+        "Team structure and engineering process consulting"
+      ],
+      "availability": "open"
+    },
+    {
+      "title": "Talks and Workshops",
+      "description": "I speak about agentic workflows, AI-augmented engineering, and building systems that scale. Available for conferences, meetups, and private team workshops.",
+      "highlights": [
+        "Agentic AI for engineering teams",
+        "Building developer platforms and design systems",
+        "From investment banking to startup: lessons in system design"
+      ],
+      "availability": "open"
+    },
+    {
+      "title": "Courses and Training",
+      "description": "Hands-on training for engineering teams adopting AI tooling and agentic workflows. I teach your engineers to build and maintain agent systems themselves.",
+      "highlights": [
+        "Practical, project-based curriculum",
+        "Tailored to your team's stack and maturity level",
+        "From prompt engineering to full agent orchestration"
+      ],
+      "availability": "open"
+    },
+    {
+      "title": "Podcast and Media",
+      "description": "Available for podcast appearances, interviews, and written features on AI engineering, developer experience, and the future of software development.",
+      "highlights": [
+        "15+ years of stories from trading floors to startups",
+        "Practical takes on AI-augmented engineering",
+        "Founder perspective on decentralized systems"
+      ],
+      "availability": "open"
+    }
+  ],
+  "numbers": [
+    { "value": "15+", "label": "Years building software" },
+    { "value": "Agentic", "label": "Workflow builder" },
+    { "value": "2,500+", "label": "LinkedIn followers" },
+    { "value": "10x", "label": "Faster delivery" }
+  ],
+  "links": [
+    { "platform": "email", "url": "mailto:romain.diegoni.pro@gmail.com", "label": "Send a Message" },
+    { "platform": "calendly", "url": "https://calendly.com/romain-diegoni/30min", "label": "Book a Call" },
+    { "platform": "github", "url": "https://github.com/drioemgaoin", "label": "GitHub" },
+    { "platform": "linkedin", "url": "https://www.linkedin.com/in/romain-diegoni/", "label": "LinkedIn" }
+  ],
+  "manualProjects": [],
+  "overrides": {
+    "contact": {
+      "email": "romain.diegoni.pro@gmail.com"
+    }
+  },
+  "skillsCategories": {},
+  "extractedAt": "2026-04-06T23:00:00.000Z",
+  "sourceHash": {
+    "pdf": "6d4c3a7b1df5fc75e3b32d1318e3d77825c1ddb8d5b648e574ab30dfe231a0c9",
+    "bioOverride": null,
+    "services": "4c5222f98daed01b38e4395f820aa6899157340583b0b2c8b588bdb913eeb7cb",
+    "numbers": "9835b4064b9852f92dcf362eece190fe4973b40934b535c8b6e65e38b68598ff",
+    "links": "82212bb50ebaab7d6ad831f3dec0834c1e0639f68ef5015cc2412afe2aaaf14d",
+    "manualProjects": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "overrides": "79f3a3e0af4050cc201a42c864d0ce3ef659fe9fd8af83f475b17d205cb35b13",
+    "skillsCategories": null
+  }
+}

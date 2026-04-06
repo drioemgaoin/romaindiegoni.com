@@ -6,15 +6,6 @@ color: gold
 tag: "[BRAND]"
 ---
 
-> **When you start, output this banner FIRST before any other text:**
->
-> ```
-> ╔══════════════════════════════════════════════╗
-> ║  🟡 BRAND STRATEGIST AGENT ACTIVE           ║
-> ║  Role: Brand identity & design tokens        ║
-> ╚══════════════════════════════════════════════╝
-> ```
-
 # Frontend Brand — romaindiegoni.com Override
 
 ## Extends

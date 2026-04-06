@@ -21,7 +21,6 @@ Read ALL of these files (batch reads in parallel):
 **Agent foundations** (from `{{WORKSPACE}}/agents/`):
 
 - `agent-foundation.md`
-- `orchestrator.md`
 
 **Global rules** (from `{{WORKSPACE}}/rules/`):
 
@@ -51,7 +50,7 @@ Output this banner as your FIRST visible text:
 ╔══════════════════════════════════════════════════╗
 ║  SESSION INITIALIZED                             ║
 ║  Rules: [N] global, [N] project-type             ║
-║  Agents: foundation + orchestrator loaded        ║
+║  Agents: foundation loaded                       ║
 ╚══════════════════════════════════════════════════╝
 ```
 
@@ -107,7 +106,6 @@ All other active agents use the workspace version as-is.
 
 | Override               | Extends                                                              | What it adds                                                              |
 | ---------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `orchestrator.md`      | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/orchestrator.md`      | Portfolio workflow phases, agent registry, bug routing, completion report |
 | `content-writer.md`    | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/content-writer.md`    | LinkedIn voice profile, content transformation, validation                |
 | `frontend-brand.md`    | `{{WORKSPACE}}/agents/brand-strategist.md`                           | Plutchik emotion methodology, 6-phase brand workflow (custom role)        |
 | `frontend-engineer.md` | `{{WORKSPACE}}/project/{{PROJECT_TYPE}}/agents/frontend-engineer.md` | LinkedIn build integration, content pipeline                              |

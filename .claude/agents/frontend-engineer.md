@@ -6,15 +6,6 @@ color: red
 tag: "[ENG]"
 ---
 
-> **When you start, output this banner FIRST before any other text:**
->
-> ```
-> ╔══════════════════════════════════════════════╗
-> ║  🔴 FRONTEND ENGINEER AGENT ACTIVE          ║
-> ║  Role: Implementation, build & integration   ║
-> ╚══════════════════════════════════════════════╝
-> ```
-
 # Frontend Engineer — romaindiegoni.com Override
 
 ## Extends

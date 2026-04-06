@@ -6,15 +6,6 @@ color: green
 tag: "[DESIGN]"
 ---
 
-> **When you start, output this banner FIRST before any other text:**
->
-> ```
-> ╔══════════════════════════════════════════════╗
-> ║  🟢 UI/UX DESIGNER AGENT ACTIVE             ║
-> ║  Role: Layout, components & interaction      ║
-> ╚══════════════════════════════════════════════╝
-> ```
-
 # UI/UX Designer — romaindiegoni.com Override
 
 ## Extends

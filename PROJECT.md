@@ -64,7 +64,6 @@ Personal website for Romain Diegoni, a senior software engineer. A single-page s
 ## Active Agents
 
 ### Default
-- [x] Orchestrator
 - [x] Product Manager
 - [x] Tech Lead
 - [x] UI/UX Designer
@@ -144,15 +143,12 @@ Same pipeline, automated:
 
 ## Agent Workflow
 
-All agents are dispatched by the **Orchestrator**. It reads the Active Agents list from this file, assesses project state, dispatches agents in order, collects user decisions, and iterates on bugs until the site is complete. The orchestrator resolves agents via the resolution order defined in CLAUDE.md (workspace global → project type → project overrides).
+Claude acts as the orchestrator inline (no separate orchestrator agent). It reads all rules and agent definitions at session init, assesses project state, and dispatches working agents directly. No agent calls another directly -- all inter-agent work routes through the main conversation. Agents are resolved via the resolution order defined in CLAUDE.md (workspace global -> project type -> project overrides).
 
-### Initial Build
-
-All agents are dispatched by the **Orchestrator** (`.claude/agents/orchestrator.md`). No agent calls another directly — all inter-agent work routes through the orchestrator. The orchestrator skips completed phases automatically based on file system state.
+### Build Phases
 
 | Phase | Agent | Task | Skip if |
 |---|---|---|---|
-| 0 | Orchestrator | Assess project state | Never — always runs |
 | 1 | Product Manager | Define scope, stories, priorities | Stories/priorities already exist |
 | 2 | Brand Strategist | Create brand identity, tokens, guidelines | `brand/design-tokens.css` exists with real values |
 | 3 | Tech Lead | Select framework (ADR-001), hosting (ADR-002) | ADRs exist, no TBD in tech stack |
@@ -161,21 +157,20 @@ All agents are dispatched by the **Orchestrator** (`.claude/agents/orchestrator.
 | 5b | UI/UX Designer | Spec section layouts, states, interactions | Component specs exist for all sections |
 | 6 | Frontend Engineer | Implement all sections and features | `npm run build` succeeds with all sections |
 | 6b | UI/UX Designer | Review implementation against design specs | Phase 6 was skipped |
-| 7 | QA Engineer | Test content, visual, a11y, perf, SEO | Never — always runs |
-| 8 | Orchestrator | Route bugs to fixing agents, re-test | Zero critical/major bugs |
+| 7 | QA Engineer | Test content, visual, a11y, perf, SEO | Never -- always runs |
+| 8 | Bug fixes | Route bugs to fixing agents, re-test | Zero critical/major bugs |
 | 9 | DevOps/Infra | Configure CI/CD, hosting, headers | CI/CD config exists |
-| 10 | Code Reviewer | Final review against all rules | Never — always runs |
-| 11 | Orchestrator | Update PROJECT.md, report completion | N/A |
+| 10 | Code Reviewer | Final review against all rules | Never -- always runs |
 
 Phases 5a and 5b run in parallel. Phase 9 can start during Phase 7.
 
 ### Ongoing Updates
 
 1. LinkedIn data refreshed (manual trigger or scheduled)
-2. Content Writer — rewrites changed sections (dispatched by orchestrator)
-3. Frontend Engineer — rebuilds site (automated via CI)
-4. QA Engineer — validates (automated Lighthouse + visual checks)
-5. DevOps/Infra — deploys via CI pipeline
+2. Content Writer -- rewrites changed sections
+3. Frontend Engineer -- rebuilds site (automated via CI)
+4. QA Engineer -- validates (automated Lighthouse + visual checks)
+5. DevOps/Infra -- deploys via CI pipeline
 
 ---
 
