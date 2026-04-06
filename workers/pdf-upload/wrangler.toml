@@ -1,5 +1,6 @@
 name = "portfolio-pdf-upload"
 main = "src/index.ts"
+account_id = "d4423895a461a2a7044fc939ba76db25"
 compatibility_date = "2025-04-01"
 compatibility_flags = ["nodejs_compat"]
 
