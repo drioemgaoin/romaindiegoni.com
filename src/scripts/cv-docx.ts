@@ -105,7 +105,7 @@ function cell(
 
 export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
   const { hero, about, experience, contact, education } = content;
-  const skills = content.skills as Record<string, string[]>;
+  const { skills } = content;
 
   const github = contact.find((c) => c.platform === 'github');
   const linkedin = contact.find((c) => c.platform === 'linkedin');

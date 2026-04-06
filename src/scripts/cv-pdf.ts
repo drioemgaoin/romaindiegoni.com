@@ -56,7 +56,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
   const pdfMake = (pdfMakeModule as any).default ?? pdfMakeModule;
 
   const { hero, about, experience, contact, education } = content;
-  const skills = content.skills as Record<string, string[]>;
+  const { skills } = content;
 
   // Set up fonts using file paths
   const fontsDir = resolve(__dirname, '../../node_modules/pdfmake/build/fonts/Roboto');
@@ -100,7 +100,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
   if (about.paragraphs.length > 0) {
     docContent.push(...sectionHeading('Profile'));
     for (const p of about.paragraphs) {
-      docContent.push({ text: p, style: 'body', alignment: 'justified' });
+      docContent.push({ text: p, style: 'body' });
     }
   }
 
@@ -134,7 +134,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
           margin: [0, 2, 0, 2],
         });
         docContent.push({
-          ul: exp.bullets.map((b) => ({ text: b, style: 'body', alignment: 'justified' })),
+          ul: exp.bullets.map((b) => ({ text: b, style: 'body' })),
           margin: [10, 0, 0, 4],
         });
       }
@@ -145,7 +145,6 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
             { text: 'Technologies: ', bold: true, style: 'body' },
             { text: exp.techTags.join(', '), style: 'body' },
           ],
-          alignment: 'justified',
           margin: [0, 2, 0, 4],
         });
       }
@@ -200,17 +199,20 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
         fontSize: 20,
         bold: true,
         color: TEXT,
+        alignment: 'left' as const,
         margin: [0, 0, 0, 2] as [number, number, number, number],
       },
       headerSub: {
         fontSize: 10,
         color: MUTED,
+        alignment: 'left' as const,
         margin: [0, 1, 0, 0] as [number, number, number, number],
       },
       sectionHeading: {
         fontSize: 13,
         bold: true,
         color: TEXT,
+        alignment: 'left' as const,
         margin: [0, 6, 0, 0] as [number, number, number, number],
       },
       body: {
@@ -255,6 +257,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
       font: 'Roboto',
       fontSize: 10,
       color: TEXT,
+      alignment: 'justified' as const,
     },
   };
 

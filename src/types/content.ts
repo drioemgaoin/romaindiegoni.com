@@ -39,6 +39,7 @@ export interface PortfolioContent {
     url: string;
     label: string;
   }>;
+  skills: Record<string, string[]>;
   education: Array<{
     degree: string;
     institution: string;
