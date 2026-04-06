@@ -20,17 +20,19 @@
       "startDate": "2024-02",
       "endDate": "2026-01",
       "bullets": [
-        "Founded and delivered a production decentralized subnet within the Bittensor ecosystem, providing programmatic access to distributed nodes",
-        "Acted as product owner and principal engineer, owning system architecture, protocol design, incentives, and operational reliability",
-        "Designed backend services in Python to manage node discovery, routing, availability tracking, scoring, and performance optimization in a distributed environment",
-        "Built internal and public-facing React dashboards to monitor subnet health, node behavior, incentives, and moderation workflows"
+        "Founded, architected, and shipped a production decentralized subnet inside the Bittensor ecosystem, providing programmatic access to distributed nodes across a distributed network.",
+        "Owned system architecture, protocol design, incentive mechanics, and operational reliability as both product owner and principal engineer.",
+        "Built Python backend services for node discovery, routing, availability tracking, scoring, and performance optimization, plus React dashboards for subnet health monitoring.",
+        "Developed detection tooling that identified abnormal node behavior and mitigated network-level and incentive-based attacks, then delivered a structured project handover with full documentation."
       ],
       "techTags": [
         "Python",
         "React",
         "Rust",
         "Substrate",
-        "Bittensor"
+        "Polkadot",
+        "Bittensor",
+        "Docker"
       ],
       "location": "London, UK · Remote"
     },
@@ -40,10 +42,9 @@
       "startDate": "2022-08",
       "endDate": "2024-02",
       "bullets": [
-        "Developed features in response to customer feedback, leading to a significant boost in customer satisfaction ratings",
-        "Led the development of a new feature that increased user engagement",
-        "Integrated E2E tests to verify complete system functionality and user interactions",
-        "Established CI/CD pipelines that reduced deployment time and improved code quality"
+        "Joined as one of the first 10 engineers, providing senior full-stack development support to founders launching and scaling their businesses toward exit.",
+        "Built customer-driven features that improved satisfaction ratings and shipped a new capability that increased user engagement across the platform.",
+        "Established CI/CD pipelines that cut deployment time and raised code quality, and added E2E tests covering complete system functionality and user flows."
       ],
       "techTags": [
         "React",
@@ -59,10 +60,10 @@
       "startDate": "2018-04",
       "endDate": "2022-05",
       "bullets": [
-        "Developed the V1 of the payment product leading up to early stage of fundraising",
-        "Built the V2 of the console by applying Domain-Driven Design",
-        "Led the implementation of the internal Design System with 90 components and 3 themes, enabling cross-functional teams to deliver faster",
-        "Managed direct reports and provided services to 8+ internal teams"
+        "Joined as one of the first 15 engineers at a fintech building universal open banking APIs for payments, financial data, and identity.",
+        "Built the V1 of the payment product that contributed directly to the company's early fundraising milestones.",
+        "Led the internal Design System delivering 90 components across 3 themes, enabling 8+ cross-functional teams to ship faster and maintain visual consistency.",
+        "Built the V2 console applying Domain-Driven Design, and shipped a donation SPA within weeks to support charities during COVID."
       ],
       "techTags": [
         "React",
@@ -75,19 +76,21 @@
     },
     {
       "company": "Anabode",
-      "title": "Co-Founder · Engineer",
+      "title": "Co-Founder - Engineer",
       "startDate": "2017-12",
       "endDate": "2018-11",
       "bullets": [
-        "Developed a cross-platform mobile application in Xamarin Forms with minimal Android/iOS-specific code",
-        "Set up AWS infrastructure including Cognito, S3, Lambda, Step Functions, and DynamoDB",
-        "Collaborated closely with the co-founder to build a scalable, maintainable codebase"
+        "Co-founded and built the Anabode mobile app, a cross-platform property management tool for landlords, tenants, and service providers, written in Xamarin Forms.",
+        "Minimized platform-specific code by storing assets as SVG in S3 and writing a shared Xamarin Forms codebase targeting both iOS and Android.",
+        "Provisioned AWS infrastructure including Cognito, S3, Lambda, Step Functions, and DynamoDB."
       ],
       "techTags": [
         "Xamarin",
         "C#",
         "AWS",
         "Lambda",
+        "S3",
+        "Step Functions",
         "DynamoDB"
       ],
       "location": "London, UK"
@@ -98,9 +101,9 @@
       "startDate": "2015-05",
       "endDate": "2018-03",
       "bullets": [
-        "Designed and built a global bidding engine solution that facilitates the injection of auction models",
-        "Developed a complete reverse auction model from scratch",
-        "Turned the system into an extensible product using microservices with APIs and web components"
+        "Designed and built a global bidding engine enabling injection of configurable auction models into the platform.",
+        "Developed a complete reverse auction model from scratch.",
+        "Migrated the system toward a microservices architecture using APIs and web components, making the product extensible for new marketplace clients."
       ],
       "techTags": [
         "C#",
@@ -117,9 +120,9 @@
       "startDate": "2014-08",
       "endDate": "2015-04",
       "bullets": [
-        "Part of the architecture team guiding developers on high-level design choices, coding standards, tools, and platforms",
-        "Designed and implemented a WCF gateway importing Excel files in a platform-as-a-service provider (ServiceNow)",
-        "Set up continuous integration for around 120 Java and .NET projects"
+        "Designed custom FxCop rules to detect security gaps (SQL injection, plain-text passwords, LDAP injection) enforced at build time across .NET projects.",
+        "Set up continuous integration covering approximately 120 Java and .NET projects.",
+        "Built a WCF gateway integrating Excel file import into ServiceNow and extended the internal deployment tool with rights management, backup, and multi-platform deployment."
       ],
       "techTags": [
         "C#",
@@ -136,9 +139,8 @@
       "startDate": "2011-02",
       "endDate": "2014-08",
       "bullets": [
-        "Built market making software from scratch for Money Market traders: GUI, Negotiation Engine, Contributor, and Scheduler",
-        "Designed and implemented batch publishing of RFQ statistics by mail for the unanswered ones",
-        "Developed tools for Forex Market Makers in the front office team, improving productivity in a secure context"
+        "Built a market-making software for Money Market traders from scratch: GUI, negotiation engine, contributor, and scheduler.",
+        "Built tools for Forex Market Makers in the front office team to improve productivity and reduce latency in a secure trading context."
       ],
       "techTags": [
         "C#",
@@ -155,9 +157,9 @@
       "startDate": "2008-01",
       "endDate": "2010-12",
       "bullets": [
-        "Managed 6 software applications on a perimeter of about 10, working independently",
-        "Designed and implemented 15 batches for recomputing net values of funds, stock counts, and other financial calculations",
-        "Built Winform software for middle office to retrieve and validate Bloomberg quotations"
+        "Owned 6 applications across a perimeter of approximately 10 systems, working independently.",
+        "Built 15 batch processes for recomputing fund net values, stock counts, dividends distribution, and capital adjustments.",
+        "Built Winform tooling for middle office to retrieve and validate Bloomberg quotations, and web services integrating Reuters securities data."
       ],
       "techTags": [
         "C#",
@@ -246,8 +248,8 @@
     }
   ],
   "meta": {
-    "title": "Romain Diegoni — I help engineering teams ship faster with agentic workflows.",
+    "title": "Romain Diegoni - I help engineering teams ship faster with agentic workflows.",
     "description": "Senior software engineer with 15+ years building trading systems, developer platforms, and agentic AI workflows. Based in London.",
-    "lastUpdated": "2026-04-05T19:58:10.408Z"
+    "lastUpdated": "2026-04-06T12:00:00.000Z"
   }
 }
