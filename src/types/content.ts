@@ -39,6 +39,13 @@ export interface PortfolioContent {
     url: string;
     label: string;
   }>;
+  education: Array<{
+    degree: string;
+    institution: string;
+    location: string;
+    startDate: string | null;
+    endDate: string | null;
+  }>;
   meta: {
     title: string;
     description: string;

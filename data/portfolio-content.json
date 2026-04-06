@@ -234,6 +234,36 @@
     { "platform": "github", "url": "https://github.com/drioemgaoin", "label": "GitHub" },
     { "platform": "linkedin", "url": "https://www.linkedin.com/in/romain-diegoni/", "label": "LinkedIn" }
   ],
+  "education": [
+    {
+      "degree": "Certificate General English Intensive",
+      "institution": "Language School",
+      "location": "London, United Kingdom",
+      "startDate": "2013",
+      "endDate": "2013"
+    },
+    {
+      "degree": "Master's degree in Computer Science",
+      "institution": "IUP Genie Mathematique et Informatique",
+      "location": "Avignon, France",
+      "startDate": "2003",
+      "endDate": "2007"
+    },
+    {
+      "degree": "Two-year university degree in Technology",
+      "institution": "IUT Genie Logiciel",
+      "location": "Aix-en-Provence, France",
+      "startDate": "2001",
+      "endDate": "2003"
+    },
+    {
+      "degree": "High School Degree",
+      "institution": "Lycee",
+      "location": "Apt, France",
+      "startDate": null,
+      "endDate": "2001"
+    }
+  ],
   "meta": {
     "title": "Romain Diegoni - I help engineering teams ship faster with agentic workflows.",
     "description": "Senior software engineer and founder with 15+ years building trading systems, developer platforms, and agentic AI workflows. Based in London.",
