@@ -39,6 +39,34 @@ const calendly = contact.find((c) => c.platform === 'calendly');
             Book a Call
           </a>
         )}
+        <div class="hero__cv-dropdown">
+          <button class="btn btn--secondary btn--lg hero__cv-trigger" aria-expanded="false" aria-haspopup="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download CV
+          </button>
+          <div class="hero__cv-menu" role="menu">
+            <a href="/resume.pdf" download="Romain_Diegoni_CV.pdf" class="hero__cv-option" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              PDF
+            </a>
+            <a href="/resume.docx" download="Romain_Diegoni_CV.docx" class="hero__cv-option" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              DOCX
+            </a>
+          </div>
+        </div>
       </div>
 
       <div class="hero__social">
@@ -348,6 +376,58 @@ const calendly = contact.find((c) => c.platform === 'calendly');
       height: 300px;
     }
   }
+
+  /* CV Download Dropdown */
+  .hero__cv-dropdown {
+    position: relative;
+  }
+
+  .hero__cv-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .hero__cv-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-bg-base);
+    border: var(--border-thin) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    z-index: var(--z-dropdown);
+    min-width: 140px;
+  }
+
+  .hero__cv-dropdown.open .hero__cv-menu {
+    display: block;
+  }
+
+  .hero__cv-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-sm);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-out);
+    white-space: nowrap;
+  }
+
+  .hero__cv-option:hover {
+    background-color: var(--color-bg-muted);
+  }
+
+  .hero__cv-option + .hero__cv-option {
+    border-top: var(--border-thin) solid var(--color-border-muted);
+  }
 </style>
 
 <script>
@@ -451,4 +531,41 @@ const calendly = contact.find((c) => c.platform === 'calendly');
 
     tick();
   }
+</script>
+
+<script>
+  function initCvDropdown() {
+    const dropdown = document.querySelector('.hero__cv-dropdown');
+    const trigger = dropdown?.querySelector('.hero__cv-trigger');
+    if (!dropdown || !trigger) return;
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', () => {
+      dropdown.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdown.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        (trigger as HTMLElement).focus();
+      }
+    });
+
+    dropdown.querySelectorAll('.hero__cv-option').forEach(option => {
+      option.addEventListener('click', () => {
+        dropdown.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  initCvDropdown();
+  document.addEventListener('astro:after-swap', initCvDropdown);
 </script>
