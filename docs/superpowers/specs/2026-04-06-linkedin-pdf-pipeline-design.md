@@ -258,10 +258,11 @@ Currently `data/` is fully gitignored. The Worker needs to commit `data/linkedin
 ```gitignore
 data/*
 !data/linkedin-profile.pdf
+!data/portfolio-content.json
 !data/.last-processed
 ```
 
-`data/portfolio-content.json` and `data/linkedin-raw.json` remain gitignored (generated files).
+`data/linkedin-raw.json` remains gitignored. `data/portfolio-content.json` must be committed because the remote agent generates and pushes it, and Cloudflare Pages needs it at build time.
 
 ## Photo Handling
 
