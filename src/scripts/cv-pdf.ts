@@ -216,6 +216,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
         fontSize: 10,
         color: TEXT,
         lineHeight: 1.3,
+        alignment: 'justified' as const,
         margin: [0, 1, 0, 3] as [number, number, number, number],
       },
       bodyMuted: {
