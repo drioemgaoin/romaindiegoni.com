@@ -1,132 +1,209 @@
 # romaindiegoni.com
 
-Personal portfolio site for Romain Diegoni, a senior software engineer. A single-page static site that pulls content from LinkedIn at build time, enriches it with manual overrides, and generates a fast, accessible, SEO-optimized site targeting Lighthouse 90+ across all categories.
+Personal portfolio for Romain Diegoni, a senior software engineer. A single-page static site built with Astro, hosted on Cloudflare Pages. Content is extracted from a LinkedIn profile PDF, enriched with manual overrides, and transformed by a Claude Code agent into polished portfolio copy.
 
-## Prerequisites
+Live at: [romaindiegoni.com](https://romaindiegoni.com)
 
-- Node.js 20+ and npm
-- Claude Code with the `claude-workspace` repository cloned at `~/Documents/projects/ai/claude-workspace` (the agent and rule system depends on it)
-- LinkedIn API credentials (see [Environment Variables](#environment-variables))
+## How It Works
 
-## Quick Start
+```
+LinkedIn "Save to PDF"
+    |
+    v
+Cloudflare Worker (POST /upload)
+    |   validates auth token
+    |   validates PDF format
+    |   commits to GitHub [skip ci]
+    v
+GitHub repo (main branch)
+    |
+    v (hourly)
+Claude Code Agent (remote trigger)
+    |   reads PDF, extracts structured data
+    |   fetches GitHub repos tagged "portfolio"
+    |   reads override files (src/content/)
+    |   applies voice/tone transformation
+    |   generates portfolio-content.json
+    |   commits to main
+    v
+Cloudflare Pages
+    |   detects commit, runs astro build
+    |   deploys to CDN
+    v
+romaindiegoni.com updated
+```
 
-1. Clone the repository:
+## Updating the Site
+
+### After a LinkedIn Profile Change
+
+1. Go to your LinkedIn profile
+2. Click "More" > "Save to PDF" (downloads `Profile.pdf`)
+3. Upload it:
    ```bash
-   git clone https://github.com/drioemgaoin/romaindiegoni.com.git
-   cd romaindiegoni.com
+   curl -X POST \
+     -H "Authorization: Bearer $UPLOAD_TOKEN" \
+     -F "file=@Profile.pdf" \
+     https://portfolio-pdf-upload.<subdomain>.workers.dev/upload
    ```
+4. Done. Within the hour, the Claude Code agent processes the PDF and the site deploys automatically.
 
-2. Copy the environment file and fill in your credentials:
-   ```bash
-   cp .env.example .env
-   ```
+### Adding a Project to Featured Work
 
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-   > Framework is TBD (pending ADR-001). This step will be updated once the framework is selected.
+Add the `portfolio` topic to any public GitHub repo:
 
-4. Fetch LinkedIn data:
-   ```bash
-   npm run fetch-linkedin
-   ```
+1. Go to the repo on GitHub
+2. Click the gear icon next to "About" (top right of repo page)
+3. Add `portfolio` in the Topics field
+4. Save
 
-5. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   > Command is TBD pending framework selection.
+The agent picks up repos with this topic on its next run.
+
+### Overriding Content
+
+Edit `src/content/overrides.json` and push. The structure mirrors `portfolio-content.json`, so any field can be overridden at any depth.
+
+Example (override contact email):
+```json
+{
+  "contact": {
+    "email": "romain.diegoni.pro@gmail.com"
+  }
+}
+```
+
+### Editing Career Stats, Contact Links, or Manual Projects
+
+| File | What it controls |
+|---|---|
+| `src/content/numbers.json` | "By the Numbers" stats (e.g. "15+ Years building software") |
+| `src/content/links.json` | Contact section links (email, Calendly, GitHub, LinkedIn) |
+| `src/content/projects-manual.json` | Non-GitHub projects shown in Featured Work |
+| `src/content/overrides.json` | Override any field from the PDF extraction |
+
+Edit the file, commit, push. Cloudflare Pages rebuilds automatically on push to main.
+
+Note: these files are consumed by the Claude Code agent during content generation, not directly by the build. If you push changes to these files without uploading a new PDF, the agent will pick them up on its next run when it next detects a PDF change. To trigger an immediate content regeneration, re-upload the same PDF.
+
+## Data Sources
+
+| Source | What it provides | How to update |
+|---|---|---|
+| LinkedIn PDF | Name, headline, positions, education, skills | Upload via Worker |
+| GitHub API | Portfolio repos (tagged `portfolio`) | Add topic to repo |
+| `overrides.json` | Field overrides (email, custom text) | Edit and push |
+| `projects-manual.json` | Non-GitHub projects | Edit and push |
+| `links.json` | Contact links | Edit and push |
+| `numbers.json` | Career stats | Edit and push |
+| `public/me.jpeg` | Profile photo | Replace file and push |
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 20+
+- npm
+
+### Setup
+
+```bash
+git clone https://github.com/drioemgaoin/romaindiegoni.com.git
+cd romaindiegoni.com
+npm install
+```
+
+### Development Server
+
+```bash
+npm run dev
+```
+
+The site reads `data/portfolio-content.json` at build time. This file is generated by the Claude Code agent and committed to the repo. For local development, it should already exist from the last agent run.
+
+### Build
+
+```bash
+npm run build
+```
+
+Output goes to `dist/`.
 
 ## Project Structure
 
 ```
 romaindiegoni.com/
-├── brand/                   # Brand tokens, guidelines, and logo (Brand Strategist output)
-│   ├── design-tokens.css
-│   └── brand-guidelines.md
-├── data/                    # Generated at build time — gitignored
-│   ├── linkedin-raw.json    # Raw LinkedIn API response
-│   └── portfolio-content.json  # Transformed, build-ready content
-├── docs/
-│   └── adr/                 # Architecture Decision Records
-├── public/                  # Static files served as-is
-│   ├── robots.txt
-│   ├── sitemap.xml
-│   └── og-image.png
-├── src/
-│   ├── sections/            # One directory per page section (hero, about, experience, ...)
-│   ├── components/          # Shared UI components (header, footer, cards, ...)
-│   ├── content/             # Manual content overrides — committed to git
-│   │   ├── projects-manual.json
-│   │   ├── bio-override.md
-│   │   ├── skills-categories.json
-│   │   └── links.json
-│   ├── scripts/             # Build-time scripts (fetch, transform) — not bundled
-│   ├── styles/              # Global styles and token imports
-│   └── types/               # TypeScript interfaces for the content schema
-├── .claude/
-│   ├── agents/              # Project-level agent overrides
-│   └── rules/               # Project-specific rules
-├── .env.example
-├── CLAUDE.md                # Agent system manifest
-└── PROJECT.md               # Project definition, active agents, current state
++-- .claude/
+|   +-- agents/              # Agent definitions (orchestrator, content writer, etc.)
+|   +-- rules/               # Project rules (content, design, architecture, etc.)
++-- brand/                   # Brand tokens, guidelines, logo
++-- data/
+|   +-- linkedin-profile.pdf # LinkedIn PDF (committed by Worker)
+|   +-- portfolio-content.json # Generated content (committed by agent)
+|   +-- .last-processed      # Agent change-detection marker
++-- docs/
+|   +-- adr/                 # Architecture Decision Records
+|   +-- superpowers/         # Design specs and implementation plans
++-- public/                  # Static files (favicon, og-image, me.jpeg, robots.txt)
++-- src/
+|   +-- components/          # Shared UI components (header, footer, cards)
+|   +-- content/             # Manual content overrides (committed)
+|   |   +-- overrides.json   # Field-level overrides for PDF data
+|   |   +-- links.json       # Contact links
+|   |   +-- numbers.json     # Career stats
+|   |   +-- projects-manual.json # Non-GitHub projects
+|   +-- layouts/             # Astro layouts
+|   +-- pages/               # Astro pages (index.astro)
+|   +-- sections/            # Page sections (hero, about, experience, etc.)
+|   +-- styles/              # Global styles and token imports
+|   +-- types/               # TypeScript interfaces
++-- workers/
+|   +-- pdf-upload/          # Cloudflare Worker for PDF upload
++-- astro.config.mjs
++-- package.json
++-- CLAUDE.md                # Agent system manifest
++-- PROJECT.md               # Project definition and state
 ```
+
+## Infrastructure
+
+### Cloudflare Worker (`workers/pdf-upload/`)
+
+Receives LinkedIn PDF uploads, validates auth and file format, commits to GitHub.
+
+- **Endpoint**: `POST /upload`
+- **Auth**: Bearer token in Authorization header
+- **Secrets**: `UPLOAD_TOKEN`, `GITHUB_TOKEN` (set via `wrangler secret put`)
+
+Deploy:
+```bash
+cd workers/pdf-upload && npx wrangler deploy
+```
+
+### Claude Code Remote Trigger
+
+Runs hourly on the Claude Code Max plan. Checks for new PDFs, processes content, commits.
+
+- **Schedule**: hourly
+- **Model**: claude-sonnet-4-6
+- **Manage**: https://claude.ai/code/scheduled
+
+### Cloudflare Pages
+
+Builds and deploys on every push to main (except `[skip ci]` commits).
+
+- **Build command**: `npm run build`
+- **Output directory**: `dist`
+- **Branch**: `main`
 
 ## Agent System
 
-This project uses a layered agent system built on Claude Code. Agents and rules are resolved in this order:
+This project uses a layered agent system built on Claude Code. Agents and rules are resolved in order:
 
-1. **Workspace global** — `~/Documents/projects/ai/claude-workspace/agents/`
-2. **Workspace project type** — `~/Documents/projects/ai/claude-workspace/project/landing-page/`
-3. **Project overrides** — `.claude/agents/` and `.claude/rules/` in this repo
+1. **Workspace global**: `~/Documents/projects/ai/claude-workspace/agents/`
+2. **Workspace project type**: `~/Documents/projects/ai/claude-workspace/project/landing-page/`
+3. **Project overrides**: `.claude/agents/` and `.claude/rules/` in this repo
 
-Project overrides in `.claude/agents/` are thin files that extend workspace agents with portfolio-specific context. The active agent list and workflow phases are defined in `PROJECT.md`.
-
-All agents are dispatched by the Orchestrator. No agent calls another directly. See `CLAUDE.md` for the full resolution order and `PROJECT.md` for the agent workflow phases.
-
-## Content Pipeline
-
-```
-LinkedIn API
-    └── src/scripts/fetch-linkedin → data/linkedin-raw.json
-                                          |
-                                   Content Writer agent
-                                   (rewrites raw data into portfolio copy)
-                                          |
-    src/content/ (manual overrides) → merge → data/portfolio-content.json
-                                                     |
-                                              SSG framework (TBD)
-                                                     |
-                                                dist/ (HTML, CSS, JS)
-```
-
-Manual overrides in `src/content/` are committed to git and take precedence over LinkedIn data at merge time. The `data/` directory is gitignored — it is regenerated on every build.
-
-## Environment Variables
-
-All variables are required at build time. See `.env.example` for the template.
-
-| Variable                  | Description                                  |
-| ------------------------- | -------------------------------------------- |
-| `LINKEDIN_CLIENT_ID`      | LinkedIn OAuth application client ID         |
-| `LINKEDIN_CLIENT_SECRET`  | LinkedIn OAuth application client secret     |
-| `LINKEDIN_ACCESS_TOKEN`   | LinkedIn API access token                    |
-| `SITE_URL`                | Canonical site URL (e.g. `https://romaindiegoni.com`) |
-
-Generate LinkedIn credentials at the [LinkedIn Developer Portal](https://developer.linkedin.com/).
-
-## Deployment
-
-TBD — pending ADR-002 (hosting platform selection).
-
-The target is a CDN-backed static host (Vercel, Netlify, or Cloudflare Pages) with:
-- Automated build on push to `main`
-- Preview deploy per pull request
-- Lighthouse CI gate at 90+ across all categories
-- Security headers (CSP, HSTS, X-Frame-Options)
-
-See `.claude/rules/deployment-rules.md` for the full deployment specification.
+All agents are dispatched by the Orchestrator. See `CLAUDE.md` for the full resolution order and `PROJECT.md` for active agents and workflow phases.
 
 ## License
 
