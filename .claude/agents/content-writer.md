@@ -96,8 +96,9 @@ interface LinkedInExtracted {
   }>;
   overrides: Record<string, any>;
   skillsCategories: Record<string, string[]>;
+  extractedAt: string; // ISO timestamp
   sourceHash: {
-    linkedinRaw: string;
+    pdf: string;
     bioOverride: string | null;
     services: string;
     numbers: string;
