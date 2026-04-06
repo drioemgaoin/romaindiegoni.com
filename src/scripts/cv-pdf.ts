@@ -134,7 +134,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
           margin: [0, 2, 0, 2],
         });
         docContent.push({
-          ul: exp.bullets.map((b) => ({ text: b, style: 'body' })),
+          ul: exp.bullets.map((b) => ({ text: b, style: 'body', alignment: 'justified' })),
           margin: [10, 0, 0, 4],
         });
       }
@@ -145,6 +145,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
             { text: 'Technologies: ', bold: true, style: 'body' },
             { text: exp.techTags.join(', '), style: 'body' },
           ],
+          alignment: 'justified',
           margin: [0, 2, 0, 4],
         });
       }
