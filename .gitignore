@@ -31,3 +31,7 @@ serviceAccountKey.json
 *.key
 
 *.skip.*
+
+# Generated CV files
+public/resume.pdf
+public/resume.docx
