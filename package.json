@@ -5,11 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run transform && astro build",
-    "build:full": "npm run fetch && npm run transform && astro build",
-    "fetch": "node src/scripts/fetch-linkedin.mjs",
-    "transform": "node src/scripts/transform-content.mjs",
-    "auth": "node src/scripts/linkedin-auth.mjs",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
