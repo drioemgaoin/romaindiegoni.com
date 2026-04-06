@@ -9,3 +9,8 @@ GITHUB_REPO = "drioemgaoin/romaindiegoni.com"
 # Secrets (set via `wrangler secret put`):
 # UPLOAD_TOKEN — pre-shared auth token
 # GITHUB_TOKEN — fine-grained PAT with contents:write
+
+[env.test.vars]
+UPLOAD_TOKEN = "test-secret-token"
+GITHUB_TOKEN = "test-github-token"
+GITHUB_REPO = "drioemgaoin/romaindiegoni.com"
