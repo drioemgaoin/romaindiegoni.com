@@ -34,6 +34,7 @@ tag: "[CONTENT]"
 | Skills categories | `src/content/skills-categories.json` | Grouping/ordering for skills |
 | Contact links | `src/content/links.json` | Email, GitHub, LinkedIn, etc. |
 | Services | `src/content/services.json` | Service offerings (contract, advisory, talks, etc.) |
+| Numbers | `src/content/numbers.json` | Career stats for "By the Numbers" section |
 | Extracted snapshot | `data/linkedin-extracted.json` | Previous extraction for diff comparison |
 | Brand voice | `brand/brand-guidelines.md` | Tone/voice guidance |
 | **Output** | `data/portfolio-content.json` | Content consumed by SSG build |
@@ -133,6 +134,7 @@ Compare new extraction against existing `data/linkedin-extracted.json`.
 | PDF summary | about |
 | `bio-override.md` | about |
 | PDF positions | experience, featuredWork |
+| PDF education | extracted only (not rendered on site) |
 | PDF skills | skills |
 | `services.json` | services |
 | `numbers.json` | numbers |
