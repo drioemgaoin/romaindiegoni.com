@@ -7,7 +7,7 @@
   },
   "about": {
     "paragraphs": [
-      "I started building trading systems at Société Générale and Natixis, then moved to London where I helped TrueLayer ship their first payment product and built a design system used by 8+ teams. Along the way I founded SubVortex, a decentralized subnet in the Bittensor ecosystem. 15+ years across investment banking, fintech, blockchain, and developer tooling shaped how I think about software: every line of code should serve the business and the people using it.",
+      "I started building trading systems at Societe Generale and Natixis, then moved to London where I helped TrueLayer ship their first payment product and built a design system used by 8+ teams. Along the way I founded SubVortex, a decentralized subnet in the Bittensor ecosystem. 15+ years across investment banking, fintech, blockchain, and developer tooling shaped how I think about software: every line of code should serve the business and the people using it.",
       "Today I design agentic workflows. Systems where AI agents take over the repetitive engineering work so your team can focus on problems worth solving. I wire these into existing codebases and CI/CD pipelines, turning what used to take days into hours. The goal is simple: multiply your engineering velocity without multiplying your headcount.",
       "I'm open to full-time roles, contract work, or short-term engagements. Whether it's hands-on development, technical advisory, architecture reviews, or early-stage brainstorming. If you have a team that should be shipping faster, I can probably help.",
       "Outside of code, you'll find me with family and friends. The only system I don't try to optimize."
@@ -20,20 +20,12 @@
       "startDate": "2024-02",
       "endDate": "2026-01",
       "bullets": [
-        "Founded, architected, and shipped a production decentralized subnet inside the Bittensor ecosystem, providing programmatic access to distributed nodes across a distributed network.",
+        "Founded, architected, and shipped a production decentralized subnet inside the Bittensor ecosystem, providing programmatic access to distributed nodes for network queries.",
         "Owned system architecture, protocol design, incentive mechanics, and operational reliability as both product owner and principal engineer.",
-        "Built Python backend services for node discovery, routing, availability tracking, scoring, and performance optimization, plus React dashboards for subnet health monitoring.",
-        "Developed detection tooling that identified abnormal node behavior and mitigated network-level and incentive-based attacks, then delivered a structured project handover with full documentation."
+        "Built Python backend services for node discovery, routing, scoring, and performance optimization, plus React dashboards for subnet health monitoring.",
+        "Built detection tooling to identify abnormal node behavior and mitigate network-level attacks, and integrated Rust/Substrate blockchain primitives with off-chain services."
       ],
-      "techTags": [
-        "Python",
-        "React",
-        "Rust",
-        "Substrate",
-        "Polkadot",
-        "Bittensor",
-        "Docker"
-      ],
+      "techTags": ["Python", "React", "Rust", "Substrate", "Polkadot", "Bittensor", "Distributed Systems", "Docker"],
       "location": "London, UK"
     },
     {
@@ -42,20 +34,11 @@
       "startDate": "2022-08",
       "endDate": "2024-02",
       "bullets": [
-        "Joined as one of the first 10 engineers, providing senior full-stack development support to founders launching and scaling their businesses toward exit.",
+        "Joined as one of the first 10 engineers, providing senior full-stack development support to founders launching and scaling toward exit.",
         "Built customer-driven features that improved satisfaction ratings and shipped a new capability that increased user engagement across the platform.",
         "Established CI/CD pipelines that cut deployment time and raised code quality, and added E2E tests covering complete system functionality and user flows."
       ],
-      "techTags": [
-        "TypeScript",
-        "React",
-        "Next.js",
-        "Python",
-        "FastAPI",
-        "PostgreSQL",
-        "GitHub Actions",
-        "Docker"
-      ],
+      "techTags": ["TypeScript", "React", "Next.js", "Python", "FastAPI", "PostgreSQL", "GitHub Actions", "Docker"],
       "location": "London, UK"
     },
     {
@@ -64,20 +47,12 @@
       "startDate": "2018-04",
       "endDate": "2022-05",
       "bullets": [
-        "Joined as one of the first 15 engineers at a fintech building universal open banking APIs for payments, financial data, and identity.",
-        "Built the V1 of the payment product that contributed directly to the company's early fundraising milestones.",
-        "Led the internal Design System delivering 90 components across 3 themes, enabling 8+ cross-functional teams to ship faster and maintain visual consistency.",
+        "Joined as one of the first 15 engineers and grew into managing direct reports across 8+ teams.",
+        "Built the V1 of the payment product that contributed directly to early fundraising milestones.",
+        "Led the internal Design System delivering 90 components across 3 themes, enabling 8+ cross-functional teams to ship faster.",
         "Built the V2 console applying Domain-Driven Design, and shipped a donation SPA within weeks to support charities during COVID."
       ],
-      "techTags": [
-        "TypeScript",
-        "React",
-        "C#",
-        ".NET",
-        "Kubernetes",
-        "Docker",
-        "PostgreSQL"
-      ],
+      "techTags": ["TypeScript", "React", "C#", ".NET", "Kubernetes", "Docker", "PostgreSQL", "Domain-Driven Design (DDD)"],
       "location": "London, UK"
     },
     {
@@ -86,16 +61,11 @@
       "startDate": "2017-12",
       "endDate": "2018-11",
       "bullets": [
-        "Co-founded and built the Anabode mobile app, a cross-platform property management tool for landlords, tenants, and service providers, written in Xamarin Forms.",
-        "Minimized platform-specific code by storing assets as SVG in S3 and writing a shared Xamarin Forms codebase targeting both iOS and Android.",
+        "Co-founded and built the Anabode mobile app, a cross-platform property management tool for landlords, tenants, and service providers.",
+        "Wrote a shared Xamarin Forms codebase targeting iOS and Android, storing all assets as SVG in S3 to minimize platform-specific code.",
         "Provisioned AWS infrastructure including Cognito, S3, Lambda, Step Functions, and DynamoDB."
       ],
-      "techTags": [
-        "C#",
-        "Xamarin",
-        "Node.js",
-        "AWS"
-      ],
+      "techTags": ["C#", "Xamarin", "Node.js", "AWS"],
       "location": "London, UK"
     },
     {
@@ -108,52 +78,33 @@
         "Developed a complete reverse auction model from scratch.",
         "Migrated the system toward a microservices architecture using APIs and web components, making the product extensible for new marketplace clients."
       ],
-      "techTags": [
-        "C#",
-        "ASP.NET MVC",
-        "AngularJS",
-        "TypeScript",
-        "RabbitMQ",
-        "Elasticsearch"
-      ],
+      "techTags": ["C#", "ASP.NET MVC", "AngularJS", "TypeScript", "RabbitMQ", "Elasticsearch"],
       "location": "London, UK"
     },
     {
       "company": "AXA Investment Managers",
-      "title": "Architect .NET",
+      "title": "Architect .Net",
       "startDate": "2014-08",
       "endDate": "2015-04",
       "bullets": [
         "Designed custom FxCop rules to detect security gaps (SQL injection, plain-text passwords, LDAP injection) enforced at build time across .NET projects.",
         "Set up continuous integration covering approximately 120 Java and .NET projects.",
-        "Built a WCF gateway integrating Excel file import into ServiceNow and extended the internal deployment tool with rights management, backup, and multi-platform deployment."
+        "Built a WCF gateway integrating Excel file import into ServiceNow and extended the internal deployment tool with rights management and multi-platform support."
       ],
-      "techTags": [
-        "C#",
-        ".NET",
-        "Java",
-        "WCF",
-        "CI/CD"
-      ],
+      "techTags": ["C#", ".NET", "Java", "WCF", "CI/CD", "Enterprise Architecture"],
       "location": "Paris, France"
     },
     {
-      "company": "Société Générale (SGCIB)",
+      "company": "Societe Generale Corporate and Investment Banking - SGCIB",
       "title": "Senior Software Developer",
       "startDate": "2011-02",
       "endDate": "2014-08",
       "bullets": [
         "Built a market-making software for Money Market traders from scratch: GUI, negotiation engine, contributor, and scheduler.",
         "Built an automated RFQ statistics system that surfaced unanswered quotes, giving traders visibility into missed flow.",
-        "Built tools for Forex Market Makers in the front office team to improve productivity and reduce latency in a secure trading context."
+        "Rebuilt front office trading UIs for Forex Market Makers, improving ergonomics and reducing latency."
       ],
-      "techTags": [
-        "C#",
-        "WPF",
-        "T-SQL",
-        "Oracle",
-        "Multithreading"
-      ],
+      "techTags": ["C#", "WPF", "T-SQL", "Oracle", "Multithreading"],
       "location": "Paris, France"
     },
     {
@@ -166,32 +117,15 @@
         "Built 15 batch processes for recomputing fund net values, stock counts, dividends distribution, and capital adjustments.",
         "Built Winform tooling for middle office to retrieve and validate Bloomberg quotations, and web services integrating Reuters securities data."
       ],
-      "techTags": [
-        "C#",
-        "ASP.NET",
-        "T-SQL",
-        "Oracle"
-      ],
+      "techTags": ["C#", "ASP.NET", "T-SQL", "Oracle"],
       "location": "Paris, France"
     }
   ],
   "numbers": [
-    {
-      "value": "15+",
-      "label": "Years building software"
-    },
-    {
-      "value": "Agentic",
-      "label": "Workflow builder"
-    },
-    {
-      "value": "2,500+",
-      "label": "LinkedIn followers"
-    },
-    {
-      "value": "10x",
-      "label": "Faster delivery"
-    }
+    { "value": "15+", "label": "Years building software" },
+    { "value": "Agentic", "label": "Workflow builder" },
+    { "value": "2,500+", "label": "LinkedIn followers" },
+    { "value": "10x", "label": "Faster delivery" }
   ],
   "services": [
     {
@@ -269,63 +203,41 @@
     {
       "name": "SubVortex",
       "description": "Decentralized subnet within the Bittensor ecosystem providing programmatic access to distributed nodes. Founded, architected, and delivered as a fully functional external product.",
-      "techStack": [
-        "Python",
-        "React",
-        "Rust",
-        "Substrate",
-        "Bittensor"
-      ],
+      "techStack": ["Python", "React", "Rust", "Substrate", "Bittensor"],
       "source": "linkedin"
     },
     {
       "name": "TrueLayer Design System",
-      "description": "Internal design system with 90 components and 3 themes, enabling cross-functional teams across 8+ internal teams to ship faster and maintain visual consistency.",
-      "techStack": [
-        "React",
-        "TypeScript",
-        "Storybook",
-        "Design Tokens"
-      ],
+      "description": "Internal design system with 90 components and 3 themes, used by 8+ cross-functional teams to ship faster and maintain visual consistency.",
+      "techStack": ["React", "TypeScript", "Storybook", "Design Tokens"],
       "source": "linkedin"
     },
     {
       "name": "romaindiegoni.com",
       "description": "This portfolio site. Static Astro build with LinkedIn data pipeline, brand token system, and Lighthouse 90+ scores.",
-      "techStack": [
-        "Astro",
-        "TypeScript",
-        "Cloudflare Pages"
-      ],
+      "techStack": ["Astro", "TypeScript", "Cloudflare Pages"],
       "url": "https://github.com/drioemgaoin/romaindiegoni.com",
       "source": "github"
     }
   ],
+  "skills": {
+    "Languages": ["TypeScript", "Python", "Rust", "C#", "T-SQL"],
+    "Frontend": ["React", "Next.js", "AngularJS", "Xamarin", "WPF"],
+    "Backend": ["Node.js", "FastAPI", ".NET", "ASP.NET MVC", "WCF"],
+    "Infrastructure": ["Docker", "Kubernetes", "AWS", "GitHub Actions", "CI/CD"],
+    "Data & Messaging": ["PostgreSQL", "Oracle", "DynamoDB", "RabbitMQ", "Elasticsearch"],
+    "Blockchain": ["Substrate", "Polkadot", "Bittensor"],
+    "Architecture": ["Solution Architecture", "Domain-Driven Design (DDD)", "Distributed Systems", "Microservices", "Full-Stack Development"]
+  },
   "contact": [
-    {
-      "platform": "email",
-      "url": "mailto:romain.diegoni.pro@gmail.com",
-      "label": "Send a Message"
-    },
-    {
-      "platform": "calendly",
-      "url": "https://calendly.com/romain-diegoni/30min",
-      "label": "Book a Call"
-    },
-    {
-      "platform": "github",
-      "url": "https://github.com/drioemgaoin",
-      "label": "GitHub"
-    },
-    {
-      "platform": "linkedin",
-      "url": "https://www.linkedin.com/in/romain-diegoni/",
-      "label": "LinkedIn"
-    }
+    { "platform": "email", "url": "mailto:romain.diegoni.pro@gmail.com", "label": "Send a Message" },
+    { "platform": "calendly", "url": "https://calendly.com/romain-diegoni/30min", "label": "Book a Call" },
+    { "platform": "github", "url": "https://github.com/drioemgaoin", "label": "GitHub" },
+    { "platform": "linkedin", "url": "https://www.linkedin.com/in/romain-diegoni/", "label": "LinkedIn" }
   ],
   "meta": {
     "title": "Romain Diegoni - I help engineering teams ship faster with agentic workflows.",
     "description": "Senior software engineer with 15+ years building trading systems, developer platforms, and agentic AI workflows. Based in London.",
-    "lastUpdated": "2026-04-06T18:00:00.000Z"
+    "lastUpdated": "2026-04-06T22:00:00.000Z"
   }
 }
