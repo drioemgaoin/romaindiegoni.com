@@ -28,14 +28,16 @@ tag: "[CONTENT]"
 
 | Source | File | Purpose |
 |---|---|---|
-| LinkedIn raw data | `data/linkedin-raw.json` | Primary content source |
+| LinkedIn PDF | `data/linkedin-profile.pdf` | Primary content source |
 | Manual projects | `src/content/projects-manual.json` | Projects not on LinkedIn |
 | Bio override | `src/content/bio-override.md` | Custom about section (takes precedence) |
 | Skills categories | `src/content/skills-categories.json` | Grouping/ordering for skills |
 | Contact links | `src/content/links.json` | Email, GitHub, LinkedIn, etc. |
 | Services | `src/content/services.json` | Service offerings (contract, advisory, talks, etc.) |
+| Extracted snapshot | `data/linkedin-extracted.json` | Previous extraction for diff comparison |
 | Brand voice | `brand/brand-guidelines.md` | Tone/voice guidance |
 | **Output** | `data/portfolio-content.json` | Content consumed by SSG build |
+| **Output** | `data/linkedin-extracted.json` | Raw extraction snapshot for next run |
 
 ### Voice Profile
 
