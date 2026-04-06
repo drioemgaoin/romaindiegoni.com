@@ -1,0 +1,11 @@
+name = "portfolio-pdf-upload"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+GITHUB_REPO = "drioemgaoin/romaindiegoni.com"
+
+# Secrets (set via `wrangler secret put`):
+# UPLOAD_TOKEN — pre-shared auth token
+# GITHUB_TOKEN — fine-grained PAT with contents:write
