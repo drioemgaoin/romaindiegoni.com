@@ -38,12 +38,12 @@ romaindiegoni.com updated
 ### After a LinkedIn Profile Change
 
 1. Go to your LinkedIn profile
-2. Click "More" > "Save to PDF" (downloads `Profile.pdf`)
+2. Click "More" > "Save to PDF" (downloads `linkedin-profile.pdf`)
 3. Upload it:
    ```bash
    curl -X POST \
      -H "Authorization: Bearer $UPLOAD_TOKEN" \
-     -F "file=@./data/Profile.pdf" \
+     -F "file=@./data/linkedin-profile.pdf" \
      https://portfolio-pdf-upload.romain-diegoni-dev.workers.dev/upload
    ```
 4. Done. Within the hour, the Claude Code agent processes the PDF and the site deploys automatically.
