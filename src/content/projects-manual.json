@@ -1,15 +1,1 @@
-[
-  {
-    "name": "Agentic Workflow Platform",
-    "description": "Multi-agent orchestration system that automates code review, testing, and deployment for engineering teams. Hub-and-spoke architecture with full observability.",
-    "techStack": ["TypeScript", "Claude API", "GitHub Actions", "Node.js"],
-    "source": "manual"
-  },
-  {
-    "name": "romaindiegoni.com",
-    "description": "This portfolio site. Static Astro build with LinkedIn data pipeline, brand token system, and Lighthouse 90+ scores.",
-    "techStack": ["Astro", "TypeScript", "Cloudflare Pages"],
-    "url": "https://github.com/drioemgaoin/romaindiegoni.com",
-    "source": "github"
-  }
-]
+[]

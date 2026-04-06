@@ -43,10 +43,40 @@ romaindiegoni.com updated
    ```bash
    curl -X POST \
      -H "Authorization: Bearer $UPLOAD_TOKEN" \
-     -F "file=@Profile.pdf" \
-     https://portfolio-pdf-upload.<subdomain>.workers.dev/upload
+     -F "file=@./data/Profile.pdf" \
+     https://portfolio-pdf-upload.romain-diegoni-dev.workers.dev/upload
    ```
 4. Done. Within the hour, the Claude Code agent processes the PDF and the site deploys automatically.
+
+### Triggering Content Processing Manually
+
+The hourly cron runs automatically, but you can trigger processing immediately:
+
+**Option A: Claude Code scheduled trigger UI**
+
+1. Go to https://claude.ai/code/scheduled
+2. Find "portfolio-content-update"
+3. Click "Executer maintenant" / "Run now"
+
+**Option B: Run locally with Claude Code CLI**
+
+If the scheduled trigger is unavailable, run the content pipeline locally:
+
+```bash
+cd /path/to/romaindiegoni.com
+claude
+# Then ask: "Run the content-writer agent to process the LinkedIn PDF and generate portfolio-content.json"
+```
+
+The content-writer agent reads the PDF, fetches GitHub repos, applies overrides and voice/tone rules, and generates the output. Review the changes, commit, and push:
+
+```bash
+git add data/portfolio-content.json data/.last-processed
+git commit -m "content: update portfolio from LinkedIn PDF"
+git push origin main
+```
+
+Cloudflare Pages auto-deploys on push.
 
 ### Adding a Project to Featured Work
 
@@ -64,6 +94,7 @@ The agent picks up repos with this topic on its next run.
 Edit `src/content/overrides.json` and push. The structure mirrors `portfolio-content.json`, so any field can be overridden at any depth.
 
 Example (override contact email):
+
 ```json
 {
   "contact": {
@@ -74,12 +105,12 @@ Example (override contact email):
 
 ### Editing Career Stats, Contact Links, or Manual Projects
 
-| File | What it controls |
-|---|---|
-| `src/content/numbers.json` | "By the Numbers" stats (e.g. "15+ Years building software") |
-| `src/content/links.json` | Contact section links (email, Calendly, GitHub, LinkedIn) |
-| `src/content/projects-manual.json` | Non-GitHub projects shown in Featured Work |
-| `src/content/overrides.json` | Override any field from the PDF extraction |
+| File                               | What it controls                                            |
+| ---------------------------------- | ----------------------------------------------------------- |
+| `src/content/numbers.json`         | "By the Numbers" stats (e.g. "15+ Years building software") |
+| `src/content/links.json`           | Contact section links (email, Calendly, GitHub, LinkedIn)   |
+| `src/content/projects-manual.json` | Non-GitHub projects shown in Featured Work                  |
+| `src/content/overrides.json`       | Override any field from the PDF extraction                  |
 
 Edit the file, commit, push. Cloudflare Pages rebuilds automatically on push to main.
 
@@ -87,15 +118,15 @@ Note: these files are consumed by the Claude Code agent during content generatio
 
 ## Data Sources
 
-| Source | What it provides | How to update |
-|---|---|---|
-| LinkedIn PDF | Name, headline, positions, education, skills | Upload via Worker |
-| GitHub API | Portfolio repos (tagged `portfolio`) | Add topic to repo |
-| `overrides.json` | Field overrides (email, custom text) | Edit and push |
-| `projects-manual.json` | Non-GitHub projects | Edit and push |
-| `links.json` | Contact links | Edit and push |
-| `numbers.json` | Career stats | Edit and push |
-| `public/me.jpeg` | Profile photo | Replace file and push |
+| Source                 | What it provides                             | How to update         |
+| ---------------------- | -------------------------------------------- | --------------------- |
+| LinkedIn PDF           | Name, headline, positions, education, skills | Upload via Worker     |
+| GitHub API             | Portfolio repos (tagged `portfolio`)         | Add topic to repo     |
+| `overrides.json`       | Field overrides (email, custom text)         | Edit and push         |
+| `projects-manual.json` | Non-GitHub projects                          | Edit and push         |
+| `links.json`           | Contact links                                | Edit and push         |
+| `numbers.json`         | Career stats                                 | Edit and push         |
+| `public/me.jpeg`       | Profile photo                                | Replace file and push |
 
 ## Local Development
 
@@ -175,6 +206,7 @@ Receives LinkedIn PDF uploads, validates auth and file format, commits to GitHub
 - **Secrets**: `UPLOAD_TOKEN`, `GITHUB_TOKEN` (set via `wrangler secret put`)
 
 Deploy:
+
 ```bash
 cd workers/pdf-upload && npx wrangler deploy
 ```
