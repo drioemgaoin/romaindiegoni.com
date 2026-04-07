@@ -128,15 +128,25 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
     );
   }
 
-  const linkParts: string[] = [];
-  if (github) linkParts.push(github.url.replace("https://", ""));
-  if (linkedin)
-    linkParts.push(linkedin.url.replace("https://", "").replace(/\/$/, ""));
-  if (linkParts.length) {
+  if (github) {
     children.push(
       new Paragraph({
-        children: [tr(linkParts.join("  |  "), { size: 20, color: MUTED })],
-        spacing: { after: 160 },
+        children: [
+          tr("\uD83D\uDD17  GitHub:  ", { size: 20 }),
+          tr(github.url, { size: 20, color: MUTED }),
+        ],
+        spacing: { after: 20 },
+      }),
+    );
+  }
+  if (linkedin) {
+    children.push(
+      new Paragraph({
+        children: [
+          tr("\uD83D\uDD17  LinkedIn:  ", { size: 20 }),
+          tr(linkedin.url, { size: 20, color: MUTED }),
+        ],
+        spacing: { after: 200 },
       }),
     );
   }
