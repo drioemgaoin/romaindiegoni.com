@@ -2,17 +2,40 @@
  * Google Analytics engagement tracking.
  * Tracks: scroll depth, section views, CV downloads, outbound clicks,
  * CTA clicks, nav clicks, theme toggles.
+ *
+ * Debug mode: add ?debug_analytics to the URL to enable console logging
+ * and GA4 DebugView (visible in GA4 > Admin > DebugView).
  */
 
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
+// Debug mode: enable with ?debug_analytics in the URL
+const DEBUG = new URLSearchParams(window.location.search).has('debug_analytics');
+
+// Ensure dataLayer and gtag exist (defensive — they should already be
+// defined by the GoogleAnalytics.astro component in <head>)
+/* eslint-disable prefer-rest-params */
+const w = window as unknown as {
+  dataLayer: unknown[];
+  gtag: (...args: unknown[]) => void;
+};
+w.dataLayer = w.dataLayer || [];
+if (typeof w.gtag !== 'function') {
+  w.gtag = function () {
+    w.dataLayer.push(arguments);
+  };
+}
+
+// When debug mode is on, reconfigure GA with debug_mode enabled
+// so events appear in GA4 DebugView immediately
+if (DEBUG) {
+  w.gtag('config', 'G-C1GQ8WE566', { debug_mode: true });
+  console.log('[analytics] Debug mode enabled — events will log to console and GA4 DebugView');
 }
 
 function trackEvent(name: string, params: Record<string, string | number>) {
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', name, params);
+  w.gtag('event', name, params);
+
+  if (DEBUG) {
+    console.log(`[analytics] ${name}`, params);
   }
 }
 
@@ -172,6 +195,10 @@ function initAnalytics() {
   initScrollDepth();
   initSectionViews();
   initClickTracking();
+
+  if (DEBUG) {
+    console.log('[analytics] Tracking initialized — scroll depth, section views, click events');
+  }
 }
 
 initAnalytics();
