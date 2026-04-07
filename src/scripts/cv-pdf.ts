@@ -99,7 +99,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
   if (github) {
     headerItems.push({
       text: [
-        { text: "\uD83D\uDD17  GitHub:  ", style: "headerSub", color: TEXT },
+        { text: "GitHub:  ", style: "headerSub", color: TEXT },
         { text: github.url, link: github.url, style: "headerSub", color: MUTED },
       ],
       margin: [0, 1, 0, 0],
@@ -108,7 +108,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
   if (linkedin) {
     headerItems.push({
       text: [
-        { text: "\uD83D\uDD17  LinkedIn:  ", style: "headerSub", color: TEXT },
+        { text: "LinkedIn:  ", style: "headerSub", color: TEXT },
         { text: linkedin.url, link: linkedin.url, style: "headerSub", color: MUTED },
       ],
       margin: [0, 1, 0, 0],
