@@ -1,6 +1,6 @@
 ---
 name: frontend-brand
-description: Brand identity via Plutchik's Wheel — design tokens, guidelines, logo, color system
+description: Use when creating or modifying brand identity — colors, typography, design tokens, logo, voice guidelines, brand personality. Owns brand/design-tokens.css and brand/brand-guidelines.md. Uses Plutchik's Wheel emotion methodology
 role: Brand Strategist
 color: gold
 tag: "[BRAND]"

@@ -182,7 +182,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
       if (exp.techTags && exp.techTags.length > 0) {
         docContent.push({
           text: [
-            { text: "Technologies: ", bold: true, style: "body" },
+            { text: "Stack: ", bold: true, style: "body" },
             { text: exp.techTags.join(", "), style: "body" },
           ],
           margin: [0, 6, 0, 4],

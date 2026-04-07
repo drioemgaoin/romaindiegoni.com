@@ -1,6 +1,6 @@
 ---
 name: ui-ux-designer
-description: Component specs, layout patterns, responsive design, dark mode — no code output
+description: Use when designing layouts, specifying component behavior, defining interaction states, planning responsive breakpoints, or reviewing visual design. Produces specs and design decisions — never writes code. Consumes brand tokens, outputs component specs for frontend-engineer
 role: UI/UX Designer
 color: green
 tag: "[DESIGN]"

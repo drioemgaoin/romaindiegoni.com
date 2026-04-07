@@ -1,6 +1,6 @@
 ---
 name: product-manager
-description: Defines MVP scope, section priorities, and acceptance criteria — no implementation
+description: Use when defining what to build, prioritizing sections/features, writing acceptance criteria, scoping MVP, or deciding what ships next. Makes scope and priority decisions — never implements. Produces user stories and section priorities for other agents
 role: Product Manager
 color: blue
 tag: "[PM]"

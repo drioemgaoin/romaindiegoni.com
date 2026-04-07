@@ -246,7 +246,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
         children.push(
           new Paragraph({
             children: [
-              tr("Technologies: ", { bold: true }),
+              tr("Stack: ", { bold: true }),
               tr(exp.techTags.join(", ")),
             ],
             spacing: { before: 80, after: 80 },

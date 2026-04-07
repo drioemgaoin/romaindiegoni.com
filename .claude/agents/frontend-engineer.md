@@ -1,6 +1,6 @@
 ---
 name: frontend-engineer
-description: Implements static site — Astro components, build scripts, design token integration
+description: Use when building, fixing, or modifying site code — Astro components, sections, styles, build scripts, TypeScript, CSS, animations, responsive behavior, accessibility fixes, performance optimization. Writes and edits files in src/, public/, and build config
 role: Frontend Engineer
 color: red
 tag: "[ENG]"

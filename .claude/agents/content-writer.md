@@ -1,6 +1,6 @@
 ---
 name: content-writer
-description: Transforms LinkedIn data into portfolio copy — voice, tone, content schema output
+description: Use when processing LinkedIn PDF, generating portfolio-content.json, rewriting portfolio copy, or updating content voice/tone. Reads linkedin-profile.pdf and src/content/ files, runs three-step extract-diff-rewrite protocol, outputs data/portfolio-content.json
 role: Content Writer
 color: orange
 tag: "[CONTENT]"
