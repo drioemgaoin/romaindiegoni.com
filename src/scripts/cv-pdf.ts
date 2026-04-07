@@ -100,7 +100,12 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
     headerItems.push({
       text: [
         { text: "GitHub:  ", style: "headerSub", color: TEXT },
-        { text: github.url, link: github.url, style: "headerSub", color: MUTED },
+        {
+          text: github.url,
+          link: github.url,
+          style: "headerSub",
+          color: MUTED,
+        },
       ],
       margin: [0, 1, 0, 0],
     });
@@ -109,7 +114,12 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
     headerItems.push({
       text: [
         { text: "LinkedIn:  ", style: "headerSub", color: TEXT },
-        { text: linkedin.url, link: linkedin.url, style: "headerSub", color: MUTED },
+        {
+          text: linkedin.url,
+          link: linkedin.url,
+          style: "headerSub",
+          color: MUTED,
+        },
       ],
       margin: [0, 1, 0, 0],
     });
@@ -125,7 +135,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
   if (about.paragraphs.length > 0) {
     docContent.push(...sectionHeading("Profile"));
     for (const p of about.paragraphs) {
-      docContent.push({ text: p, style: "body" });
+      docContent.push({ text: p, style: "body", alignment: "justify" });
     }
   }
 
@@ -160,7 +170,11 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
           margin: [0, 6, 0, 2],
         });
         docContent.push({
-          ul: exp.bullets.map((b) => ({ text: b, style: "body", alignment: "justified" })),
+          ul: exp.bullets.map((b) => ({
+            text: b,
+            style: "body",
+            alignment: "justify",
+          })),
           margin: [10, 0, 0, 4],
         });
       }
@@ -257,7 +271,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
         fontSize: 10,
         color: TEXT,
         lineHeight: 1.3,
-        alignment: "justified" as const,
+        alignment: "justify" as const,
         margin: [0, 1, 0, 3] as [number, number, number, number],
       },
       bodyMuted: {
@@ -295,7 +309,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
       font: "Roboto",
       fontSize: 10,
       color: TEXT,
-      alignment: "justified" as const,
+      alignment: "justify" as const,
     },
   };
 
