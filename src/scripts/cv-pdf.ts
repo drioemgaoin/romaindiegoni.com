@@ -160,7 +160,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
           margin: [0, 6, 0, 2],
         });
         docContent.push({
-          ul: exp.bullets.map((b) => ({ text: b, style: "body" })),
+          ul: exp.bullets.map((b) => ({ text: b, style: "body", alignment: "justified" })),
           margin: [10, 0, 0, 4],
         });
       }
