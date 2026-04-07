@@ -207,7 +207,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
       children.push(
         new Paragraph({
           children: [tr(exp.title, { italics: true })],
-          spacing: { after: 80 },
+          spacing: { after: 160 },
         }),
       );
 
@@ -216,7 +216,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
         children.push(
           new Paragraph({
             children: [tr("Key roles and responsibilities", { bold: true })],
-            spacing: { before: 40, after: 40 },
+            spacing: { before: 80, after: 60 },
           }),
         );
 
@@ -239,7 +239,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
               tr("Technologies: ", { bold: true }),
               tr(exp.techTags.join(", ")),
             ],
-            spacing: { after: 80 },
+            spacing: { before: 80, after: 80 },
           }),
         );
       }

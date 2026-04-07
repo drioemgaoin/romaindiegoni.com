@@ -146,7 +146,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
             { text: 'Technologies: ', bold: true, style: 'body' },
             { text: exp.techTags.join(', '), style: 'body' },
           ],
-          margin: [0, 2, 0, 4],
+          margin: [0, 6, 0, 4],
         });
       }
 
