@@ -118,6 +118,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
           { text: `${exp.company}${loc}`, style: 'expCompany', width: '*' },
           { text: dates, style: 'expDates', width: 'auto', alignment: 'right' },
         ],
+        columnGap: 0,
         margin: [0, 2, 0, 0],
       });
 
@@ -185,6 +186,7 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
           { text: edu.location, style: 'bodyMuted', width: 'auto', alignment: 'right', margin: [10, 0, 10, 0] },
           { text: dates, style: 'bodyMuted', width: 'auto', alignment: 'right' },
         ],
+        columnGap: 0,
         margin: [0, 2, 0, 2],
       });
     }
