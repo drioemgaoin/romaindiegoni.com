@@ -207,7 +207,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
       children.push(
         new Paragraph({
           children: [tr(exp.title, { italics: true })],
-          spacing: { after: 40 },
+          spacing: { after: 80 },
         }),
       );
 
@@ -216,7 +216,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
         children.push(
           new Paragraph({
             children: [tr("Key roles and responsibilities", { bold: true })],
-            spacing: { after: 40 },
+            spacing: { before: 40, after: 40 },
           }),
         );
 

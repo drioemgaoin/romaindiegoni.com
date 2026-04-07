@@ -125,14 +125,14 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
       docContent.push({
         text: exp.title,
         style: 'expTitle',
-        margin: [0, 1, 0, 2],
+        margin: [0, 1, 0, 6],
       });
 
       if (exp.bullets.length > 0) {
         docContent.push({
           text: 'Key roles and responsibilities',
           style: 'subHeading',
-          margin: [0, 2, 0, 2],
+          margin: [0, 6, 0, 2],
         });
         docContent.push({
           ul: exp.bullets.map((b) => ({ text: b, style: 'body' })),
