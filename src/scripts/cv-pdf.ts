@@ -114,11 +114,21 @@ export async function generatePdf(content: PortfolioContent): Promise<Buffer> {
       const dates = dateRange(exp.startDate, exp.endDate);
 
       docContent.push({
-        columns: [
-          { text: `${exp.company}${loc}`, style: 'expCompany', width: '*' },
-          { text: dates, style: 'expDates', width: 'auto', alignment: 'right' },
-        ],
-        columnGap: 0,
+        table: {
+          widths: ['*', 'auto'],
+          body: [[
+            { text: `${exp.company}${loc}`, style: 'expCompany', margin: [0, 0, 0, 0] },
+            { text: dates, style: 'expDates', alignment: 'right', margin: [0, 0, 0, 0] },
+          ]],
+        },
+        layout: {
+          hLineWidth: () => 0,
+          vLineWidth: () => 0,
+          paddingLeft: () => 0,
+          paddingRight: () => 0,
+          paddingTop: () => 0,
+          paddingBottom: () => 0,
+        },
         margin: [0, 2, 0, 0],
       });
 
