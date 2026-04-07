@@ -51,7 +51,7 @@ function dateRange(start: string | null, end: string | null): string {
 function accentRule(): Paragraph {
   return new Paragraph({
     border: { bottom: { style: BorderStyle.SINGLE, size: 2, color: ACCENT } },
-    spacing: { before: 40, after: 120 },
+    spacing: { before: 20, after: 60 },
   });
 }
 
@@ -59,7 +59,7 @@ function sectionHeading(text: string): Paragraph[] {
   return [
     new Paragraph({
       children: [tr(text, { bold: true, size: 26 })],
-      spacing: { before: 240, after: 0 },
+      spacing: { before: 160, after: 0 },
     }),
     accentRule(),
   ];
