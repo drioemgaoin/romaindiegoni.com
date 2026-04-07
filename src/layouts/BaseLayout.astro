@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics.astro';
 
 interface Props {
   title: string;
@@ -8,7 +9,6 @@ interface Props {
 }
 
 const { title, description, ogImage = '/og-image.png' } = Astro.props;
-const analyticsId = process.env.ANALYTICS_ID || '';
 const canonicalUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://romaindiegoni.com';
 
 // Load content for JSON-LD
@@ -74,22 +74,7 @@ const jsonLd = {
     </script>
 
     <!-- Google Analytics -->
-    {analyticsId && <meta name="analytics-id" content={analyticsId} />}
-    <script is:inline>
-      (function () {
-        var el = document.querySelector('meta[name="analytics-id"]');
-        if (!el) return;
-        var id = el.getAttribute('content');
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', id);
-      })();
-    </script>
+    <GoogleAnalytics id={import.meta.env.ANALYTICS_ID || ''} />
   </head>
   <body>
     <a href="#main" class="skip-to-content">Skip to content</a>

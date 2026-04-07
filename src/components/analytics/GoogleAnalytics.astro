@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<meta name="gtag-id" content={id} />
+<script is:inline>
+  (function () {
+    var m = document.querySelector('meta[name="gtag-id"]');
+    var id = m && m.getAttribute('content');
+    if (!id) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', id);
+  })();
+</script>
