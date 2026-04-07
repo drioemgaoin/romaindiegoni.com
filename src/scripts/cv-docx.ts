@@ -61,7 +61,7 @@ function sectionHeading(text: string): Paragraph[] {
     new Paragraph({
       children: [tr(text, { bold: true, size: 26 })],
       border: { bottom: { style: BorderStyle.SINGLE, size: 2, color: ACCENT } },
-      spacing: { before: 160, after: 80 },
+      spacing: { before: 280, after: 80 },
     }),
   ];
 }
