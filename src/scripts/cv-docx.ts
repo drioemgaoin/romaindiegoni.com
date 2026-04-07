@@ -132,7 +132,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
     children.push(
       new Paragraph({
         children: [
-          tr("\uD83D\uDD17  GitHub:  ", { size: 20 }),
+          tr("GitHub:  ", { size: 20 }),
           tr(github.url, { size: 20, color: MUTED }),
         ],
         spacing: { after: 20 },
@@ -143,7 +143,7 @@ export async function generateDocx(content: PortfolioContent): Promise<Buffer> {
     children.push(
       new Paragraph({
         children: [
-          tr("\uD83D\uDD17  LinkedIn:  ", { size: 20 }),
+          tr("LinkedIn:  ", { size: 20 }),
           tr(linkedin.url, { size: 20, color: MUTED }),
         ],
         spacing: { after: 200 },
