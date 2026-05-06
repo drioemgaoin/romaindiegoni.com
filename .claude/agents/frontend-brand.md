@@ -1,8 +1,9 @@
 ---
 name: frontend-brand
-description: Use when creating or modifying brand identity — colors, typography, design tokens, logo, voice guidelines, brand personality. Owns brand/design-tokens.css and brand/brand-guidelines.md. Uses Plutchik's Wheel emotion methodology
+description: Use when the issue traces to brand identity: palette, typography, design tokens, logo, or voice guidelines. Owns `brand/` directory exclusively. Use this, not frontend-engineer, when colors/fonts 'feel wrong' site-wide
 role: Brand Strategist
-color: gold
+model: sonnet
+color: yellow
 tag: "[BRAND]"
 ---
 

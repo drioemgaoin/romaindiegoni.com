@@ -9,14 +9,21 @@
  */
 
 // Debug mode: enable with ?debug_analytics in the URL
-const DEBUG = new URLSearchParams(window.location.search).has('debug_analytics');
+const DEBUG = new URLSearchParams(window.location.search).has(
+  "debug_analytics",
+);
 
-const GA_ID = 'G-C1GQ8WE566';
+const GA_ID = "";
 
 // Section order for funnel analysis
 const SECTION_ORDER: Record<string, number> = {
-  hero: 1, about: 2, experience: 3, services: 4,
-  numbers: 5, 'featured-work': 6, contact: 7,
+  hero: 1,
+  about: 2,
+  experience: 3,
+  services: 4,
+  numbers: 5,
+  "featured-work": 6,
+  contact: 7,
 };
 const TOTAL_SECTIONS = Object.keys(SECTION_ORDER).length;
 
@@ -37,7 +44,7 @@ const w = window as unknown as {
   gtag: (...args: unknown[]) => void;
 };
 w.dataLayer = w.dataLayer || [];
-if (typeof w.gtag !== 'function') {
+if (typeof w.gtag !== "function") {
   w.gtag = function () {
     w.dataLayer.push(arguments);
   };
@@ -46,12 +53,14 @@ if (typeof w.gtag !== 'function') {
 // When debug mode is on, reconfigure GA with debug_mode enabled
 // so events appear in GA4 DebugView immediately
 if (DEBUG) {
-  w.gtag('config', GA_ID, { debug_mode: true });
-  console.log('[analytics] Debug mode enabled — events will log to console and GA4 DebugView');
+  w.gtag("config", GA_ID, { debug_mode: true });
+  console.log(
+    "[analytics] Debug mode enabled — events will log to console and GA4 DebugView",
+  );
 }
 
 function trackEvent(name: string, params: Record<string, string | number>) {
-  w.gtag('event', name, params);
+  w.gtag("event", name, params);
 
   if (DEBUG) {
     console.log(`[analytics] ${name}`, params);
@@ -64,9 +73,9 @@ function trackEvent(name: string, params: Record<string, string | number>) {
 
 /** Returns the ID of the section closest to the viewport center. */
 function getCurrentSection(): string {
-  const sections = document.querySelectorAll<HTMLElement>('section[id]');
+  const sections = document.querySelectorAll<HTMLElement>("section[id]");
   const center = window.innerHeight / 2;
-  let closest = 'unknown';
+  let closest = "unknown";
   let minDist = Infinity;
   sections.forEach((s) => {
     const rect = s.getBoundingClientRect();
@@ -97,7 +106,7 @@ function initScrollDepth() {
     for (const t of thresholds) {
       if (percent >= t && !firedThresholds.has(t)) {
         firedThresholds.add(t);
-        trackEvent('scroll_depth', {
+        trackEvent("scroll_depth", {
           depth_percent: t,
           current_section: getCurrentSection(),
         });
@@ -109,7 +118,7 @@ function initScrollDepth() {
   }
 
   window.addEventListener(
-    'scroll',
+    "scroll",
     () => {
       if (!ticking) {
         ticking = true;
@@ -128,7 +137,7 @@ function initScrollDepth() {
 // ---------------------------------------------------------------------------
 
 function initSectionViews() {
-  const sections = document.querySelectorAll<HTMLElement>('section[id]');
+  const sections = document.querySelectorAll<HTMLElement>("section[id]");
   if (!sections.length) return;
 
   const observer = new IntersectionObserver(
@@ -136,7 +145,7 @@ function initSectionViews() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const id = entry.target.id;
-          trackEvent('section_view', {
+          trackEvent("section_view", {
             section_id: id,
             section_index: SECTION_ORDER[id] ?? 0,
           });
@@ -156,46 +165,48 @@ function initSectionViews() {
 // ---------------------------------------------------------------------------
 
 function closestSection(el: Element): string {
-  const section = el.closest('section[id]');
-  return section?.id ?? 'unknown';
+  const section = el.closest("section[id]");
+  return section?.id ?? "unknown";
 }
 
 function initClickTracking() {
-  document.addEventListener('click', (e) => {
+  document.addEventListener("click", (e) => {
     const target = e.target as HTMLElement;
-    const anchor = target.closest('a');
-    const button = target.closest('button');
+    const anchor = target.closest("a");
+    const button = target.closest("button");
 
     // CV download
-    if (anchor?.matches('.hero__cv-option[download]')) {
-      const href = anchor.getAttribute('href') ?? '';
-      const format = href.endsWith('.docx') ? 'docx' : 'pdf';
-      trackEvent('cv_download', { format });
+    if (anchor?.matches(".hero__cv-option[download]")) {
+      const href = anchor.getAttribute("href") ?? "";
+      const format = href.endsWith(".docx") ? "docx" : "pdf";
+      trackEvent("cv_download", { format });
       engagementScore += 2;
       return;
     }
 
     // Theme toggle
-    if (button?.matches('#theme-toggle') || target.closest('#theme-toggle')) {
+    if (button?.matches("#theme-toggle") || target.closest("#theme-toggle")) {
       // Read theme AFTER the toggle has been applied (defer to next microtask)
       queueMicrotask(() => {
-        const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-        trackEvent('theme_toggle', { theme });
+        const theme = document.documentElement.classList.contains("dark")
+          ? "dark"
+          : "light";
+        trackEvent("theme_toggle", { theme });
       });
       return;
     }
 
     // Nav click
-    if (anchor?.matches('.header__link')) {
-      const href = anchor.getAttribute('href') ?? '';
-      trackEvent('nav_click', { target_section: href.replace('#', '') });
+    if (anchor?.matches(".header__link")) {
+      const href = anchor.getAttribute("href") ?? "";
+      trackEvent("nav_click", { target_section: href.replace("#", "") });
       return;
     }
 
     // Social / outbound links in hero
-    if (anchor?.matches('.hero__social-link')) {
-      const platform = anchor.getAttribute('aria-label') ?? 'unknown';
-      trackEvent('outbound_click', {
+    if (anchor?.matches(".hero__social-link")) {
+      const platform = anchor.getAttribute("aria-label") ?? "unknown";
+      trackEvent("outbound_click", {
         platform: platform.toLowerCase(),
         url: anchor.href,
       });
@@ -204,10 +215,12 @@ function initClickTracking() {
     }
 
     // Featured work project links
-    if (anchor?.matches('.work__card-link')) {
-      const card = anchor.closest('.work__card');
-      const projectName = card?.querySelector('.work__card-title')?.textContent?.trim() ?? 'unknown';
-      trackEvent('outbound_click', {
+    if (anchor?.matches(".work__card-link")) {
+      const card = anchor.closest(".work__card");
+      const projectName =
+        card?.querySelector(".work__card-title")?.textContent?.trim() ??
+        "unknown";
+      trackEvent("outbound_click", {
         platform: projectName,
         url: anchor.href,
       });
@@ -216,25 +229,25 @@ function initClickTracking() {
     }
 
     // Contact section outbound links
-    if (anchor && anchor.closest('#contact')) {
+    if (anchor && anchor.closest("#contact")) {
       const href = anchor.href;
-      let platform = 'unknown';
-      if (href.startsWith('mailto:')) platform = 'email';
-      else if (href.includes('calendly')) platform = 'calendly';
-      else if (href.includes('linkedin')) platform = 'linkedin';
-      else if (href.includes('github')) platform = 'github';
+      let platform = "unknown";
+      if (href.startsWith("mailto:")) platform = "email";
+      else if (href.includes("calendly")) platform = "calendly";
+      else if (href.includes("linkedin")) platform = "linkedin";
+      else if (href.includes("github")) platform = "github";
 
-      trackEvent('outbound_click', { platform, url: href });
+      trackEvent("outbound_click", { platform, url: href });
       engagementScore += 2;
       return;
     }
 
     // Generic CTA clicks (buttons/links with btn class not caught above)
-    if (anchor?.matches('.btn--primary, .btn--secondary')) {
-      trackEvent('cta_click', {
-        label: anchor.textContent?.trim() ?? '',
+    if (anchor?.matches(".btn--primary, .btn--secondary")) {
+      trackEvent("cta_click", {
+        label: anchor.textContent?.trim() ?? "",
         section: closestSection(anchor),
-        destination: anchor.getAttribute('href') ?? '',
+        destination: anchor.getAttribute("href") ?? "",
       });
       engagementScore += 2;
       return;
@@ -246,12 +259,15 @@ function initClickTracking() {
 // Section time tracking (how long each section is visible)
 // ---------------------------------------------------------------------------
 
-const sectionTimers = new Map<string, { start: number | null; accumulated: number }>();
+const sectionTimers = new Map<
+  string,
+  { start: number | null; accumulated: number }
+>();
 const MAX_SECTION_TIME = 300; // cap at 5 minutes
 const MIN_SECTION_TIME = 3; // ignore < 3 seconds (noise)
 
 function initSectionTime() {
-  const sections = document.querySelectorAll<HTMLElement>('section[id]');
+  const sections = document.querySelectorAll<HTMLElement>("section[id]");
   if (!sections.length) return;
 
   sections.forEach((s) => {
@@ -275,7 +291,7 @@ function initSectionTime() {
           );
           timer.start = null;
           if (timer.accumulated >= MIN_SECTION_TIME) {
-            trackEvent('section_time', {
+            trackEvent("section_time", {
               section_id: id,
               time_seconds: Math.round(timer.accumulated),
             });
@@ -301,7 +317,7 @@ function flushSectionTimers() {
       timer.start = null;
     }
     if (timer.accumulated >= MIN_SECTION_TIME) {
-      trackEvent('section_time', {
+      trackEvent("section_time", {
         section_id: id,
         time_seconds: Math.round(timer.accumulated),
       });
@@ -324,11 +340,11 @@ function flushSessionEvents() {
   // Content completion
   const viewed = viewedSections.size;
   const pct = Math.round((viewed / TOTAL_SECTIONS) * 100);
-  trackEvent('session_content_completion', {
+  trackEvent("session_content_completion", {
     sections_viewed: viewed,
     sections_total: TOTAL_SECTIONS,
     completion_percent: pct,
-    sections_list: [...viewedSections].join(','),
+    sections_list: [...viewedSections].join(","),
   });
 
   // Engagement scoring: time-based signals
@@ -342,25 +358,27 @@ function flushSessionEvents() {
 
   // Compute level
   let level: string;
-  if (engagementScore <= 1) level = 'bounce';
-  else if (engagementScore <= 3) level = 'light';
-  else if (engagementScore <= 5) level = 'engaged';
-  else level = 'deep';
+  if (engagementScore <= 1) level = "bounce";
+  else if (engagementScore <= 3) level = "light";
+  else if (engagementScore <= 5) level = "engaged";
+  else level = "deep";
 
-  trackEvent('engagement_level', { level, score: engagementScore });
+  trackEvent("engagement_level", { level, score: engagementScore });
 
   if (DEBUG) {
-    console.log(`[analytics] Session flushed — completion: ${pct}%, engagement: ${level} (${engagementScore})`);
+    console.log(
+      `[analytics] Session flushed — completion: ${pct}%, engagement: ${level} (${engagementScore})`,
+    );
   }
 }
 
 // Primary: visibilitychange (reliable on desktop + most mobile)
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') flushSessionEvents();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") flushSessionEvents();
 });
 
 // Fallback: pagehide (more reliable on iOS Safari)
-window.addEventListener('pagehide', flushSessionEvents);
+window.addEventListener("pagehide", flushSessionEvents);
 
 // ---------------------------------------------------------------------------
 // Initialize all tracking
@@ -373,13 +391,15 @@ function initAnalytics() {
   initClickTracking();
 
   if (DEBUG) {
-    console.log('[analytics] Tracking initialized — scroll depth, section views, section time, click events, session-end events');
+    console.log(
+      "[analytics] Tracking initialized — scroll depth, section views, section time, click events, session-end events",
+    );
   }
 }
 
 initAnalytics();
 
 // Re-initialize observers after Astro page transitions (if using View Transitions)
-document.addEventListener('astro:after-swap', () => {
+document.addEventListener("astro:after-swap", () => {
   initSectionViews();
 });

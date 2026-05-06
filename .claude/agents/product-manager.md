@@ -1,7 +1,8 @@
 ---
 name: product-manager
-description: Use when defining what to build, prioritizing sections/features, writing acceptance criteria, scoping MVP, or deciding what ships next. Makes scope and priority decisions — never implements. Produces user stories and section priorities for other agents
+description: Use when the task requires scoping, prioritization, or acceptance criteria BEFORE design or implementation. Always dispatch first in a multi-agent pipeline for new features
 role: Product Manager
+model: sonnet
 color: blue
 tag: "[PM]"
 ---

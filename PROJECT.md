@@ -176,15 +176,18 @@ Phases 5a and 5b run in parallel. Phase 9 can start during Phase 7.
 
 ## Project-Specific Rules
 
-| Rule file             | Purpose                                                         |
-| --------------------- | --------------------------------------------------------------- |
-| architecture-rules.md | Static site data flow, directory conventions, fallback strategy |
-| content-rules.md      | LinkedIn-to-portfolio content transformation, voice & tone      |
-| design-rules.md       | Section layouts, dark mode, navigation, animation catalog       |
-| deployment-rules.md   | CI/CD pipeline, cache headers, security headers, monitoring     |
-| linkedin-rules.md     | API data contract, caching, fallback behavior, manual overrides |
-| performance-rules.md  | Asset budgets per category, font budgets, load order            |
-| seo-rules.md          | Person schema, profile OG tags, keyword strategy                |
+| Rule file             | Location       | Purpose                                                         |
+| --------------------- | -------------- | --------------------------------------------------------------- |
+| architecture-rules.md | auto-loaded    | Static site data flow, directory conventions, fallback strategy |
+| content-rules.md      | on-demand      | LinkedIn-to-portfolio content transformation, voice & tone      |
+| design-rules.md       | on-demand      | Section layouts, dark mode, navigation, animation catalog       |
+| deployment-rules.md   | on-demand      | CI/CD pipeline, cache headers, security headers, monitoring     |
+| linkedin-rules.md     | on-demand      | API data contract, caching, fallback behavior, manual overrides |
+| performance-rules.md  | on-demand      | Asset budgets per category, font budgets, load order            |
+| seo-rules.md          | on-demand      | Person schema, profile OG tags, keyword strategy                |
+
+**Auto-loaded**: `.claude/rules/` — always in context.
+**On-demand**: `.claude/rules-on-demand/` — loaded per task category (see CLAUDE.md Step 1).
 
 ---
 

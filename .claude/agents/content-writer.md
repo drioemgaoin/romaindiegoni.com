@@ -1,7 +1,8 @@
 ---
 name: content-writer
-description: Use when processing LinkedIn PDF, generating portfolio-content.json, rewriting portfolio copy, or updating content voice/tone. Reads linkedin-profile.pdf and src/content/ files, runs three-step extract-diff-rewrite protocol, outputs data/portfolio-content.json
+description: Use when changing text content, headlines, bio, voice/tone, or running the content pipeline. Owns `data/` content files and `src/content/`. Never modifies component code or styles
 role: Content Writer
+model: sonnet
 color: orange
 tag: "[CONTENT]"
 ---

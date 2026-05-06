@@ -1,7 +1,8 @@
 ---
 name: ui-ux-designer
-description: Use when designing layouts, specifying component behavior, defining interaction states, planning responsive breakpoints, or reviewing visual design. Produces specs and design decisions — never writes code. Consumes brand tokens, outputs component specs for frontend-engineer
+description: Use when a layout, interaction, or responsive behavior needs to be designed BEFORE code is written. Produces specs, never code. Always dispatch frontend-engineer after this agent to implement the spec
 role: UI/UX Designer
+model: sonnet
 color: green
 tag: "[DESIGN]"
 ---

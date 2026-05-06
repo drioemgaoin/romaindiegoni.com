@@ -1,7 +1,8 @@
 ---
 name: frontend-engineer
-description: Use when building, fixing, or modifying site code — Astro components, sections, styles, build scripts, TypeScript, CSS, animations, responsive behavior, accessibility fixes, performance optimization. Writes and edits files in src/, public/, and build config
+description: Use when modifying code in `src/components/`, `src/sections/`, `src/styles/`, `src/scripts/`, or `public/`. Owns all site code. Never modifies `brand/` or `data/` content files
 role: Frontend Engineer
+model: opus
 color: red
 tag: "[ENG]"
 ---
